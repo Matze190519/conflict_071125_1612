@@ -1,0 +1,247 @@
+/* 
+ * LR ULTRA PREMIUM CSS - 2025 LUXURY EDITION
+ * Mit modernsten WOW-Effekten & starkem Glow
+ */
+
+/* STARKER GLOW um Slides - JETZT SICHTBAR! */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Animierter Sternen-Hintergrund */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 60% 70%, white, transparent),
+        radial-gradient(1px 1px at 50% 50%, white, transparent),
+        radial-gradient(1px 1px at 80% 10%, white, transparent),
+        radial-gradient(2px 2px at 90% 60%, white, transparent),
+        radial-gradient(1px 1px at 33% 80%, white, transparent),
+        radial-gradient(1px 1px at 15% 85%, white, transparent);
+    background-size: 200% 200%, 300% 300%, 400% 400%, 500% 500%, 200% 200%, 300% 300%, 400% 400%;
+    background-position: 0% 0%, 100% 100%, 50% 50%, 80% 10%, 10% 90%, 30% 70%, 60% 30%;
+    opacity: 0.5;
+    animation: twinkle 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.7; }
+}
+
+/* ULTRA STARKER GLOW - WOW EFFEKT! */
+.slide-container {
+    width: 1280px;
+    min-height: 720px;
+    background: #000000;
+    position: relative;
+    padding: 80px 60px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 10;
+    
+    /* MASSIVER WEISSER GLOW - ULTRA SICHTBAR! */
+    box-shadow: 
+        0 0 30px rgba(255, 255, 255, 0.6),
+        0 0 60px rgba(255, 255, 255, 0.5),
+        0 0 90px rgba(255, 255, 255, 0.4),
+        0 0 120px rgba(255, 255, 255, 0.3),
+        0 0 150px rgba(255, 255, 255, 0.2);
+    
+    /* Glassmorphism */
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    /* 3D Transform */
+    transform-style: preserve-3d;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effekt - Slide hebt sich */
+.slide-container:hover {
+    transform: translateZ(10px);
+    box-shadow: 
+        0 0 40px rgba(255, 255, 255, 0.7),
+        0 0 80px rgba(255, 255, 255, 0.6),
+        0 0 120px rgba(255, 255, 255, 0.5),
+        0 0 160px rgba(255, 255, 255, 0.4);
+}
+
+/* Wasserzeichen Logo mit Parallax */
+.watermark-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 500px;
+    width: auto;
+    opacity: 0.03;
+    z-index: 1;
+    pointer-events: none;
+    transition: transform 0.5s ease-out;
+}
+
+/* LR Logo rechts oben mit Glow */
+.lr-logo {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    height: 50px;
+    width: auto;
+    z-index: 10;
+    filter: drop-shadow(0 0 15px rgba(217, 199, 126, 0.5));
+    transition: all 0.3s ease;
+}
+
+.lr-logo:hover {
+    filter: drop-shadow(0 0 25px rgba(217, 199, 126, 0.8));
+    transform: scale(1.05);
+}
+
+/* Goldener Gradient - Überschriften */
+.headline {
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    animation: shimmer 3s ease-in-out infinite;
+    background-size: 200% auto;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+}
+
+/* Text mit Glow bei Hover */
+.text {
+    font-size: 20px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.text:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transform: translateX(5px);
+}
+
+.text i {
+    background: linear-gradient(135deg, #8B6E2C 0%, #D9C77E 50%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* Bilder mit ULTRA Glow & 3D Effekt */
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    
+    /* ULTRA STARKER GLOW */
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7))
+            drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+    
+    /* 3D Transform */
+    transform-style: preserve-3d;
+    transition: all 0.4s ease;
+}
+
+.main-image:hover {
+    transform: translateZ(30px) scale(1.03);
+    filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.9))
+            drop-shadow(0 0 80px rgba(255, 255, 255, 0.6));
+}
+
+/* Goldener Strich mit Animation */
+.gold-line {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #D9C77E 50%, transparent 100%);
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(217, 199, 126, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 0.8;
+        box-shadow: 0 0 10px rgba(217, 199, 126, 0.5);
+    }
+    50% { 
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(217, 199, 126, 0.8);
+    }
+}
+
+/* Grid mit Glassmorphism */
+.content-left, .content-right {
+    position: relative;
+    z-index: 5;
+}
+
+/* Cursor Trail Effekt */
+body {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(217,199,126,0.8)" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>'), auto;
+}
+
+/* Smooth Fade-In */
+.slide-container {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .slide-container {
+        width: 95vw;
+        padding: 60px 40px;
+    }
+}
