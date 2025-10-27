@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAS KANN LR FÜR DICH BEDEUTEN?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px;
+            box-sizing: border-box;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #9B7E3C, #E9D78E, #9B7E3C) 1;
+            border-radius: 8px;
+            overflow: hidden;
+            align-items: center;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+        .content-left {
+            position: relative;
+            z-index: 5;
+        }
+        .headline {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 80px 0 50px 0;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .benefits-grid {
+            position: relative;
+            width: 550px;
+            height: 450px;
+        }
+        .benefit-circle {
+            position: absolute;
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 50%, #E9D78E 70%, #C9A961 85%, #9B7E3C 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 11px;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+            color: #000000;
+            box-shadow: 0 4px 12px rgba(233, 215, 142, 0.4);
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .benefit-circle.small {
+            font-size: 9px;
+        }
+        /* Distribute circles with more varied sizes and better spacing */
+        .benefit-circle:nth-child(1) { top: 0px; left: 10px; width: 80px; height: 80px; }
+        .benefit-circle:nth-child(2) { top: 5px; left: 120px; width: 115px; height: 115px; }
+        .benefit-circle:nth-child(3) { top: 15px; left: 265px; width: 75px; height: 75px; }
+        .benefit-circle:nth-child(4) { top: 0px; left: 370px; width: 105px; height: 105px; }
+        .benefit-circle:nth-child(5) { top: 90px; left: 0px; width: 110px; height: 110px; z-index: 2; }
+        .benefit-circle:nth-child(6) { top: 110px; left: 140px; width: 70px; height: 70px; }
+        .benefit-circle:nth-child(7) { top: 95px; left: 240px; width: 90px; height: 90px; }
+        .benefit-circle:nth-child(8) { top: 105px; left: 360px; width: 100px; height: 100px; }
+        .benefit-circle:nth-child(9) { top: 105px; left: 485px; width: 85px; height: 85px; }
+        .benefit-circle:nth-child(10) { top: 200px; left: 15px; width: 95px; height: 95px; }
+        .benefit-circle:nth-child(11) { top: 195px; left: 140px; width: 120px; height: 120px; z-index: 3; }
+        .benefit-circle:nth-child(12) { top: 210px; left: 290px; width: 75px; height: 75px; }
+        .benefit-circle:nth-child(13) { top: 200px; left: 395px; width: 90px; height: 90px; }
+        .benefit-circle:nth-child(14) { top: 280px; left: 80px; width: 85px; height: 85px; }
+        .benefit-circle:nth-child(15) { top: 290px; left: 200px; width: 100px; height: 100px; }
+        .benefit-circle:nth-child(16) { top: 275px; left: 330px; width: 110px; height: 110px; }
+        .benefit-circle:nth-child(17) { top: 285px; left: 465px; width: 95px; height: 95px; z-index: 2; }
+        .content-right {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .image-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 230px;
+                        border-radius: 8px;
+            overflow: hidden;
+            overflow: hidden;
+        }
+        .main-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+        
+            border-radius: 8px;
+        }
+        .image-caption {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/wow-effects.css">
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <h1 class="headline">WAS KANN LR FÜR DICH BEDEUTEN?</h1>
+            <div class="benefits-grid">
+                <div class="benefit-circle">Gesundheit</div>
+                <div class="benefit-circle small">Unabhängigkeit</div>
+                <div class="benefit-circle">Freiheit</div>
+                <div class="benefit-circle">Reichtum</div>
+                <div class="benefit-circle small">Passives<br>Einkommen</div>
+                <div class="benefit-circle">Spaß</div>
+                <div class="benefit-circle">Sicherheit</div>
+                <div class="benefit-circle">Status</div>
+                <div class="benefit-circle small">Work/Life-<br>Balance</div>
+                <div class="benefit-circle small">Unternehmer-<br>geist</div>
+                <div class="benefit-circle small">Soziale<br>Anerkennung</div>
+                <div class="benefit-circle">Vererbung</div>
+                <div class="benefit-circle small">Flexibilität</div>
+                <div class="benefit-circle">Wachstum</div>
+                <div class="benefit-circle">Teamwork</div>
+                <div class="benefit-circle">Erfolg</div>
+                <div class="benefit-circle small">Selbst-<br>verwirklichung</div>
+            </div>
+        </div>
+        
+        <div class="content-right">
+                <div class="image-container gold-border">
+                <img src="assets/images/freiheit_vs_fesseln_cropped.png" alt="Business Track" class="main-image">
+            </div>
+            <div class="image-caption">Freiheit oder Fesseln? Du entscheidest!</div>
+        </div>
+    </div>
+<div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
+  
+  <script async src="/.netlify/scripts/cdp"></script>
+</div></body>
+</html>
+
