@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Löwenstarkes Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Animierter Sternen-Hintergrund */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(2px 2px at 20% 30%, white, transparent),
+                radial-gradient(2px 2px at 60% 70%, white, transparent),
+                radial-gradient(1px 1px at 50% 50%, white, transparent),
+                radial-gradient(1px 1px at 80% 10%, white, transparent),
+                radial-gradient(2px 2px at 90% 60%, white, transparent),
+                radial-gradient(1px 1px at 33% 80%, white, transparent),
+                radial-gradient(1px 1px at 15% 85%, white, transparent);
+            background-size: 200% 200%, 300% 300%, 400% 400%, 500% 500%, 200% 200%, 300% 300%, 400% 400%;
+            background-position: 0% 0%, 100% 100%, 50% 50%, 80% 10%, 10% 90%, 30% 70%, 60% 30%;
+            opacity: 0.4;
+            animation: twinkle 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 60px;
+            box-sizing: border-box;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 50px;
+            width: auto;
+            z-index: 10;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+        
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.03;
+            z-index: 1;
+        }
+        
+        .main-logo {
+            width: 350px;
+            height: auto;
+            margin-bottom: 30px;
+            z-index: 5;
+            filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+        }
+        
+        .gold-line {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                #D9C77E 50%, 
+                transparent 100%
+            );
+            margin: 20px 0;
+        }
+        
+        .title-text {
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="main-logo">
+        
+        <div class="gold-line"></div>
+        
+        <img src="assets/images/team_logo.png" alt="LR Lifestyle Team" class="main-logo">
+        
+        <div class="title-text">LR LIFESTYLE-TEAM</div>
+    </div>
+</body>
+</html>
