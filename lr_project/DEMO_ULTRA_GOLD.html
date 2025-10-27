@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA-GOLD - WIE EIN GOLDBARREN!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            padding: 80px 60px;
+            border: 3px solid transparent;
+            border-radius: 8px;
+            overflow: visible;
+            
+            /* ULTRA-GOLD BORDER IMAGE */
+            border-image: linear-gradient(135deg,
+                #6B4423 0%,
+                #9B7E3C 10%,
+                #E9D78E 25%,
+                #FFFACD 40%,
+                #FFFFFF 50%,    /* WEISS! */
+                #FFFACD 60%,
+                #E9D78E 75%,
+                #9B7E3C 90%,
+                #6B4423 100%
+            ) 1;
+            
+            /* MASSIVER OUTER GLOW (9 Schichten!) */
+            box-shadow: 
+                0 0 20px rgba(255, 250, 205, 1),      /* Innerer Glow - SEHR HELL! */
+                0 0 40px rgba(255, 250, 205, 0.9),
+                0 0 60px rgba(233, 215, 142, 0.9),
+                0 0 80px rgba(233, 215, 142, 0.7),
+                0 0 100px rgba(233, 215, 142, 0.6),
+                0 0 120px rgba(233, 215, 142, 0.5),
+                0 0 150px rgba(233, 215, 142, 0.4),
+                0 0 180px rgba(233, 215, 142, 0.3),
+                0 0 220px rgba(233, 215, 142, 0.2),   /* MASSIVER Glow! */
+                /* INSET für inneren Glanz */
+                inset 0 0 30px rgba(255, 250, 205, 0.3),
+                inset 0 0 50px rgba(233, 215, 142, 0.2);
+            
+            /* PULS-ANIMATION */
+            animation: ultraGoldPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes ultraGoldPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 20px rgba(255, 250, 205, 1),
+                    0 0 40px rgba(255, 250, 205, 0.9),
+                    0 0 60px rgba(233, 215, 142, 0.9),
+                    0 0 80px rgba(233, 215, 142, 0.7),
+                    0 0 100px rgba(233, 215, 142, 0.6),
+                    0 0 120px rgba(233, 215, 142, 0.5),
+                    0 0 150px rgba(233, 215, 142, 0.4),
+                    0 0 180px rgba(233, 215, 142, 0.3),
+                    0 0 220px rgba(233, 215, 142, 0.2),
+                    inset 0 0 30px rgba(255, 250, 205, 0.3),
+                    inset 0 0 50px rgba(233, 215, 142, 0.2);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 30px rgba(255, 250, 205, 1),      /* NOCH HELLER! */
+                    0 0 60px rgba(255, 250, 205, 1),
+                    0 0 90px rgba(233, 215, 142, 1),
+                    0 0 120px rgba(233, 215, 142, 0.8),
+                    0 0 150px rgba(233, 215, 142, 0.7),
+                    0 0 180px rgba(233, 215, 142, 0.6),
+                    0 0 220px rgba(233, 215, 142, 0.5),
+                    0 0 260px rgba(233, 215, 142, 0.4),
+                    0 0 300px rgba(233, 215, 142, 0.3),   /* NOCH MASSIVER! */
+                    inset 0 0 40px rgba(255, 250, 205, 0.4),
+                    inset 0 0 60px rgba(233, 215, 142, 0.3);
+            }
+        }
+        
+        /* VIGNETTE */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFFACD;
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 20;
+            max-width: 350px;
+            box-shadow: 0 0 20px rgba(255, 250, 205, 0.5);
+        }
+        
+        .info-badge h4 {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #9B7E3C, #FFFACD, #FFFFFF, #FFFACD, #9B7E3C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(255, 250, 205, 0.8));
+        }
+        
+        .info-badge p {
+            font-size: 13px;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
+        
+        /* GOLDENE PARTIKEL */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, rgba(255, 250, 205, 1) 0%, rgba(233, 215, 142, 0) 70%);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 15px rgba(255, 250, 205, 1);
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 8s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; animation-duration: 9s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; animation-duration: 7s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; animation-duration: 10s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; animation-duration: 8s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 9s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 6s; animation-duration: 7s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 7s; animation-duration: 10s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1.5s; animation-duration: 8s; }
+        .particle:nth-child(10) { left: 15%; animation-delay: 2.5s; animation-duration: 9s; }
+        .particle:nth-child(11) { left: 25%; animation-delay: 3.5s; animation-duration: 8s; }
+        .particle:nth-child(12) { left: 35%; animation-delay: 4.5s; animation-duration: 9s; }
+        .particle:nth-child(13) { left: 45%; animation-delay: 5.5s; animation-duration: 7s; }
+        .particle:nth-child(14) { left: 55%; animation-delay: 6.5s; animation-duration: 10s; }
+        .particle:nth-child(15) { left: 65%; animation-delay: 0.5s; animation-duration: 8s; }
+        
+        /* FUNKELN-PARTIKEL (Sparkles) */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFFFFF;  /* WEISS! */
+            border-radius: 50%;
+            box-shadow: 
+                0 0 5px #FFFFFF,
+                0 0 10px #FFFACD,
+                0 0 15px #FFD700;
+            animation: twinkle 2s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+        
+        .sparkle:nth-child(1) { left: 15%; top: 25%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 35%; top: 45%; animation-delay: 0.3s; }
+        .sparkle:nth-child(3) { left: 55%; top: 65%; animation-delay: 0.6s; }
+        .sparkle:nth-child(4) { left: 75%; top: 35%; animation-delay: 0.9s; }
+        .sparkle:nth-child(5) { left: 85%; top: 55%; animation-delay: 1.2s; }
+        .sparkle:nth-child(6) { left: 25%; top: 75%; animation-delay: 1.5s; }
+        .sparkle:nth-child(7) { left: 45%; top: 85%; animation-delay: 1.8s; }
+        .sparkle:nth-child(8) { left: 65%; top: 15%; animation-delay: 2.1s; }
+        
+        /* ULTRA-GOLD-TEXT */
+        .ultra-gold-text {
+            font-size: 56px;
+            font-weight: 900;
+            
+            /* GRADIENT mit WEISS! */
+            background: linear-gradient(135deg,
+                #6B4423 0%,
+                #9B7E3C 15%,
+                #E9D78E 30%,
+                #FFFACD 42%,
+                #FFFFFF 50%,    /* WEISS! */
+                #FFFACD 58%,
+                #E9D78E 70%,
+                #9B7E3C 85%,
+                #6B4423 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            
+            /* MASSIVER TEXT-SHADOW (6 Schichten!) */
+            text-shadow: 
+                0 0 10px rgba(255, 250, 205, 1),
+                0 0 20px rgba(255, 250, 205, 0.9),
+                0 0 30px rgba(233, 215, 142, 0.9),
+                0 0 40px rgba(233, 215, 142, 0.7),
+                0 0 50px rgba(233, 215, 142, 0.5),
+                0 0 60px rgba(233, 215, 142, 0.4);
+            
+            /* FILTER für zusätzlichen Glanz */
+            filter: 
+                brightness(1.4)
+                drop-shadow(0 0 15px rgba(255, 250, 205, 1))
+                drop-shadow(0 0 30px rgba(233, 215, 142, 0.8));
+            
+            /* ANIMATIONEN */
+            animation: 
+                ultraShimmer 4s linear infinite,
+                ultraGlow 2.5s ease-in-out infinite;
+            
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 5;
+        }
+        
+        @keyframes ultraShimmer {
+            0% { 
+                background-position: 200% center;
+            }
+            100% { 
+                background-position: -200% center;
+            }
+        }
+        
+        @keyframes ultraGlow {
+            0%, 100% { 
+                filter: 
+                    brightness(1.4)
+                    drop-shadow(0 0 15px rgba(255, 250, 205, 1))
+                    drop-shadow(0 0 30px rgba(233, 215, 142, 0.8));
+                text-shadow: 
+                    0 0 10px rgba(255, 250, 205, 1),
+                    0 0 20px rgba(255, 250, 205, 0.9),
+                    0 0 30px rgba(233, 215, 142, 0.9),
+                    0 0 40px rgba(233, 215, 142, 0.7),
+                    0 0 50px rgba(233, 215, 142, 0.5),
+                    0 0 60px rgba(233, 215, 142, 0.4);
+            }
+            50% { 
+                filter: 
+                    brightness(1.6)
+                    drop-shadow(0 0 20px rgba(255, 250, 205, 1))
+                    drop-shadow(0 0 40px rgba(233, 215, 142, 1));
+                text-shadow: 
+                    0 0 15px rgba(255, 250, 205, 1),
+                    0 0 30px rgba(255, 250, 205, 1),
+                    0 0 45px rgba(233, 215, 142, 1),
+                    0 0 60px rgba(233, 215, 142, 0.9),
+                    0 0 75px rgba(233, 215, 142, 0.7),
+                    0 0 90px rgba(233, 215, 142, 0.5);
+            }
+        }
+        
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* GLASSMORPHISM mit ULTRA-GOLD */
+        .glass-box {
+            background: rgba(255, 250, 205, 0.15);
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 2px solid rgba(255, 250, 205, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                0 0 20px rgba(255, 250, 205, 0.3),
+                inset 0 0 20px rgba(255, 250, 205, 0.1);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 5;
+            transition: all 0.3s ease;
+        }
+        
+        .glass-box h3 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #9B7E3C, #FFFACD, #FFFFFF, #FFFACD, #9B7E3C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(255, 250, 205, 0.8));
+            animation: shimmer 3s ease-in-out infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { 
+                filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 250, 205, 0.8));
+            }
+            50% { 
+                filter: brightness(1.5) drop-shadow(0 0 20px rgba(255, 250, 205, 1));
+            }
+        }
+        
+        .glass-box p {
+            font-size: 18px;
+            color: #FFFFFF;
+            line-height: 1.5;
+        }
+        
+        /* ANIMATED BORDER mit ULTRA-GOLD */
+        .animated-border {
+            position: relative;
+            border-radius: 16px;
+            padding: 4px;
+            background: linear-gradient(45deg, #6B4423, #9B7E3C, #E9D78E, #FFFACD, #FFFFFF, #FFFACD, #E9D78E, #9B7E3C, #6B4423);
+            background-size: 300% 300%;
+            animation: gradientRotate 4s ease infinite;
+            box-shadow: 
+                0 0 30px rgba(255, 250, 205, 0.6),
+                0 0 60px rgba(233, 215, 142, 0.4);
+        }
+        
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-border-inner {
+            background: #000;
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            text-align: center;
+        }
+        
+        /* GLOW PULSE */
+        .glow-hover {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .glow-hover:hover {
+            box-shadow: 
+                0 0 30px rgba(255, 250, 205, 1),
+                0 0 60px rgba(255, 250, 205, 0.8),
+                0 0 90px rgba(233, 215, 142, 0.6),
+                0 0 120px rgba(233, 215, 142, 0.4);
+            transform: scale(1.03) translateY(-5px);
+            filter: brightness(1.2);
+        }
+        
+        /* Feature Icon */
+        .feature-icon {
+            font-size: 56px;
+            background: linear-gradient(135deg, #9B7E3C, #FFFACD, #FFFFFF, #FFFACD, #9B7E3C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 15px rgba(255, 250, 205, 1));
+            animation: diamondPulse 2s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes diamondPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 15px rgba(255, 250, 205, 1));
+            }
+            50% { 
+                filter: drop-shadow(0 0 30px rgba(255, 250, 205, 1));
+            }
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.5;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #9B7E3C, #FFFACD, #FFFFFF, #FFFACD, #9B7E3C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            filter: drop-shadow(0 0 10px rgba(255, 250, 205, 0.8));
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Goldene Partikel -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <!-- Funkeln-Partikel -->
+        <div class="sparkle-container">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        
+        <div class="info-badge">
+            <h4>🏆 ULTRA-GOLD - WIE EIN GOLDBARREN!</h4>
+            <p><strong>Effekte:</strong></p>
+            <p>✅ Weiß (#FFFFFF) im Gradient</p>
+            <p>✅ 9 Box-Shadow-Schichten</p>
+            <p>✅ Funkeln-Partikel (weiß)</p>
+            <p>✅ Shimmer + Glow + Pulse</p>
+            <p>✅ Brightness 1.4-1.6</p>
+            <p style="margin-top: 10px; font-size: 12px; color: #FFFACD;">MASSIVER Outer Glow!</p>
+        </div>
+        
+        <h1 class="ultra-gold-text">ALOE VERA<br>77 MIO. LITER<br>MARKTFÜHRER</h1>
+        
+        <div class="grid-2col">
+            <div>
+                <div class="glass-box glow-hover">
+                    <h3>TOPSELLER!</h3>
+                    <p>77 Millionen verkaufte Flaschen weltweit</p>
+                </div>
+                
+                <div class="glass-box glow-hover">
+                    <h3>MARKTFÜHRER</h3>
+                    <p>Nr. 1 in Europa für <span class="highlight">Aloe Vera</span></p>
+                </div>
+                
+                <div class="glass-box glow-hover">
+                    <h3>PREMIUM QUALITÄT</h3>
+                    <p>Mit <span class="highlight">Fresenius-Zertifikat</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="animated-border glow-hover">
+                    <div class="animated-border-inner">
+                        <i class="fas fa-crown feature-icon"></i>
+                        <div class="feature-title">ULTRA-GOLD</div>
+                        <div class="feature-desc">
+                            <span class="highlight">MASSIVER GLOW!</span><br><br>
+                            9 Box-Shadow-Schichten<br>
+                            Weiß im Gradient<br>
+                            Funkeln-Partikel<br>
+                            Brightness 1.4-1.6<br><br>
+                            <span class="highlight">Wie ein Goldbarren!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

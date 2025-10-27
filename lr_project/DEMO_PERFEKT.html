@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERFEKTE GOLD-EFFEKTE - WIE BEISPIELE!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            position: relative;
+            padding: 80px 60px;
+            border-radius: 8px;
+            overflow: visible;
+            
+            /* HINTERGRUND mit GOLDENEN LICHTSTRAHLEN */
+            background: 
+                linear-gradient(135deg, 
+                    rgba(139, 117, 0, 0.3) 0%,
+                    rgba(184, 134, 11, 0.2) 20%,
+                    transparent 40%,
+                    transparent 60%,
+                    rgba(184, 134, 11, 0.2) 80%,
+                    rgba(139, 117, 0, 0.3) 100%
+                ),
+                radial-gradient(ellipse at 50% 100%, 
+                    rgba(218, 165, 32, 0.15) 0%,
+                    transparent 50%
+                ),
+                #000000;
+            
+            /* GOLDENER RAHMEN */
+            border: 3px solid;
+            border-image: linear-gradient(135deg,
+                #8B7500 0%,
+                #B8860B 20%,
+                #DAA520 40%,
+                #FFD700 50%,
+                #DAA520 60%,
+                #B8860B 80%,
+                #8B7500 100%
+            ) 1;
+            
+            /* MASSIVER GLOW */
+            box-shadow: 
+                0 0 20px rgba(218, 165, 32, 0.6),
+                0 0 40px rgba(218, 165, 32, 0.4),
+                0 0 60px rgba(218, 165, 32, 0.3),
+                0 0 80px rgba(218, 165, 32, 0.2),
+                0 0 100px rgba(218, 165, 32, 0.1);
+            
+            /* Innerer Rahmen */
+            outline: 2px solid rgba(218, 165, 32, 0.4);
+            outline-offset: -8px;
+            
+            animation: framePulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes framePulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 20px rgba(218, 165, 32, 0.6),
+                    0 0 40px rgba(218, 165, 32, 0.4),
+                    0 0 60px rgba(218, 165, 32, 0.3),
+                    0 0 80px rgba(218, 165, 32, 0.2),
+                    0 0 100px rgba(218, 165, 32, 0.1);
+            }
+            50% {
+                box-shadow: 
+                    0 0 30px rgba(218, 165, 32, 0.8),
+                    0 0 60px rgba(218, 165, 32, 0.6),
+                    0 0 90px rgba(218, 165, 32, 0.4),
+                    0 0 120px rgba(218, 165, 32, 0.3),
+                    0 0 150px rgba(218, 165, 32, 0.2);
+            }
+        }
+        
+        /* DIAGONALE LICHTSTRAHLEN */
+        .light-rays {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                linear-gradient(45deg, 
+                    transparent 0%,
+                    transparent 45%,
+                    rgba(255, 215, 0, 0.1) 48%,
+                    rgba(255, 215, 0, 0.2) 50%,
+                    rgba(255, 215, 0, 0.1) 52%,
+                    transparent 55%,
+                    transparent 100%
+                ),
+                linear-gradient(45deg, 
+                    transparent 0%,
+                    transparent 65%,
+                    rgba(255, 215, 0, 0.08) 68%,
+                    rgba(255, 215, 0, 0.15) 70%,
+                    rgba(255, 215, 0, 0.08) 72%,
+                    transparent 75%,
+                    transparent 100%
+                );
+            pointer-events: none;
+            z-index: 1;
+            animation: rayShine 8s linear infinite;
+        }
+        
+        @keyframes rayShine {
+            0% { transform: translateX(-10%) translateY(-10%); }
+            100% { transform: translateX(10%) translateY(10%); }
+        }
+        
+        /* DIAMANT-PARTIKEL */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFC125 50%, #DAA520 100%);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.8),
+                0 0 20px rgba(255, 215, 0, 0.4);
+            animation: diamondTwinkle 3s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes diamondTwinkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1) rotate(180deg);
+            }
+        }
+        
+        .sparkle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 25%; top: 50%; animation-delay: 0.8s; }
+        .sparkle:nth-child(3) { left: 50%; top: 15%; animation-delay: 1.6s; }
+        .sparkle:nth-child(4) { left: 75%; top: 40%; animation-delay: 2.4s; }
+        .sparkle:nth-child(5) { left: 90%; top: 70%; animation-delay: 3.2s; }
+        .sparkle:nth-child(6) { left: 15%; top: 80%; animation-delay: 1.2s; }
+        .sparkle:nth-child(7) { left: 60%; top: 85%; animation-delay: 2s; }
+        .sparkle:nth-child(8) { left: 85%; top: 25%; animation-delay: 2.8s; }
+        
+        /* GOLDENE ÜBERSCHRIFT (wie "PURE LUXURY") */
+        .gold-headline {
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            
+            /* CHAMPAGNER-GOLD FARBE */
+            color: #D4AF37;
+            
+            /* SUBTILER GLOW */
+            text-shadow: 
+                0 0 15px rgba(255, 215, 0, 0.6),
+                0 0 30px rgba(218, 165, 32, 0.4),
+                0 0 45px rgba(184, 134, 11, 0.2);
+            
+            text-align: center;
+            margin-bottom: 60px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 5;
+            
+            animation: headlineGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes headlineGlow {
+            0%, 100% {
+                text-shadow: 
+                    0 0 15px rgba(255, 215, 0, 0.6),
+                    0 0 30px rgba(218, 165, 32, 0.4),
+                    0 0 45px rgba(184, 134, 11, 0.2);
+            }
+            50% {
+                text-shadow: 
+                    0 0 20px rgba(255, 215, 0, 0.8),
+                    0 0 40px rgba(218, 165, 32, 0.6),
+                    0 0 60px rgba(184, 134, 11, 0.3);
+            }
+        }
+        
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* TEXT-BOX (wie "TOPSELLER!") */
+        .text-box {
+            background: linear-gradient(135deg, 
+                rgba(240, 235, 220, 0.95) 0%,
+                rgba(250, 245, 230, 0.95) 100%
+            );
+            border: 2px solid rgba(218, 165, 32, 0.5);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 0 20px rgba(218, 165, 32, 0.3),
+                0 0 40px rgba(218, 165, 32, 0.1),
+                inset 0 0 30px rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .text-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 0%,
+                rgba(255, 215, 0, 0.1) 50%,
+                transparent 100%
+            );
+            animation: boxShine 3s linear infinite;
+        }
+        
+        @keyframes boxShine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .text-box:hover {
+            box-shadow: 
+                0 0 30px rgba(218, 165, 32, 0.5),
+                0 0 60px rgba(218, 165, 32, 0.2),
+                inset 0 0 40px rgba(255, 215, 0, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .text-box h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #3C3C3C;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .text-box p {
+            font-size: 16px;
+            color: #5A5A5A;
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .text-box .highlight {
+            color: #B8860B;
+            font-weight: 700;
+        }
+        
+        /* ANIMATED BORDER */
+        .animated-border {
+            position: relative;
+            border-radius: 12px;
+            padding: 4px;
+            background: linear-gradient(45deg, 
+                #8B7500, #B8860B, #DAA520, #FFD700, 
+                #FFC125, #FFD700, #DAA520, #B8860B, #8B7500
+            );
+            background-size: 400% 400%;
+            animation: gradientFlow 6s ease infinite;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.5),
+                0 0 60px rgba(218, 165, 32, 0.3);
+        }
+        
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-border-inner {
+            background: linear-gradient(135deg, 
+                rgba(0, 0, 0, 0.95) 0%,
+                rgba(20, 20, 20, 0.95) 100%
+            );
+            border-radius: 8px;
+            padding: 40px;
+            height: 100%;
+            text-align: center;
+        }
+        
+        /* Feature Icon */
+        .feature-icon {
+            font-size: 72px;
+            color: #FFD700;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+            animation: iconPulse 2.5s ease-in-out infinite;
+            margin-bottom: 25px;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+                transform: scale(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 1));
+                transform: scale(1.05);
+            }
+        }
+        
+        .feature-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #D4AF37;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.8;
+        }
+        
+        .feature-desc .highlight {
+            color: #FFD700;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, 
+                rgba(240, 235, 220, 0.95) 0%,
+                rgba(250, 245, 230, 0.95) 100%
+            );
+            border: 2px solid rgba(218, 165, 32, 0.6);
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 20;
+            max-width: 300px;
+            box-shadow: 
+                0 0 20px rgba(218, 165, 32, 0.4),
+                0 0 40px rgba(218, 165, 32, 0.2);
+        }
+        
+        .info-badge h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #3C3C3C;
+            margin-bottom: 8px;
+        }
+        
+        .info-badge p {
+            font-size: 12px;
+            color: #5A5A5A;
+            line-height: 1.4;
+            margin-bottom: 4px;
+        }
+        
+        .info-badge .highlight {
+            color: #B8860B;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Diagonale Lichtstrahlen -->
+        <div class="light-rays"></div>
+        
+        <!-- Diamant-Partikel -->
+        <div class="sparkle-container">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        
+        <div class="info-badge">
+            <h4>✅ PERFEKTE GOLD-EFFEKTE</h4>
+            <p><strong>Basiert auf:</strong></p>
+            <p>✅ <span class="highlight">Iconic Elixirs</span> Bild</p>
+            <p>✅ <span class="highlight">Aloe Vera</span> Bild</p>
+            <p>✅ Champagner-Gold (#D4AF37)</p>
+            <p>✅ Lichtstrahlen diagonal</p>
+            <p>✅ Diamant-Partikel</p>
+            <p>✅ Massiver Glow</p>
+        </div>
+        
+        <h1 class="gold-headline">ALOE VERA<br>77 MIO. LITER<br>MARKTFÜHRER</h1>
+        
+        <div class="grid-2col">
+            <div>
+                <div class="text-box">
+                    <h3>TOPSELLER!</h3>
+                    <p>77 Millionen verkaufte Flaschen weltweit</p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>MARKTFÜHRER</h3>
+                    <p>Nr. 1 in Europa für <span class="highlight">Aloe Vera</span></p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>PREMIUM QUALITÄT</h3>
+                    <p>Mit <span class="highlight">Fresenius-Zertifikat</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="animated-border">
+                    <div class="animated-border-inner">
+                        <i class="fas fa-gem feature-icon"></i>
+                        <div class="feature-title">PURE LUXURY</div>
+                        <div class="feature-desc">
+                            <span class="highlight">Champagner-Gold</span><br>
+                            Farbe: #D4AF37<br><br>
+                            Diagonale Lichtstrahlen<br>
+                            Diamant-Partikel<br>
+                            Massiver Glow<br>
+                            Pulsierender Rahmen<br><br>
+                            <span class="highlight">Wie in den Beispielen!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,10 @@
+{
+  "name": "image-processor-v2",
+  "version": "2.0.0",
+  "description": "Image processor with strict original preservation",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1"
+  }
+}
+

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORIGINAL GOLD-FARBEN - WIE DEINE PRÄSENTATION!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+        
+        /* ORIGINAL GOLD-GRADIENT aus deiner CSS! */
+        :root {
+            --gold-gradient: linear-gradient(135deg, 
+                #9B7E3C 0%, 
+                #C9A961 15%, 
+                #E9D78E 30%, 
+                #F4E4A6 50%, 
+                #E9D78E 70%, 
+                #D5B455 85%, 
+                #9B7E3C 100%
+            );
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            padding: 80px 60px;
+            border-radius: 8px;
+            
+            /* GOLDENER RAHMEN (Original!) */
+            border: 3px solid transparent;
+            background: 
+                linear-gradient(#000, #000) padding-box,
+                var(--gold-gradient) border-box;
+            
+            /* ORIGINAL GLOW aus deiner CSS! */
+            box-shadow: 
+                0 0 40px rgba(233, 215, 142, 0.4),
+                0 0 80px rgba(233, 215, 142, 0.2),
+                inset 0 0 30px rgba(233, 215, 142, 0.15);
+            
+            /* ORIGINAL ANIMATION aus deiner CSS! */
+            animation: borderPulse 4s ease-in-out infinite;
+        }
+        
+        /* ORIGINAL ANIMATION aus deiner CSS! */
+        @keyframes borderPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 40px rgba(233, 215, 142, 0.4),
+                    0 0 80px rgba(233, 215, 142, 0.2),
+                    inset 0 0 30px rgba(233, 215, 142, 0.15);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 60px rgba(233, 215, 142, 0.6),
+                    0 0 120px rgba(233, 215, 142, 0.3),
+                    inset 0 0 40px rgba(233, 215, 142, 0.2);
+            }
+        }
+        
+        /* VIGNETTE (Original!) */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* GOLDENE PARTIKEL (Original!) */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, rgba(233, 215, 142, 1) 0%, rgba(233, 215, 142, 0) 70%);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(233, 215, 142, 0.8);
+        }
+        
+        /* ORIGINAL ANIMATION aus deiner CSS! */
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Partikel Staggering (Original!) */
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 8s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; animation-duration: 9s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; animation-duration: 7s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; animation-duration: 10s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; animation-duration: 8s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 5s; animation-duration: 9s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 6s; animation-duration: 7s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 7s; animation-duration: 10s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 1.5s; animation-duration: 8s; }
+        .particle:nth-child(10) { left: 15%; animation-delay: 2.5s; animation-duration: 9s; }
+        .particle:nth-child(11) { left: 25%; animation-delay: 3.5s; animation-duration: 8s; }
+        .particle:nth-child(12) { left: 35%; animation-delay: 4.5s; animation-duration: 9s; }
+        .particle:nth-child(13) { left: 45%; animation-delay: 5.5s; animation-duration: 7s; }
+        .particle:nth-child(14) { left: 55%; animation-delay: 6.5s; animation-duration: 10s; }
+        .particle:nth-child(15) { left: 65%; animation-delay: 0.5s; animation-duration: 8s; }
+        
+        /* ÜBERSCHRIFT (Original Effekte!) */
+        .headline {
+            font-size: 56px;
+            font-weight: 900;
+            color: #E9D78E;  /* ORIGINAL FARBE! */
+            
+            /* ORIGINAL TEXT-SHADOW aus deiner CSS! */
+            text-shadow: 
+                0 0 20px rgba(233, 215, 142, 0.8),
+                0 0 40px rgba(233, 215, 142, 0.5),
+                0 0 60px rgba(233, 215, 142, 0.3);
+            
+            /* ORIGINAL ANIMATION aus deiner CSS! */
+            animation: headlineGlow 3s ease-in-out infinite;
+            transform-style: preserve-3d;
+            
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* ORIGINAL ANIMATION aus deiner CSS! */
+        @keyframes headlineGlow {
+            0%, 100% { 
+                filter: brightness(1) drop-shadow(0 0 10px rgba(233, 215, 142, 0.5));
+                transform: translateZ(0);
+            }
+            50% { 
+                filter: brightness(1.2) drop-shadow(0 0 20px rgba(233, 215, 142, 0.8));
+                transform: translateZ(5px);
+            }
+        }
+        
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* TEXT-BOX (wie in Beispiel-Bildern!) */
+        .text-box {
+            background: rgba(245, 240, 225, 0.95);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            
+            /* Gold-Border */
+            background: 
+                linear-gradient(rgba(245, 240, 225, 0.95), rgba(245, 240, 225, 0.95)) padding-box,
+                var(--gold-gradient) border-box;
+            
+            box-shadow: 
+                0 0 20px rgba(233, 215, 142, 0.3),
+                0 0 40px rgba(233, 215, 142, 0.1);
+            
+            transition: all 0.3s ease;
+        }
+        
+        .text-box:hover {
+            box-shadow: 
+                0 0 30px rgba(233, 215, 142, 0.4),
+                0 0 60px rgba(233, 215, 142, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .text-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #3C3C3C;
+            margin-bottom: 8px;
+        }
+        
+        .text-box p {
+            font-size: 16px;
+            color: #5A5A5A;
+            line-height: 1.5;
+        }
+        
+        .text-box .highlight {
+            color: #9B7E3C;
+            font-weight: 700;
+        }
+        
+        /* FEATURE BOX */
+        .feature-box {
+            border: 3px solid transparent;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            
+            /* Gold-Border */
+            background: 
+                linear-gradient(#000, #000) padding-box,
+                var(--gold-gradient) border-box;
+            
+            box-shadow: 
+                0 0 30px rgba(233, 215, 142, 0.4),
+                0 0 60px rgba(233, 215, 142, 0.2);
+        }
+        
+        .feature-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #E9D78E;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(233, 215, 142, 0.6);
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        
+        .feature-desc .highlight {
+            color: #E9D78E;
+            font-weight: 700;
+        }
+        
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(245, 240, 225, 0.95);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 20;
+            max-width: 320px;
+            
+            /* Gold-Border */
+            background: 
+                linear-gradient(rgba(245, 240, 225, 0.95), rgba(245, 240, 225, 0.95)) padding-box,
+                var(--gold-gradient) border-box;
+            
+            box-shadow: 
+                0 0 20px rgba(233, 215, 142, 0.4),
+                0 0 40px rgba(233, 215, 142, 0.2);
+        }
+        
+        .info-badge h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #3C3C3C;
+            margin-bottom: 10px;
+        }
+        
+        .info-badge p {
+            font-size: 12px;
+            color: #5A5A5A;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
+        
+        .info-badge .highlight {
+            color: #9B7E3C;
+            font-weight: 700;
+        }
+        
+        .info-badge code {
+            background: rgba(155, 126, 60, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #9B7E3C;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Goldene Partikel (15 Stück, wie Original!) -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="info-badge">
+            <h4>✅ ORIGINAL FARBEN</h4>
+            <p><strong>Aus deiner wow-effects.css:</strong></p>
+            <p>• Gold: <code>#9B7E3C</code> → <code>#F4E4A6</code></p>
+            <p>• Glow: <code>rgba(233,215,142,...)</code></p>
+            <p>• Text: <code>#E9D78E</code></p>
+            <p><br><strong>Wie Beispiel-Bilder:</strong></p>
+            <p>• Goldener Rahmen ✅</p>
+            <p>• Text-Boxen hell + dunkel ✅</p>
+            <p>• 15 Partikel ✅</p>
+            <p>• Pulsierender Glow ✅</p>
+        </div>
+        
+        <h1 class="headline">ALOE VERA<br>77 MIO. LITER<br>MARKTFÜHRER</h1>
+        
+        <div class="grid-2col">
+            <div>
+                <div class="text-box">
+                    <h3>TOPSELLER!</h3>
+                    <p>77 Millionen verkaufte Flaschen weltweit</p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>MARKTFÜHRER</h3>
+                    <p>Nr. 1 in Europa für <span class="highlight">Aloe Vera</span></p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>PREMIUM QUALITÄT</h3>
+                    <p>Mit <span class="highlight">Fresenius-Zertifikat</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="feature-box">
+                    <div class="feature-icon">👑</div>
+                    <div class="feature-title">ORIGINAL GOLD</div>
+                    <div class="feature-desc">
+                        <span class="highlight">Aus deiner CSS!</span><br><br>
+                        Gold-Gradient: 8 Stufen<br>
+                        #9B7E3C → #F4E4A6<br><br>
+                        Glow: rgba(233,215,142,...)<br>
+                        Text: #E9D78E<br><br>
+                        Pulsierender Rahmen<br>
+                        15 Goldene Partikel<br><br>
+                        <span class="highlight">Keine Raterei mehr!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,30 @@
+    overflow: hidden;
+}
+
+.gold-border-circle {
+    --gold-fill: #000; /* Standard: schwarz, kann pro Element überschrieben werden */
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background: 
+        linear-gradient(var(--gold-fill), var(--gold-fill)) padding-box,
+        var(--gold-gradient) border-box;
+    background-clip: padding-box, border-box;
+    overflow: hidden;
+}
+
+/* Helper class for white backgrounds (e.g., certification badges) */
+.white-fill {
+    --gold-fill: #fff;
+}
+
+/* Safety rule: Images inside gold-border containers inherit border-radius */
+.gold-border > img,
+.gold-border-circle > img {
+    display: block;
+    border-radius: inherit;
+}
+
+/* Legacy class name support - redirect to new class */
+.gold-gradient-border {
+    --gold-fill: #000;
+    border: 3px solid transparent;

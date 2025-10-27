@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEMO: ECHTES GOLD (nicht gelblich!)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            padding: 80px 60px;
+            border: 3px solid;
+            /* NEUER GOLD-GRADIENT - ECHTES GOLD! */
+            border-image: linear-gradient(135deg, #8B7500, #B8860B, #DAA520, #FFD700, #DAA520, #B8860B, #8B7500) 1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFD700; /* ECHTES GOLD */
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 20;
+            max-width: 350px;
+        }
+        
+        .info-badge h4 {
+            font-size: 18px;
+            font-weight: 700;
+            /* ECHTES GOLD */
+            background: linear-gradient(135deg, #8B7500, #FFD700, #8B7500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .info-badge p {
+            font-size: 14px;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        
+        .color-sample {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .color-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Particles - ECHTES GOLD */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            /* ECHTES GOLD */
+            background: radial-gradient(circle, #FFD700 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float 7s ease-in infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .particle:nth-child(6) { left: 60%; animation-delay: 0.5s; }
+        .particle:nth-child(7) { left: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(8) { left: 80%; animation-delay: 2.5s; }
+        .particle:nth-child(9) { left: 90%; animation-delay: 3.5s; }
+        .particle:nth-child(10) { left: 15%; animation-delay: 4.5s; }
+        .particle:nth-child(11) { left: 25%; animation-delay: 0.8s; }
+        .particle:nth-child(12) { left: 35%; animation-delay: 1.8s; }
+        .particle:nth-child(13) { left: 45%; animation-delay: 2.8s; }
+        .particle:nth-child(14) { left: 55%; animation-delay: 3.8s; }
+        .particle:nth-child(15) { left: 65%; animation-delay: 4.8s; }
+        
+        /* SHIMMER TEXT - ECHTES GOLD */
+        .shimmer-text {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(
+                90deg,
+                #8B7500 0%,
+                #B8860B 20%,
+                #DAA520 35%,
+                #FFD700 50%,
+                #DAA520 65%,
+                #B8860B 80%,
+                #8B7500 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+        
+        /* GLASSMORPHISM - ECHTES GOLD */
+        .glass-box {
+            background: rgba(218, 165, 32, 0.1); /* DAA520 mit 10% Opacity */
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 1px solid rgba(255, 215, 0, 0.3); /* FFD700 */
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.37),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            margin-bottom: 25px;
+        }
+        
+        .glass-box h3 {
+            font-size: 24px;
+            font-weight: 700;
+            /* ECHTES GOLD */
+            background: linear-gradient(135deg, #8B7500, #FFD700, #8B7500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        
+        .glass-box p {
+            font-size: 18px;
+            color: #FFFFFF;
+            line-height: 1.5;
+        }
+        
+        /* ANIMATED BORDER - ECHTES GOLD */
+        .animated-border {
+            position: relative;
+            border-radius: 16px;
+            padding: 4px;
+            background: linear-gradient(45deg, #8B7500, #B8860B, #DAA520, #FFD700, #FFC125, #DAA520, #B8860B, #8B7500);
+            background-size: 300% 300%;
+            animation: gradientRotate 4s ease infinite;
+        }
+        
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-border-inner {
+            background: #000;
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+            text-align: center;
+        }
+        
+        /* GLOW PULSE - ECHTES GOLD */
+        .glow-hover {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        
+        .glow-hover:hover {
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.8),    /* FFD700 */
+                0 0 40px rgba(218, 165, 32, 0.6),   /* DAA520 */
+                0 0 60px rgba(184, 134, 11, 0.4),   /* B8860B */
+                0 0 80px rgba(139, 117, 0, 0.2);    /* 8B7500 */
+            transform: scale(1.03) translateY(-5px);
+            filter: brightness(1.15);
+        }
+        
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* Feature Icon - ECHTES GOLD */
+        .feature-icon {
+            font-size: 48px;
+            background: linear-gradient(135deg, #8B7500, #FFD700, #8B7500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+        
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.5;
+        }
+        
+        /* Comparison */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .comparison-box {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 16px;
+            border: 3px solid;
+        }
+        
+        .comparison-box.old {
+            border-color: #E9D78E; /* ALT - Gelblich */
+        }
+        
+        .comparison-box.new {
+            border-color: #FFD700; /* NEU - Echtes Gold */
+        }
+        
+        .comparison-box h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .comparison-box.old h3 {
+            color: #E9D78E; /* ALT */
+        }
+        
+        .comparison-box.new h3 {
+            background: linear-gradient(135deg, #8B7500, #FFD700, #8B7500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .comparison-box p {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="info-badge">
+            <h4>🏆 ECHTES GOLD (nicht gelblich!)</h4>
+            <p><strong>Neue Farben:</strong></p>
+            <div class="color-sample">
+                <div class="color-box" style="background: #8B7500;" title="#8B7500"></div>
+                <div class="color-box" style="background: #B8860B;" title="#B8860B"></div>
+                <div class="color-box" style="background: #DAA520;" title="#DAA520"></div>
+                <div class="color-box" style="background: #FFD700;" title="#FFD700"></div>
+                <div class="color-box" style="background: #FFC125;" title="#FFC125"></div>
+            </div>
+            <p style="margin-top: 12px; font-size: 13px;">Mehr Braun/Orange-Töne = Echtes Gold!</p>
+        </div>
+        
+        <h1 class="shimmer-text">ECHTES GOLD<br>NICHT GELBLICH!</h1>
+        
+        <div class="grid-2col">
+            <div>
+                <div class="glass-box glow-hover">
+                    <h3>✨ SHIMMER TEXT</h3>
+                    <p>Jetzt mit echtem Gold-Glanz!</p>
+                </div>
+                
+                <div class="glass-box glow-hover">
+                    <h3>🔮 GLASSMORPHISM</h3>
+                    <p>Gold-Töne statt Gelb!</p>
+                </div>
+                
+                <div class="glass-box glow-hover">
+                    <h3>💎 BUSINESS-TAUGLICH</h3>
+                    <p>Edel und luxuriös!</p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="animated-border glow-hover">
+                    <div class="animated-border-inner">
+                        <i class="fas fa-crown feature-icon"></i>
+                        <div class="feature-title">ECHTES GOLD</div>
+                        <div class="feature-desc">Mit Braun/Orange-Tönen<br>Wirkt wie echtes Gold<br>Nicht gelblich!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="comparison">
+            <div class="comparison-box old">
+                <h3>❌ ALT (zu gelblich)</h3>
+                <p><strong>Hauptfarbe:</strong> #E9D78E<br>
+                <strong>Problem:</strong> Zu viel Gelb-Anteil<br>
+                <strong>Wirkung:</strong> Wirkt wie Zitronengelb, nicht wie Gold</p>
+            </div>
+            
+            <div class="comparison-box new">
+                <h3>✅ NEU (echtes Gold)</h3>
+                <p><strong>Hauptfarbe:</strong> #FFD700<br>
+                <strong>Lösung:</strong> Mehr Braun/Orange-Töne<br>
+                <strong>Wirkung:</strong> Wirkt wie echtes Gold!</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

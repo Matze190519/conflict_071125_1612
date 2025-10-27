@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test-Folien Übersicht - Premium Black-Gold Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            color: #FFFFFF;
+            padding: 60px 40px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #CCCCCC;
+            margin-bottom: 60px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 30px;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #9B7E3C, #E9D78E, #9B7E3C) 1;
+            transition: all 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(233, 215, 142, 0.4);
+        }
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        .card-desc {
+            font-size: 16px;
+            color: #CCCCCC;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .card-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            color: #000000;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        .card-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(233, 215, 142, 0.5);
+        }
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .status.ready {
+            background: #2ecc71;
+            color: #000000;
+        }
+        .status.pending {
+            background: #f39c12;
+            color: #000000;
+        }
+        .info-box {
+            background: #1a1a1a;
+            border-left: 4px solid #E9D78E;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        .info-box h3 {
+            color: #E9D78E;
+            margin-bottom: 10px;
+        }
+        .info-box p {
+            color: #CCCCCC;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Test-Folien Übersicht</h1>
+        <p class="subtitle">Premium Black-Gold Design System - 5 Test-Folien</p>
+        
+        <div class="info-box">
+            <h3>✅ Was wurde implementiert:</h3>
+            <p>
+                <strong>Premium Image Frames:</strong> Schwarzer Hintergrund, goldener Rahmen mit Gradient, 
+                massiver Glow-Effekt (3 Schichten), Glasselemente, Hexagone, goldene Sterne.<br><br>
+                <strong>Zero-Risiko:</strong> Alle Original-Bilder bleiben unverändert - nur CSS-Overlay!<br><br>
+                <strong>Konsistentes Design:</strong> Exakt gleicher Style über alle Bilder hinweg.
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <span class="status ready">✅ FERTIG</span>
+                <h2 class="card-title">Folie 8: Aloe Vera</h2>
+                <p class="card-desc">
+                    Hauptbild mit Premium-Frame + 3 Zertifikats-Kreise (Dermatest, Fermentiert, IASC).
+                    Perfekt kreisförmige Rahmen, mittig zentriert.
+                </p>
+                <a href="folie_08_TEST.html" class="card-link" target="_blank">Folie öffnen →</a>
+            </div>
+
+            <div class="card">
+                <span class="status pending">⏳ IN ARBEIT</span>
+                <h2 class="card-title">Folie 7: Qualität Made in Germany</h2>
+                <p class="card-desc">
+                    Mehrere Bilder (Produktion, Aloe Vera Ernte, 20.000 Liter).
+                    Test für Multi-Image-Layout mit Premium-Frames.
+                </p>
+                <a href="folie_07_TEST.html" class="card-link" target="_blank">Folie öffnen →</a>
+            </div>
+
+            <div class="card">
+                <span class="status pending">⏳ IN ARBEIT</span>
+                <h2 class="card-title">Folie 17: ZeitGard</h2>
+                <p class="card-desc">
+                    ZeitGard Produkt-Präsentation.
+                    Test für Produkt-Bilder mit Spiegelung.
+                </p>
+                <a href="folie_17_TEST.html" class="card-link" target="_blank">Folie öffnen →</a>
+            </div>
+
+            <div class="card">
+                <span class="status pending">⏳ IN ARBEIT</span>
+                <h2 class="card-title">Folie 19: Iconic Elixirs</h2>
+                <p class="card-desc">
+                    Iconic Elixirs Produkt-Präsentation.
+                    Test für Luxus-Produkte mit Premium-Frame.
+                </p>
+                <a href="folie_19_TEST.html" class="card-link" target="_blank">Folie öffnen →</a>
+            </div>
+
+            <div class="card">
+                <span class="status pending">⏳ IN ARBEIT</span>
+                <h2 class="card-title">Folie 4: Produkte</h2>
+                <p class="card-desc">
+                    Produkt-Übersicht.
+                    Test für Produkt-Grid mit Premium-Frames.
+                </p>
+                <a href="folie_04_TEST.html" class="card-link" target="_blank">Folie öffnen →</a>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🚀 Nächste Schritte:</h3>
+            <p>
+                1. Feedback zu Folie 8 einholen<br>
+                2. Premium-Design auf Folien 7, 17, 19, 4 anwenden<br>
+                3. Alle 5 Test-Folien prüfen<br>
+                4. Bei Freigabe: Alle 39 Folien upgraden<br>
+                5. PDF-Export testen
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINALE KORREKTE GOLD-EFFEKTE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            overflow-x: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 100px 20px;
+        }
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            padding: 80px 60px;
+            border-radius: 8px;
+            overflow: visible;
+            
+            /* DOPPELTER GOLDENER RAHMEN */
+            border: 3px solid transparent;
+            border-image: linear-gradient(135deg,
+                #6B4423 0%,
+                #9B7E3C 25%,
+                #C9A961 50%,
+                #E9D78E 75%,
+                #C9A961 85%,
+                #9B7E3C 95%,
+                #6B4423 100%
+            ) 1;
+            
+            /* SUBTILER GLOW (nicht massiv!) */
+            box-shadow: 
+                0 0 15px rgba(201, 169, 97, 0.4),
+                0 0 30px rgba(201, 169, 97, 0.2),
+                0 0 45px rgba(201, 169, 97, 0.1);
+            
+            /* Innerer Rahmen */
+            outline: 2px solid rgba(155, 126, 60, 0.6);
+            outline-offset: -8px;
+        }
+        
+        /* VIGNETTE */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* SPOTLIGHT-EFFEKT */
+        .spotlight {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                ellipse at 20% 50%,
+                rgba(201, 169, 97, 0.25) 0%,
+                rgba(201, 169, 97, 0.1) 30%,
+                transparent 60%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(240, 235, 220, 0.95);
+            border: 2px solid rgba(201, 169, 97, 0.6);
+            border-radius: 12px;
+            padding: 15px 20px;
+            z-index: 20;
+            max-width: 350px;
+            box-shadow: 
+                0 0 15px rgba(201, 169, 97, 0.3),
+                0 0 30px rgba(201, 169, 97, 0.1);
+        }
+        
+        .info-badge h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2C2C2C;
+            margin-bottom: 10px;
+        }
+        
+        .info-badge p {
+            font-size: 13px;
+            color: #4A4A4A;
+            line-height: 1.5;
+            margin-bottom: 5px;
+        }
+        
+        .info-badge .highlight {
+            color: #9B7E3C;
+            font-weight: 700;
+        }
+        
+        /* GOLDENE PARTIKEL (subtil!) */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, rgba(201, 169, 97, 1) 0%, rgba(201, 169, 97, 0) 70%);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(201, 169, 97, 0.6);
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .particle:nth-child(1) { left: 15%; animation-delay: 0s; animation-duration: 8s; }
+        .particle:nth-child(2) { left: 35%; animation-delay: 2s; animation-duration: 9s; }
+        .particle:nth-child(3) { left: 55%; animation-delay: 4s; animation-duration: 7s; }
+        .particle:nth-child(4) { left: 75%; animation-delay: 6s; animation-duration: 10s; }
+        .particle:nth-child(5) { left: 85%; animation-delay: 1s; animation-duration: 8s; }
+        
+        /* FUNKELN-PARTIKEL (Diamanten!) */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #C9A961;
+            transform: rotate(45deg);
+            box-shadow: 
+                0 0 5px rgba(201, 169, 97, 0.8),
+                0 0 10px rgba(201, 169, 97, 0.4);
+            animation: twinkle 2s ease-in-out infinite;
+            opacity: 0;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: rotate(45deg) scale(0);
+            }
+            50% { 
+                opacity: 1; 
+                transform: rotate(45deg) scale(1);
+            }
+        }
+        
+        .sparkle:nth-child(1) { left: 15%; top: 25%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { left: 35%; top: 45%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { left: 55%; top: 65%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { left: 75%; top: 35%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { left: 85%; top: 55%; animation-delay: 2s; }
+        
+        /* LESBARE GOLD-ÜBERSCHRIFT */
+        .gold-headline {
+            font-size: 56px;
+            font-weight: 900;
+            color: #E9D78E;  /* Gold, aber NICHT zu hell! */
+            
+            /* Subtiler Glow */
+            text-shadow: 
+                0 0 10px rgba(233, 215, 142, 0.5),
+                0 0 20px rgba(233, 215, 142, 0.3);
+            
+            /* Subtiler Filter */
+            filter: brightness(1.1) drop-shadow(0 0 10px rgba(233, 215, 142, 0.4));
+            
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.2;
+            position: relative;
+            z-index: 5;
+            
+            /* Subtile Shimmer-Animation */
+            animation: subtleShimmer 4s ease-in-out infinite;
+        }
+        
+        @keyframes subtleShimmer {
+            0%, 100% { 
+                filter: brightness(1.1) drop-shadow(0 0 10px rgba(233, 215, 142, 0.4));
+                text-shadow: 
+                    0 0 10px rgba(233, 215, 142, 0.5),
+                    0 0 20px rgba(233, 215, 142, 0.3);
+            }
+            50% { 
+                filter: brightness(1.2) drop-shadow(0 0 15px rgba(233, 215, 142, 0.5));
+                text-shadow: 
+                    0 0 15px rgba(233, 215, 142, 0.6),
+                    0 0 30px rgba(233, 215, 142, 0.4);
+            }
+        }
+        
+        /* Grid Layout */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            position: relative;
+            z-index: 5;
+        }
+        
+        /* TEXT-BOX mit hellem Hintergrund */
+        .text-box {
+            background: rgba(240, 235, 220, 0.95);
+            border: 2px solid rgba(201, 169, 97, 0.6);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            box-shadow: 
+                0 0 15px rgba(201, 169, 97, 0.3),
+                0 0 30px rgba(201, 169, 97, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .text-box:hover {
+            box-shadow: 
+                0 0 20px rgba(201, 169, 97, 0.4),
+                0 0 40px rgba(201, 169, 97, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .text-box h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2C2C2C;  /* DUNKLE SCHRIFT! */
+            margin-bottom: 8px;
+        }
+        
+        .text-box p {
+            font-size: 16px;
+            color: #4A4A4A;  /* Dunkelgrau */
+            line-height: 1.5;
+        }
+        
+        .text-box .highlight {
+            color: #9B7E3C;  /* Gold-Akzent */
+            font-weight: 700;
+        }
+        
+        /* ANIMATED BORDER */
+        .animated-border {
+            position: relative;
+            border-radius: 12px;
+            padding: 3px;
+            background: linear-gradient(45deg, #6B4423, #9B7E3C, #C9A961, #E9D78E, #C9A961, #9B7E3C, #6B4423);
+            background-size: 300% 300%;
+            animation: gradientRotate 4s ease infinite;
+            box-shadow: 
+                0 0 20px rgba(201, 169, 97, 0.3),
+                0 0 40px rgba(201, 169, 97, 0.1);
+        }
+        
+        @keyframes gradientRotate {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-border-inner {
+            background: #000;
+            border-radius: 9px;
+            padding: 30px;
+            height: 100%;
+            text-align: center;
+        }
+        
+        /* Feature Icon */
+        .feature-icon {
+            font-size: 56px;
+            color: #E9D78E;
+            filter: drop-shadow(0 0 10px rgba(233, 215, 142, 0.5));
+            animation: iconPulse 2s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { 
+                filter: drop-shadow(0 0 10px rgba(233, 215, 142, 0.5));
+            }
+            50% { 
+                filter: drop-shadow(0 0 15px rgba(233, 215, 142, 0.7));
+            }
+        }
+        
+        .feature-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #E9D78E;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(233, 215, 142, 0.3);
+        }
+        
+        .feature-desc {
+            font-size: 16px;
+            color: #FFFFFF;
+            line-height: 1.6;
+        }
+        
+        .feature-desc .highlight {
+            color: #E9D78E;
+            font-weight: 700;
+        }
+        
+        /* Vergleichs-Box */
+        .comparison {
+            background: rgba(240, 235, 220, 0.95);
+            border: 2px solid rgba(201, 169, 97, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 40px;
+            box-shadow: 
+                0 0 15px rgba(201, 169, 97, 0.3),
+                0 0 30px rgba(201, 169, 97, 0.1);
+        }
+        
+        .comparison h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2C2C2C;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .comparison-item {
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .comparison-item.wrong {
+            background: rgba(255, 100, 100, 0.1);
+            border: 2px solid rgba(255, 100, 100, 0.3);
+        }
+        
+        .comparison-item.correct {
+            background: rgba(100, 255, 100, 0.1);
+            border: 2px solid rgba(100, 255, 100, 0.3);
+        }
+        
+        .comparison-item h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .comparison-item.wrong h4 {
+            color: #CC0000;
+        }
+        
+        .comparison-item.correct h4 {
+            color: #008800;
+        }
+        
+        .comparison-item p {
+            font-size: 14px;
+            color: #4A4A4A;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Spotlight-Effekt -->
+        <div class="spotlight"></div>
+        
+        <!-- Goldene Partikel (nur 5!) -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <!-- Funkeln-Partikel (Diamanten, nur 5!) -->
+        <div class="sparkle-container">
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+            <div class="sparkle"></div>
+        </div>
+        
+        <div class="info-badge">
+            <h4>✅ FINALE KORREKTE GOLD-EFFEKTE</h4>
+            <p><strong>Basierend auf Beispiel-Bildern:</strong></p>
+            <p>✅ <span class="highlight">Lesbare Überschriften</span> (Gold #E9D78E)</p>
+            <p>✅ <span class="highlight">Subtiler Glow</span> (max 45px)</p>
+            <p>✅ <span class="highlight">Doppelter Rahmen</span></p>
+            <p>✅ <span class="highlight">Spotlight-Effekt</span></p>
+            <p>✅ <span class="highlight">Text-Boxen</span> (hell + dunkel)</p>
+            <p style="margin-top: 10px; font-size: 12px;" class="highlight">Schrift ist lesbar!</p>
+        </div>
+        
+        <h1 class="gold-headline">ALOE VERA<br>77 MIO. LITER<br>MARKTFÜHRER</h1>
+        
+        <div class="grid-2col">
+            <div>
+                <div class="text-box">
+                    <h3>TOPSELLER!</h3>
+                    <p>77 Millionen verkaufte Flaschen weltweit</p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>MARKTFÜHRER</h3>
+                    <p>Nr. 1 in Europa für <span class="highlight">Aloe Vera</span></p>
+                </div>
+                
+                <div class="text-box">
+                    <h3>PREMIUM QUALITÄT</h3>
+                    <p>Mit <span class="highlight">Fresenius-Zertifikat</span></p>
+                </div>
+            </div>
+            
+            <div>
+                <div class="animated-border">
+                    <div class="animated-border-inner">
+                        <i class="fas fa-crown feature-icon"></i>
+                        <div class="feature-title">KORREKTE EFFEKTE</div>
+                        <div class="feature-desc">
+                            <span class="highlight">Subtiler Glow</span><br><br>
+                            3 Box-Shadow-Schichten<br>
+                            Max 45px Glow<br>
+                            Doppelter Rahmen<br>
+                            Spotlight-Effekt<br>
+                            5 Partikel (nicht 15!)<br><br>
+                            <span class="highlight">Schrift ist lesbar!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="comparison">
+            <h3>VERGLEICH: VORHER ❌ vs JETZT ✅</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item wrong">
+                    <h4>❌ VORHER (zu hell!)</h4>
+                    <p><strong>Überschrift:</strong> Weiß (#FFFFFF) im Gradient</p>
+                    <p><strong>Glow:</strong> 9 Schichten, bis 220px</p>
+                    <p><strong>Brightness:</strong> 1.4-1.6</p>
+                    <p><strong>Partikel:</strong> 15 Stück</p>
+                    <p><strong>Problem:</strong> <em>Schrift nicht lesbar!</em></p>
+                </div>
+                
+                <div class="comparison-item correct">
+                    <h4>✅ JETZT (perfekt!)</h4>
+                    <p><strong>Überschrift:</strong> Gold (#E9D78E), kein Weiß!</p>
+                    <p><strong>Glow:</strong> 3 Schichten, max 45px</p>
+                    <p><strong>Brightness:</strong> 1.1-1.2</p>
+                    <p><strong>Partikel:</strong> 5 Stück</p>
+                    <p><strong>Ergebnis:</strong> <em>Schrift ist lesbar!</em></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

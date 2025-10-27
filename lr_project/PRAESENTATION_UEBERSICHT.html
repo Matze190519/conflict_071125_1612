@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LR Präsentation - Übersicht (Premium Black-Gold)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #FFD700;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #FFD700, #FFF4A3, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #FFF4A3;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #FFF4A3;
+            margin-top: 5px;
+        }
+        
+        .slides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .slide-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .slide-card:hover::before {
+            opacity: 1;
+        }
+        
+        .slide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+            border-color: #FFF4A3;
+        }
+        
+        .slide-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        .slide-title {
+            font-size: 1.1em;
+            color: #FFF4A3;
+            margin-bottom: 15px;
+            min-height: 50px;
+        }
+        
+        .slide-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFF4A3);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .slide-link:hover {
+            background: linear-gradient(135deg, #FFF4A3, #FFD700);
+            transform: scale(1.05);
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid #FFD700;
+        }
+        
+        .nav-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFD700, #FFF4A3);
+            color: #000;
+            padding: 15px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: linear-gradient(135deg, #FFF4A3, #FFD700);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 LR LIFESTYLE PRÄSENTATION</h1>
+        <p class="subtitle">Premium Black-Gold Design Edition</p>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number">44</div>
+                <div class="stat-label">Folien</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">51</div>
+                <div class="stat-label">Verarbeitete Bilder</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">✅</div>
+                <div class="stat-label">Fertig!</div>
+            </div>
+        </div>
+        
+        <div class="slides-grid">
+            <div class="slide-card" onclick="window.location.href='folie_01.html'">
+                <div class="slide-number">Folie 1</div>
+                <div class="slide-title">WILLKOMMEN</div>
+                <a href="folie_01.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_02.html'">
+                <div class="slide-number">Folie 2</div>
+                <div class="slide-title">ZUKUNFTSMÄRKTE</div>
+                <a href="folie_02.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_03.html'">
+                <div class="slide-number">Folie 3</div>
+                <div class="slide-title">PRODUKTE ÜBERSICHT</div>
+                <a href="folie_03.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_04.html'">
+                <div class="slide-number">Folie 4</div>
+                <div class="slide-title">PRODUKTE SMALL</div>
+                <a href="folie_04.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_05.html'">
+                <div class="slide-number">Folie 5</div>
+                <div class="slide-title">KATALOG 2025</div>
+                <a href="folie_05.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_06.html'">
+                <div class="slide-number">Folie 6</div>
+                <div class="slide-title">PRODUKTION</div>
+                <a href="folie_06.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_07.html'">
+                <div class="slide-number">Folie 7</div>
+                <div class="slide-title">QUALITÄT MADE IN GERMANY</div>
+                <a href="folie_07.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_08.html'">
+                <div class="slide-number">Folie 8</div>
+                <div class="slide-title">ALOE VERA - 77 MIO. LITER</div>
+                <a href="folie_08.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_09.html'">
+                <div class="slide-number">Folie 9</div>
+                <div class="slide-title">HEALTH MISSION</div>
+                <a href="folie_09.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_10.html'">
+                <div class="slide-number">Folie 10</div>
+                <div class="slide-title">BODY MISSION</div>
+                <a href="folie_10.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_11.html'">
+                <div class="slide-number">Folie 11</div>
+                <div class="slide-title">NAHRUNGSERGÄNZUNG</div>
+                <a href="folie_11.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_12.html'">
+                <div class="slide-number">Folie 12</div>
+                <div class="slide-title">ZEITGARD SIGNATURE</div>
+                <a href="folie_12.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_13.html'">
+                <div class="slide-number">Folie 13</div>
+                <div class="slide-title">ZEITGARD PRO</div>
+                <a href="folie_13.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_14.html'">
+                <div class="slide-number">Folie 14</div>
+                <div class="slide-title">ZEITGARD PREISE</div>
+                <a href="folie_14.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_15.html'">
+                <div class="slide-number">Folie 15</div>
+                <div class="slide-title">ICONIC ELIXIRS INTRO</div>
+                <a href="folie_15.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_16.html'">
+                <div class="slide-number">Folie 16</div>
+                <div class="slide-title">ICONIC ELIXIRS DETAILS</div>
+                <a href="folie_16.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_17.html'">
+                <div class="slide-number">Folie 17</div>
+                <div class="slide-title">ICONIC ELIXIRS DESIGN</div>
+                <a href="folie_17.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_18.html'">
+                <div class="slide-number">Folie 18</div>
+                <div class="slide-title">ICONIC ELIXIRS PURE LUXURY</div>
+                <a href="folie_18.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_19.html'">
+                <div class="slide-number">Folie 19</div>
+                <div class="slide-title">ICONIC ELIXIRS KOLLEKTION</div>
+                <a href="folie_19.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_20.html'">
+                <div class="slide-number">Folie 20</div>
+                <div class="slide-title">DISCOVERY BOX</div>
+                <a href="folie_20.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_21.html'">
+                <div class="slide-number">Folie 21</div>
+                <div class="slide-title">HANDELSSPANNE</div>
+                <a href="folie_21.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_22.html'">
+                <div class="slide-number">Folie 22</div>
+                <div class="slide-title">BONUS TABELLE</div>
+                <a href="folie_22.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_23.html'">
+                <div class="slide-number">Folie 23</div>
+                <div class="slide-title">FREIHEIT VS FESSELN</div>
+                <a href="folie_23.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_24.html'">
+                <div class="slide-number">Folie 24</div>
+                <div class="slide-title">KARRIERELEITER</div>
+                <a href="folie_24.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_25.html'">
+                <div class="slide-number">Folie 25</div>
+                <div class="slide-title">KARRIERESTUFEN PREISE</div>
+                <a href="folie_25.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_26.html'">
+                <div class="slide-number">Folie 26</div>
+                <div class="slide-title">KARRIERESTUFEN TEIL 2</div>
+                <a href="folie_26.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_27.html'">
+                <div class="slide-number">Folie 27</div>
+                <div class="slide-title">FAST TRACK PROGRAMM</div>
+                <a href="folie_27.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_28.html'">
+                <div class="slide-number">Folie 28</div>
+                <div class="slide-title">STRUKTUR AUFBAU</div>
+                <a href="folie_28.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_29.html'">
+                <div class="slide-number">Folie 29</div>
+                <div class="slide-title">SCHNELLER START</div>
+                <a href="folie_29.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_30.html'">
+                <div class="slide-number">Folie 30</div>
+                <div class="slide-title">JUBILÄUMS-AUTOS INTRO</div>
+                <a href="folie_30.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_31.html'">
+                <div class="slide-number">Folie 31</div>
+                <div class="slide-title">MERCEDES A180</div>
+                <a href="folie_31.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_32.html'">
+                <div class="slide-number">Folie 32</div>
+                <div class="slide-title">AUDI S5</div>
+                <a href="folie_32.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_33.html'">
+                <div class="slide-number">Folie 33</div>
+                <div class="slide-title">MERCEDES CLE 300</div>
+                <a href="folie_33.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_34.html'">
+                <div class="slide-number">Folie 34</div>
+                <div class="slide-title">MERCEDES CLE 53</div>
+                <a href="folie_34.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_35.html'">
+                <div class="slide-number">Folie 35</div>
+                <div class="slide-title">AUDI Q8 HYBRID</div>
+                <a href="folie_35.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_36.html'">
+                <div class="slide-number">Folie 36</div>
+                <div class="slide-title">AUDI Q7</div>
+                <a href="folie_36.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_37.html'">
+                <div class="slide-number">Folie 37</div>
+                <div class="slide-title">EVENTS & TRAUMREISEN</div>
+                <a href="folie_37.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_38.html'">
+                <div class="slide-number">Folie 38</div>
+                <div class="slide-title">COACHING & SCHULUNG</div>
+                <a href="folie_38.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_39.html'">
+                <div class="slide-number">Folie 39</div>
+                <div class="slide-title">BUSINESS TOOLS</div>
+                <a href="folie_39.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_40.html'">
+                <div class="slide-number">Folie 40</div>
+                <div class="slide-title">LR FINANZAS</div>
+                <a href="folie_40.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_41.html'">
+                <div class="slide-number">Folie 41</div>
+                <div class="slide-title">YOUR CHOICE</div>
+                <a href="folie_41.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_42.html'">
+                <div class="slide-number">Folie 42</div>
+                <div class="slide-title">40 JAHRE SUCCESS STORY</div>
+                <a href="folie_42.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_43.html'">
+                <div class="slide-number">Folie 43</div>
+                <div class="slide-title">BOTSCHAFTERIN</div>
+                <a href="folie_43.html" class="slide-link">Öffnen →</a>
+            </div>
+            
+            <div class="slide-card" onclick="window.location.href='folie_44.html'">
+                <div class="slide-number">Folie 44</div>
+                <div class="slide-title">KONTAKT</div>
+                <a href="folie_44.html" class="slide-link">Öffnen →</a>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <a href="folie_01.html" class="nav-button">▶ Präsentation starten</a>
+            <a href="BILDER_UEBERSICHT.html" class="nav-button">📊 Bilder-Übersicht</a>
+        </div>
+    </div>
+</body>
+</html>
+

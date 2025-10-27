@@ -1,0 +1,322 @@
+/**
+ * PREMIUM BLACK-GOLD IMAGE FRAMES
+ * Ultra-consistent design system for all 60 images
+ * Version 1.0
+ */
+
+/* ========================================
+   PREMIUM IMAGE CONTAINER
+   ======================================== */
+
+.premium-image-container {
+    position: relative;
+    background: #000000;
+    padding: 40px;
+    border-radius: 12px;
+    overflow: visible;
+    display: inline-block;
+}
+
+/* Golden Border with Gradient */
+.premium-image-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 6px solid;
+    border-image: linear-gradient(135deg, 
+        #9B7E3C 0%, 
+        #C9A961 15%, 
+        #E9D78E 30%, 
+        #F4E4A6 45%, 
+        #E9D78E 55%, 
+        #D5B455 70%, 
+        #C9A961 85%, 
+        #9B7E3C 100%
+    ) 1;
+    border-radius: 12px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Massive Golden Glow Effect - 3 Layers - NO OVERFLOW */
+.premium-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    border-radius: 12px;
+    box-shadow: 
+        0 0 60px 15px rgba(233, 215, 142, 0.7),
+        0 0 120px 30px rgba(201, 169, 97, 0.5),
+        0 0 200px 50px rgba(155, 126, 60, 0.4);
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Gold Shimmer at Top */
+.premium-image-container .gold-shimmer {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 100px;
+    background: radial-gradient(ellipse at center, 
+        rgba(244, 228, 166, 0.7) 0%, 
+        rgba(233, 215, 142, 0.4) 40%, 
+        transparent 70%
+    );
+    filter: blur(30px);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* The actual image */
+.premium-image-container img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* ========================================
+   DECORATIVE ELEMENTS
+   ======================================== */
+
+/* Glass Rectangles */
+.premium-image-container .glass-element {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.premium-image-container .glass-1 {
+    width: 80px;
+    height: 120px;
+    top: 15%;
+    left: 10%;
+    transform: rotate(15deg);
+}
+
+.premium-image-container .glass-2 {
+    width: 120px;
+    height: 180px;
+    top: 12%;
+    right: 8%;
+    transform: rotate(-20deg);
+}
+
+.premium-image-container .glass-3 {
+    width: 150px;
+    height: 220px;
+    bottom: 15%;
+    left: 8%;
+    transform: rotate(-10deg);
+}
+
+.premium-image-container .glass-4 {
+    width: 120px;
+    height: 180px;
+    bottom: 18%;
+    right: 10%;
+    transform: rotate(12deg);
+}
+
+/* Hexagons */
+.premium-image-container .hexagon {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.premium-image-container .hexagon::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 2px solid rgba(201, 169, 97, 0.6);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.premium-image-container .hex-1 {
+    top: 10%;
+    left: 5%;
+    width: 30px;
+    height: 30px;
+}
+
+.premium-image-container .hex-2 {
+    top: 15%;
+    right: 5%;
+    width: 45px;
+    height: 45px;
+    transform: rotate(20deg);
+}
+
+.premium-image-container .hex-3 {
+    bottom: 25%;
+    left: 6%;
+    width: 30px;
+    height: 30px;
+    transform: rotate(15deg);
+}
+
+.premium-image-container .hex-4 {
+    top: 40%;
+    right: 4%;
+    width: 30px;
+    height: 30px;
+    transform: rotate(-10deg);
+}
+
+.premium-image-container .hex-5 {
+    bottom: 10%;
+    right: 6%;
+    width: 45px;
+    height: 45px;
+    transform: rotate(25deg);
+}
+
+/* Golden Stars */
+.premium-image-container .star {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #F4E4A6;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    box-shadow: 0 0 20px rgba(244, 228, 166, 0.8);
+    pointer-events: none;
+    z-index: 4;
+    animation: starTwinkle 3s ease-in-out infinite;
+}
+
+.premium-image-container .star-1 {
+    top: 35%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.premium-image-container .star-2 {
+    top: 55%;
+    right: 7%;
+    width: 12px;
+    height: 12px;
+    animation-delay: 0.5s;
+}
+
+.premium-image-container .star-3 {
+    bottom: 15%;
+    left: 12%;
+    animation-delay: 1s;
+}
+
+.premium-image-container .star-4 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1.5s;
+}
+
+.premium-image-container .star-5 {
+    top: 18%;
+    left: 50%;
+    animation-delay: 2s;
+}
+
+.premium-image-container .star-6 {
+    bottom: 12%;
+    left: 35%;
+    animation-delay: 2.5s;
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+/* ========================================
+   PRODUCT REFLECTION
+   ======================================== */
+
+.premium-image-container.has-reflection::after {
+    /* Override the glow for products with reflection */
+    box-shadow: 
+        0 0 80px 20px rgba(233, 215, 142, 0.6),
+        0 0 150px 40px rgba(201, 169, 97, 0.4),
+        0 0 250px 60px rgba(155, 126, 60, 0.3),
+        inset 0 -100px 80px -40px rgba(255, 255, 255, 0.03);
+}
+
+/* ========================================
+   RESPONSIVE SCALING
+   ======================================== */
+
+@media (max-width: 1280px) {
+    .premium-image-container {
+        padding: 30px;
+    }
+    
+    .premium-image-container::before {
+        border-width: 5px;
+    }
+    
+    .premium-image-container .glass-element {
+        transform: scale(0.8);
+    }
+}
+
+@media (max-width: 768px) {
+    .premium-image-container {
+        padding: 20px;
+    }
+    
+    .premium-image-container::before {
+        border-width: 4px;
+    }
+    
+    .premium-image-container .glass-element {
+        transform: scale(0.6);
+    }
+    
+    .premium-image-container .hexagon {
+        transform: scale(0.7);
+    }
+}
+
+/* ========================================
+   PRINT/PDF OPTIMIZATION
+   ======================================== */
+
+@media print {
+    .premium-image-container::after {
+        /* Reduce glow for print */
+        box-shadow: 
+            0 0 40px 10px rgba(233, 215, 142, 0.4),
+            0 0 80px 20px rgba(201, 169, 97, 0.3);
+    }
+    
+    .premium-image-container .star {
+        animation: none;
+    }
+}
+

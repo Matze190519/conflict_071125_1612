@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST: Qualität Made in Germany - Premium Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/wow-effects.css">
+    <link rel="stylesheet" href="assets/css/premium-image-frames.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 80px 60px;
+            box-sizing: border-box;
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #9B7E3C, #E9D78E, #9B7E3C) 1;
+            border-radius: 8px;
+            overflow: hidden;
+            align-items: center;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+        .content-left {
+            position: relative;
+            z-index: 5;
+        }
+        .headline {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+        .text {
+            font-size: 20px;
+            font-weight: 400;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .text i {
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 12px;
+            font-size: 20px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        .content-right {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            padding-top: 40px;
+            width: 100%;
+        }
+        
+        /* Premium Image Wrapper for main image */
+        .premium-image-wrapper {
+            position: relative;
+            max-width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Circles Container */
+        .circles-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+        .circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Premium Circle Containers - TRULY CIRCULAR! */
+        .premium-circle-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            background: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        
+        /* Golden border using pseudo-element for perfect circle */
+        .premium-circle-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, 
+                #9B7E3C 0%, 
+                #E9D78E 50%, 
+                #9B7E3C 100%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 2;
+        }
+        
+        /* Glow effect */
+        .premium-circle-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 25px 6px rgba(233, 215, 142, 0.5),
+                0 0 50px 12px rgba(201, 169, 97, 0.3);
+            z-index: 1;
+        }
+        
+        .circle-image {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .circle-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <h1 class="headline">QUALITÄT<br>MADE IN GERMANY</h1>
+            <p class="text"><i class="fas fa-industry"></i><span class="highlight">Eigene Produktion</span> in Ahlen, Deutschland</p>
+            <p class="text"><i class="fas fa-certificate"></i><span class="highlight">Zertifizierte Qualität</span> nach höchsten Standards</p>
+            <p class="text"><i class="fas fa-microscope"></i><span class="highlight">Regelmäßige Laborkontrollen</span> für beste Ergebnisse</p>
+            <p class="text"><i class="fas fa-leaf"></i><span class="highlight">Frische Aloe Vera</span> aus eigenem Anbau</p>
+        </div>
+        
+        <div class="content-right">
+            <!-- PREMIUM IMAGE CONTAINER -->
+            <div class="premium-image-wrapper">
+                <div class="premium-image-container has-reflection" style="padding: 30px;">
+                    <div class="gold-shimmer"></div>
+                    
+                    <!-- Glass Elements -->
+                    <div class="glass-element glass-1"></div>
+                    <div class="glass-element glass-2"></div>
+                    <div class="glass-element glass-3"></div>
+                    <div class="glass-element glass-4"></div>
+                    
+                    <!-- Hexagons -->
+                    <div class="hexagon hex-1"></div>
+                    <div class="hexagon hex-2"></div>
+                    <div class="hexagon hex-3"></div>
+                    <div class="hexagon hex-4"></div>
+                    <div class="hexagon hex-5"></div>
+                    
+                    <!-- Stars -->
+                    <div class="star star-1"></div>
+                    <div class="star star-2"></div>
+                    <div class="star star-3"></div>
+                    <div class="star star-4"></div>
+                    <div class="star star-5"></div>
+                    <div class="star star-6"></div>
+                    
+                    <!-- The actual image -->
+                    <img src="assets/images/produktion_tanks.jpg" alt="Produktionsanlage" style="max-width: 100%; height: auto; border-radius: 8px; display: block;">
+                </div>
+            </div>
+            
+            <!-- PREMIUM CIRCLE CONTAINERS -->
+            <div class="circles-container">
+                <div class="circle-item">
+                    <div class="premium-circle-container">
+                        <img src="assets/images/AloeVera_Ernte_1500px_sm_small.png" alt="Aloe Vera" class="circle-image">
+                    </div>
+                    <div class="circle-label">FRISCHE<br>ALOE VERA</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="premium-circle-container">
+                        <img src="assets/images/kreis_aloe_vera3_20000liter_1500px_sm_small.png" alt="20.000 Liter" class="circle-image">
+                    </div>
+                    <div class="circle-label">20.000 LITER<br>TANKS</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="premium-circle-container">
+                        <img src="assets/images/2024_Produktion_Beauty_2_sm_small.png" alt="LR Gebäude" class="circle-image">
+                    </div>
+                    <div class="circle-label">MADE IN<br>GERMANY</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
