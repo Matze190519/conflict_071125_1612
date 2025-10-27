@@ -1,0 +1,166 @@
+/* LR MASTER CSS - Weißer Glow, keine goldenen Rahmen */
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+.slide-container {
+    width: 1280px;
+    min-height: 720px;
+    background: #000000;
+    position: relative;
+    padding: 80px 60px;
+    box-sizing: border-box;
+    
+    /* RUNDE ECKEN! */
+    border-radius: 8px;
+    
+    /* KEIN goldener Rahmen! */
+    border: none;
+    
+    /* ULTRA WEISSER GLOW statt goldener Rahmen! */
+    box-shadow: 
+        0 0 30px rgba(255, 255, 255, 0.6),
+        0 0 60px rgba(255, 255, 255, 0.5),
+        0 0 90px rgba(255, 255, 255, 0.4),
+        0 0 120px rgba(255, 255, 255, 0.3);
+}
+
+/* Grid für 2-Spalten Layout */
+.slide-container.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Zentriert für Folie 1 */
+.slide-container.centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lr-logo {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    height: 50px;
+    width: auto;
+    z-index: 10;
+    filter: drop-shadow(0 0 10px rgba(217, 199, 126, 0.5));
+}
+
+.watermark-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 500px;
+    width: auto;
+    opacity: 0.03;
+    z-index: 1;
+}
+
+.content-left {
+    position: relative;
+    z-index: 5;
+}
+
+.content-right {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.headline {
+    font-size: 36px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+.text {
+    font-size: 20px;
+    font-weight: 400;
+    color: #FFFFFF;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.text i {
+    background: linear-gradient(135deg, #8B6E2C 0%, #D9C77E 50%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.image-wrapper {
+    width: 100%;
+    max-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 8px;
+    
+    /* WEISSER GLOW auf Bildern */
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7))
+            drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+}
+
+.main-logo {
+    width: 280px;
+    height: auto;
+    margin-bottom: 25px;
+    z-index: 5;
+    filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7));
+}
+
+.gold-line {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #D9C77E 50%, transparent 100%);
+    margin: 20px 0;
+    box-shadow: 0 0 10px rgba(217, 199, 126, 0.5);
+}
+
+.title-text {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    z-index: 5;
+}
