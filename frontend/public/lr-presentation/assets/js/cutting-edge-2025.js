@@ -59,35 +59,12 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('✓ Scroll-Triggered Animations aktiviert');
     
     // ========================================
-    // 3. SUBTLE 3D TILT (1-2° nur!)
+    // RIPPLE EFFECT - DEAKTIVIERT!
     // ========================================
     
-    const slideContainer = document.querySelector('.slide-container');
+    // Kein Ripple-Effekt mehr beim Klicken
     
-    if (slideContainer) {
-        slideContainer.classList.add('tilt-active');
-        
-        slideContainer.addEventListener('mousemove', (e) => {
-            const rect = slideContainer.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            
-            // NUR 1.5° max (sehr subtil!)
-            const rotateX = ((y - centerY) / centerY) * -1.5;
-            const rotateY = ((x - centerX) / centerX) * 1.5;
-            
-            slideContainer.style.transform = `perspective(2000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-        
-        slideContainer.addEventListener('mouseleave', () => {
-            slideContainer.style.transform = 'perspective(2000px) rotateX(0deg) rotateY(0deg)';
-        });
-        
-        console.log('✓ Subtle 3D Tilt aktiviert (max 1.5°)');
-    }
+    console.log('✓ Ripple-Effekt deaktiviert');
     
     // ========================================
     // 4. STAGGERED ICON ANIMATIONS
