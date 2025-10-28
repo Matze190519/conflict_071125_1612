@@ -28,26 +28,25 @@
 }
 
 /* ========================================
-   GOLD GRADIENT: RICHTIGES GOLD (nicht gelb!)
+   GOLD GRADIENT: ECHTES GOLD (WARM & DUNKEL!)
    ======================================== */
 .headline {
-    /* Warmes, glänzendes Gold */
+    /* ECHTES warmes, sattes Gold - NICHT gelb! */
     background: linear-gradient(
         135deg,
-        #B8860B 0%,      /* Dunkel Gold */
-        #DAA520 15%,     /* Goldenrod */
-        #FFD700 30%,     /* Gold */
-        #FFF8DC 45%,     /* Cornsilk (heller Glanz) */
-        #FFD700 60%,     /* Gold */
-        #B8860B 75%,     /* Dunkel Gold */
-        #D4AF37 100%     /* Gold */
+        #8B6914 0%,      /* Dunkel Bronze-Gold */
+        #B8860B 20%,     /* DarkGoldenrod */
+        #CD7F32 40%,     /* Bronze */
+        #D4AF37 60%,     /* Metallic Gold */
+        #B8860B 80%,     /* DarkGoldenrod */
+        #8B6914 100%     /* Dunkel Bronze-Gold */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
     background-size: 200% 200% !important;
     animation: goldShine 3s ease-in-out infinite !important;
-    filter: brightness(1.2) contrast(1.1) !important;
+    filter: saturate(1.5) brightness(1.1) !important;
 }
 
 @keyframes goldShine {
@@ -60,32 +59,34 @@
 }
 
 .highlight {
+    /* ECHTES Gold für Highlights */
     background: linear-gradient(
         135deg,
-        #B8860B 0%,
-        #DAA520 25%,
-        #FFD700 50%,
-        #FFF8DC 75%,
-        #D4AF37 100%
+        #8B6914 0%,
+        #B8860B 25%,
+        #CD7F32 50%,
+        #D4AF37 75%,
+        #8B6914 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    filter: brightness(1.2) !important;
+    filter: saturate(1.5) brightness(1.1) !important;
 }
 
-/* Icons: Richtiges Gold */
+/* Icons: ECHTES Gold */
 .text i {
     background: linear-gradient(
         135deg,
-        #B8860B 0%,
-        #FFD700 50%,
-        #D4AF37 100%
+        #8B6914 0%,
+        #B8860B 33%,
+        #CD7F32 66%,
+        #8B6914 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    filter: brightness(1.2) !important;
+    filter: saturate(1.5) brightness(1.1) !important;
 }
 
 /* ========================================
