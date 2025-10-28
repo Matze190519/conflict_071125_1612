@@ -1,6 +1,7 @@
 /*
- * LR TEXT & LAYOUT OPTIMIERUNGEN
- * Sterne heller, Text enger, Gold glänzender, Harmonische Größen
+ * LR TEXT & LAYOUT OPTIMIERUNGEN - KORRIGIERT
+ * NUR: Sterne heller, Text enger, Gold glänzend
+ * KEINE Größen-Änderungen!
  */
 
 /* ========================================
@@ -19,38 +20,27 @@
    STICHPUNKTE: Weniger Abstand
    ======================================== */
 .text {
-    margin-bottom: 12px !important; /* War ca. 20px */
-    line-height: 1.4 !important;
+    margin-bottom: 15px !important;
+    line-height: 1.5 !important;
 }
 
-/* Letzter Stichpunkt: kein Margin */
 .text:last-child {
     margin-bottom: 0 !important;
-}
-
-/* Content-Left: Kompakter */
-.content-left {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    gap: 12px !important;
-    height: 100% !important;
 }
 
 /* ========================================
    GOLD GRADIENT: VIEL stärker glänzend!
    ======================================== */
 .headline {
-    /* Ultra-glänzender Gold-Gradient */
     background: linear-gradient(
         135deg,
-        #FFD700 0%,      /* Helles Gold */
-        #FFF4C1 15%,     /* Fast Weiß-Gold (Glanz) */
-        #C9A961 30%,     /* Basis Gold */
-        #FFEB99 50%,     /* Heller Glanz */
-        #B8860B 70%,     /* Dunkel Gold */
-        #FFE680 85%,     /* Glanz */
-        #D4AF37 100%     /* Gold */
+        #FFD700 0%,
+        #FFF4C1 15%,
+        #C9A961 30%,
+        #FFEB99 50%,
+        #B8860B 70%,
+        #FFE680 85%,
+        #D4AF37 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -68,7 +58,6 @@
     }
 }
 
-/* Stichpunkte: Auch glänzender Gold */
 .highlight {
     background: linear-gradient(
         135deg,
@@ -85,100 +74,22 @@
 }
 
 /* ========================================
-   ÜBERSCHRIFTEN: Größe angepasst
-   ======================================== */
-.headline {
-    font-size: clamp(32px, 4.5vw, 52px) !important;
-    font-weight: 900 !important;
-    line-height: 1.1 !important;
-    margin-bottom: 30px !important;
-    letter-spacing: -0.5px !important;
-}
-
-/* ========================================
-   TEXT-GRÖSSE: An Bild-Höhe angepasst
-   ======================================== */
-.text {
-    font-size: clamp(16px, 1.8vw, 20px) !important;
-    font-weight: 400 !important;
-}
-
-/* Icons: Größer für bessere Sichtbarkeit */
-.text i {
-    font-size: 1.1em !important;
-    margin-right: 10px !important;
-}
-
-/* ========================================
-   LAYOUT: Harmonische Höhen-Anpassung
-   ======================================== */
-
-/* Slide-Container: Bessere Vertikal-Zentrierung */
-.slide-container {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 50px !important;
-    align-items: center !important;
-    padding: 60px 70px !important;
-}
-
-/* Content-Left: Nimmt exakte Höhe des Bildes */
-.content-left {
-    height: fit-content !important;
-    max-height: 550px !important;
-    overflow: visible !important;
-}
-
-/* Content-Right: Gleiche Max-Höhe */
-.content-right {
-    height: fit-content !important;
-    max-height: 550px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
-/* Bild: Konsistente Höhe */
-.image-wrapper {
-    max-height: 550px !important;
-    width: 100% !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-}
-
-.main-image,
-.hero-image,
-.product-image {
-    max-height: 550px !important;
-    width: auto !important;
-    object-fit: contain !important;
-}
-
-/* ========================================
-   RESPONSIVE: Mobile angepasst
-   ======================================== */
-@media (max-width: 1200px) {
-    .headline {
-        font-size: clamp(28px, 4vw, 42px) !important;
-        margin-bottom: 20px !important;
-    }
-    
-    .text {
-        font-size: clamp(14px, 1.6vw, 18px) !important;
-        margin-bottom: 10px !important;
-    }
-    
-    .slide-container {
-        gap: 30px !important;
-        padding: 40px 50px !important;
-    }
-}
-
-/* ========================================
    GOLD EXTRA-GLANZ auf Hover
    ======================================== */
 .headline:hover {
     animation: goldShine 1s ease-in-out infinite !important;
     text-shadow: 0 0 20px rgba(255, 215, 0, 0.5) !important;
+}
+
+/* Icons: Gold Gradient auch */
+.text i {
+    background: linear-gradient(
+        135deg,
+        #FFD700 0%,
+        #C9A961 50%,
+        #D4AF37 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
 }
