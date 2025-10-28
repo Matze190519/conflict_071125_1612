@@ -101,19 +101,12 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('✓ Icon Pop-In Animation aktiviert');
     
     // ========================================
-    // 5. ENHANCED PARALLAX (von vorher)
+    // PARALLAX WATERMARK - DEAKTIVIERT!
     // ========================================
     
-    const watermark = document.querySelector('.watermark-logo');
+    // Kein Parallax mehr
     
-    if (watermark) {
-        document.addEventListener('mousemove', (e) => {
-            const moveX = (e.clientX / window.innerWidth - 0.5) * 8;
-            const moveY = (e.clientY / window.innerHeight - 0.5) * 8;
-            
-            watermark.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
-        });
-    }
+    console.log('✓ Parallax deaktiviert');
     
     // ========================================
     // FINAL LOG
