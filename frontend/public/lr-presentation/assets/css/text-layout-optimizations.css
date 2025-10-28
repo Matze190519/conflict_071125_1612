@@ -28,24 +28,22 @@
 }
 
 /* ========================================
-   GOLD: Mit LICHT VON OBEN (wie Logo!)
-   Dunkel unten, hell oben = Glanz!
+   GOLD: ECHTE Metallic Gold Farben aus Recherche!
+   Hex-Codes: #FCF6BA, #BF953F, #B48811, #AA771C
    ======================================== */
 .headline {
-    /* Licht von oben wie beim Logo! */
+    /* ECHTES Metallic Gold - Recherchiert! */
     background: linear-gradient(
         to bottom,
-        #F4E4C1 0%,      /* Hell oben (Licht!) */
-        #E6C969 15%,     /* Gold hell */
-        #D4AF37 30%,     /* Metallic Gold */
-        #C9A961 50%,     /* Medium Gold */
-        #B8860B 70%,     /* Dunkler Gold */
-        #9B7521 85%,     /* Noch dunkler */
-        #7D5E1A 100%     /* Dunkel unten (Schatten) */
+        #FCF6BA 0%,      /* Light Highlight (oben) */
+        #BF953F 30%,     /* Core Gold */
+        #B48811 60%,     /* Midtone Gold */
+        #AA771C 100%     /* Dark Accent (unten) */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
+    text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.3) !important;
     font-size: 42px !important;
     font-weight: 900 !important;
     line-height: 1.2 !important;
@@ -55,29 +53,29 @@
 .highlight {
     background: linear-gradient(
         to bottom,
-        #F4E4C1 0%,
-        #E6C969 20%,
-        #D4AF37 40%,
-        #C9A961 60%,
-        #B8860B 80%,
-        #7D5E1A 100%
+        #FCF6BA 0%,
+        #BF953F 30%,
+        #B48811 60%,
+        #AA771C 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
+    text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.2) !important;
 }
 
-/* Icons: Mit Licht von oben */
+/* Icons: Metallic Gold */
 .text i {
     background: linear-gradient(
         to bottom,
-        #F4E4C1 0%,
-        #D4AF37 50%,
-        #7D5E1A 100%
+        #FCF6BA 0%,
+        #BF953F 50%,
+        #AA771C 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
+    text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.2) !important;
     font-size: 18px !important;
     margin-right: 12px !important;
 }
