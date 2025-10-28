@@ -1,10 +1,10 @@
 /*
- * LR TEXT & LAYOUT OPTIMIERUNGEN - KORRIGIERT V2
- * Gold RICHTIG (nicht gelb), Sterne heller, Text enger
+ * LR TEXT & LAYOUT - FINALE VERSION
+ * ULTRA GLÄNZENDES Gold + Perfekte Text-Anpassung
  */
 
 /* ========================================
-   STERNE: Deutlich heller & sichtbarer
+   STERNE: Sichtbar
    ======================================== */
 .particle {
     opacity: 0.5 !important;
@@ -16,11 +16,11 @@
 }
 
 /* ========================================
-   STICHPUNKTE: Weniger Abstand
+   STICHPUNKTE: ENGER zusammen
    ======================================== */
 .text {
-    margin-bottom: 15px !important;
-    line-height: 1.5 !important;
+    margin-bottom: 10px !important;
+    line-height: 1.4 !important;
 }
 
 .text:last-child {
@@ -28,91 +28,107 @@
 }
 
 /* ========================================
-   GOLD GRADIENT: SCHIMMERND wie echtes Gold!
-   7-Farben-Gradient mit White-Highlight
+   GOLD: ULTRA GLÄNZEND mit viel White!
    ======================================== */
 .headline {
-    /* SCHIMMERNDES Gold wie echtes Metall! */
+    /* MAXIMALER Glanz mit viel White-Highlight! */
     background: linear-gradient(
-        135deg,
-        #462523 0%,      /* Dunkel (Schatten) */
-        #cb9b51 15%,     /* Warmes Medium Gold */
-        #f6e27a 30%,     /* Helles Gold */
-        #f6f2c0 50%,     /* Near-White SHIMMER! */
-        #f6e27a 70%,     /* Helles Gold */
-        #cb9b51 85%,     /* Warmes Medium Gold */
-        #462523 100%     /* Dunkel (Schatten) */
+        90deg,
+        #3d2817 0%,      /* Dunkel */
+        #8b6f47 10%,     /* Warmes Gold */
+        #d4a574 20%,     /* Medium Gold */
+        #f4e4c1 35%,     /* Hell Gold */
+        #ffffff 50%,     /* WEISS = Maximaler Glanz! */
+        #f4e4c1 65%,     /* Hell Gold */
+        #d4a574 80%,     /* Medium Gold */
+        #8b6f47 90%,     /* Warmes Gold */
+        #3d2817 100%     /* Dunkel */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 200% 200% !important;
-    animation: goldShimmer 4s ease-in-out infinite !important;
+    background-size: 300% 100% !important;
+    animation: ultraShine 2s linear infinite !important;
+    font-size: 42px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    margin-bottom: 25px !important;
 }
 
-@keyframes goldShimmer {
-    0%, 100% {
+@keyframes ultraShine {
+    0% {
         background-position: 0% 50%;
     }
-    50% {
-        background-position: 100% 50%;
+    100% {
+        background-position: 300% 50%;
     }
 }
 
 .highlight {
-    /* SCHIMMERNDES Gold für Highlights */
     background: linear-gradient(
-        135deg,
-        #462523 0%,
-        #cb9b51 20%,
-        #f6e27a 40%,
-        #f6f2c0 50%,
-        #f6e27a 60%,
-        #cb9b51 80%,
-        #462523 100%
+        90deg,
+        #3d2817 0%,
+        #8b6f47 15%,
+        #d4a574 30%,
+        #f4e4c1 40%,
+        #ffffff 50%,
+        #f4e4c1 60%,
+        #d4a574 70%,
+        #8b6f47 85%,
+        #3d2817 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 200% 200% !important;
-    animation: goldShimmer 4s ease-in-out infinite !important;
+    background-size: 300% 100% !important;
+    animation: ultraShine 2s linear infinite !important;
 }
 
-/* Icons: SCHIMMERNDES Gold */
+/* Icons: ULTRA glänzend */
 .text i {
     background: linear-gradient(
-        135deg,
-        #462523 0%,
-        #cb9b51 25%,
-        #f6e27a 45%,
-        #f6f2c0 50%,
-        #f6e27a 55%,
-        #cb9b51 75%,
-        #462523 100%
+        90deg,
+        #3d2817 0%,
+        #8b6f47 20%,
+        #d4a574 35%,
+        #ffffff 50%,
+        #d4a574 65%,
+        #8b6f47 80%,
+        #3d2817 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 200% 200% !important;
-    animation: goldShimmer 4s ease-in-out infinite !important;
+    background-size: 300% 100% !important;
+    animation: ultraShine 2s linear infinite !important;
+    font-size: 18px !important;
+    margin-right: 12px !important;
 }
 
 /* ========================================
-   GOLD EXTRA-GLANZ auf Hover
+   TEXT-GRÖSSE: Harmonisch zum Bild
    ======================================== */
-.headline:hover {
-    animation: goldShine 1s ease-in-out infinite !important;
-    filter: brightness(1.3) contrast(1.2) drop-shadow(0 0 10px rgba(212, 175, 55, 0.6)) !important;
+.text {
+    font-size: 18px !important;
+    font-weight: 400 !important;
 }
 
 /* ========================================
-   ENTFERNE CHROME-EDGE STRICHE auf Folie 1 & 3
+   CONTENT-LEFT: Vertikal zentriert
+   ======================================== */
+.content-left {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+/* ========================================
+   ENTFERNE CHROME-EDGE STRICHE
    ======================================== */
 .slide-container::before {
     display: none !important;
 }
 
-/* Entferne auch bei Logo-Container */
 .lr-logo::before,
 .lr-logo::after,
 .main-logo-container::before {
