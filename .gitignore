@@ -79,3 +79,7 @@ agenthub/agents/youtube/db
 # Mobile development
 android-sdk/ lr_project/projekt4.zip
 lr_project/projekt4.zip
+-e 
+# Environment files
+*.env
+*.env.*
