@@ -28,6 +28,36 @@
 }
 
 /* ========================================
+   WASSERZEICHEN: KEIN Parallax-Effekt!
+   ======================================== */
+.watermark-logo {
+    transition: none !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/* ========================================
+   BILDER: VERSTÄRKTER Hover-Effekt!
+   ======================================== */
+.main-image,
+.hero-image,
+.product-image {
+    transition: transform 0.4s ease-out, filter 0.4s ease-out !important;
+}
+
+.main-image:hover,
+.hero-image:hover,
+.product-image:hover {
+    /* STÄRKER: 10px statt 4px! */
+    transform: translateY(-10px) scale(1.03) !important;
+    
+    /* VIEL stärkerer Glow! */
+    filter: 
+        drop-shadow(0 0 40px rgba(255, 255, 255, 0.9))
+        drop-shadow(0 0 80px rgba(255, 255, 255, 0.7))
+        drop-shadow(0 0 120px rgba(255, 255, 255, 0.5)) !important;
+}
+
+/* ========================================
    GOLD: SCHARF & KLAR (kein Blur!)
    HELLER - ohne dunkle Enden!
    ======================================== */
