@@ -28,80 +28,56 @@
 }
 
 /* ========================================
-   GOLD: ECHTES GOLD (hell, warm, glänzend!)
-   NICHT Bronze/Braun!
+   GOLD: Mit LICHT VON OBEN (wie Logo!)
+   Dunkel unten, hell oben = Glanz!
    ======================================== */
 .headline {
-    /* ECHTES helles, warmes GOLD! */
+    /* Licht von oben wie beim Logo! */
     background: linear-gradient(
-        90deg,
-        #B8860B 0%,      /* DarkGoldenrod */
-        #DAA520 12%,     /* Goldenrod */
-        #FFD700 25%,     /* Gold */
-        #FFED4E 37%,     /* Helles Gold */
-        #FFFACD 50%,     /* LemonChiffon (WEISS-Gold Glanz) */
-        #FFED4E 63%,     /* Helles Gold */
-        #FFD700 75%,     /* Gold */
-        #DAA520 88%,     /* Goldenrod */
-        #B8860B 100%     /* DarkGoldenrod */
+        to bottom,
+        #F4E4C1 0%,      /* Hell oben (Licht!) */
+        #E6C969 15%,     /* Gold hell */
+        #D4AF37 30%,     /* Metallic Gold */
+        #C9A961 50%,     /* Medium Gold */
+        #B8860B 70%,     /* Dunkler Gold */
+        #9B7521 85%,     /* Noch dunkler */
+        #7D5E1A 100%     /* Dunkel unten (Schatten) */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 300% 100% !important;
-    animation: ultraShine 2s linear infinite !important;
     font-size: 42px !important;
     font-weight: 900 !important;
     line-height: 1.2 !important;
     margin-bottom: 25px !important;
 }
 
-@keyframes ultraShine {
-    0% {
-        background-position: 0% 50%;
-    }
-    100% {
-        background-position: 300% 50%;
-    }
-}
-
 .highlight {
     background: linear-gradient(
-        90deg,
-        #B8860B 0%,
-        #DAA520 15%,
-        #FFD700 30%,
-        #FFED4E 42%,
-        #FFFACD 50%,
-        #FFED4E 58%,
-        #FFD700 70%,
-        #DAA520 85%,
-        #B8860B 100%
+        to bottom,
+        #F4E4C1 0%,
+        #E6C969 20%,
+        #D4AF37 40%,
+        #C9A961 60%,
+        #B8860B 80%,
+        #7D5E1A 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 300% 100% !important;
-    animation: ultraShine 2s linear infinite !important;
 }
 
-/* Icons: ECHTES Gold */
+/* Icons: Mit Licht von oben */
 .text i {
     background: linear-gradient(
-        90deg,
-        #B8860B 0%,
-        #DAA520 20%,
-        #FFD700 35%,
-        #FFFACD 50%,
-        #FFD700 65%,
-        #DAA520 80%,
-        #B8860B 100%
+        to bottom,
+        #F4E4C1 0%,
+        #D4AF37 50%,
+        #7D5E1A 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    background-size: 300% 100% !important;
-    animation: ultraShine 2s linear infinite !important;
     font-size: 18px !important;
     margin-right: 12px !important;
 }
