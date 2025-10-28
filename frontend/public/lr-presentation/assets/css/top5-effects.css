@@ -1,0 +1,117 @@
+/*
+ * LR TOP 5 MUST-HAVE EFFEKTE 2025
+ * Basierend auf Apple/Tesla/Luxus-Marken Best Practices
+ */
+
+/* ========================================
+   1. SMOOTH FADE-IN beim Laden (einmalig)
+   ======================================== */
+.slide-container {
+    animation: luxuryFadeIn 0.8s ease-out;
+}
+
+@keyframes luxuryFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   2. SUBTLE HOVER auf Bildern (3-5px)
+   ======================================== */
+.main-image,
+.hero-image,
+.product-image {
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1) !important;
+}
+
+.main-image:hover,
+.hero-image:hover,
+.product-image:hover {
+    transform: translateY(-4px) !important;
+}
+
+/* ========================================
+   3. SUBTLE PARALLAX (Wasserzeichen 5-10px)
+   ======================================== */
+.watermark-logo {
+    transition: transform 0.4s cubic-bezier(0.4, 0.0, 0.2, 1) !important;
+}
+
+/* JavaScript wird das Parallax aktivieren */
+
+/* ========================================
+   4. ENHANCED WHITE GLOW (schwebend)
+   ======================================== */
+.slide-container {
+    box-shadow:
+        0 0 60px rgba(255, 255, 255, 0.7),
+        0 0 120px rgba(255, 255, 255, 0.5),
+        0 0 180px rgba(255, 255, 255, 0.3) !important;
+    
+    /* Subtil pulsierend */
+    animation: 
+        luxuryFadeIn 0.8s ease-out,
+        glowPulse 12s ease-in-out infinite !important;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 60px rgba(255, 255, 255, 0.7),
+            0 0 120px rgba(255, 255, 255, 0.5),
+            0 0 180px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow:
+            0 0 70px rgba(255, 255, 255, 0.8),
+            0 0 140px rgba(255, 255, 255, 0.6),
+            0 0 210px rgba(255, 255, 255, 0.4);
+    }
+}
+
+/* ========================================
+   5. HOVER auf Circle-Wrapper (subtil)
+   ======================================== */
+.circle-wrapper {
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), 
+                box-shadow 0.3s ease !important;
+}
+
+.circle-wrapper:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow:
+        0 0 20px rgba(255, 255, 255, 0.6),
+        0 0 40px rgba(255, 255, 255, 0.4) !important;
+}
+
+/* ========================================
+   BONUS: Logo Hover (minimal)
+   ======================================== */
+.lr-logo {
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1) !important;
+}
+
+.lr-logo:hover {
+    transform: scale(1.05) !important;
+}
+
+/* ========================================
+   SMOOTH EASING für alle Transitions
+   ======================================== */
+* {
+    transition-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1) !important;
+}
+
+/* ========================================
+   Partikel: Noch dezenter
+   ======================================== */
+.particle {
+    opacity: 0.12 !important;
+    animation-duration: 7s !important;
+}
