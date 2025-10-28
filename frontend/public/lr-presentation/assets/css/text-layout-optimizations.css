@@ -28,54 +28,80 @@
 }
 
 /* ========================================
-   GOLD: ECHTE Metallic Gold Farben aus Recherche!
-   Hex-Codes: #FCF6BA, #BF953F, #B48811, #AA771C
+   GOLD: ECHTES metallisches Gold mit GLANZ!
+   Neue Recherche-Codes: #D4AF37, #F7EF8A, #926F34
    ======================================== */
 .headline {
-    /* ECHTES Metallic Gold - Recherchiert! */
+    /* Metallic Gold mit echtem Glanz! */
     background: linear-gradient(
-        to bottom,
-        #FCF6BA 0%,      /* Light Highlight (oben) */
-        #BF953F 30%,     /* Core Gold */
-        #B48811 60%,     /* Midtone Gold */
-        #AA771C 100%     /* Dark Accent (unten) */
+        135deg,
+        #926F34 0%,      /* Dark Shadow */
+        #D4AF37 20%,     /* Metallic Gold */
+        #F7EF8A 40%,     /* Bright Highlight */
+        #FFDF01 50%,     /* Golden Yellow (Glanz!) */
+        #F7EF8A 60%,     /* Bright Highlight */
+        #D4AF37 80%,     /* Metallic Gold */
+        #926F34 100%     /* Dark Shadow */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    text-shadow: 2px 2px 10px rgba(255, 215, 0, 0.3) !important;
-    font-size: 42px !important;
+    background-size: 200% 200% !important;
+    animation: goldShine 3s ease-in-out infinite !important;
+    
+    /* GRÖßER! */
+    font-size: 52px !important;
     font-weight: 900 !important;
-    line-height: 1.2 !important;
-    margin-bottom: 25px !important;
+    line-height: 1.1 !important;
+    margin-bottom: 30px !important;
+    
+    /* Extra Glanz */
+    text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4) !important;
+}
+
+@keyframes goldShine {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
 }
 
 .highlight {
     background: linear-gradient(
-        to bottom,
-        #FCF6BA 0%,
-        #BF953F 30%,
-        #B48811 60%,
-        #AA771C 100%
+        135deg,
+        #926F34 0%,
+        #D4AF37 25%,
+        #F7EF8A 45%,
+        #FFDF01 50%,
+        #F7EF8A 55%,
+        #D4AF37 75%,
+        #926F34 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.2) !important;
+    background-size: 200% 200% !important;
+    animation: goldShine 3s ease-in-out infinite !important;
+    text-shadow: 1px 1px 5px rgba(212, 175, 55, 0.3) !important;
 }
 
-/* Icons: Metallic Gold */
+/* Icons: Metallisches Gold */
 .text i {
     background: linear-gradient(
-        to bottom,
-        #FCF6BA 0%,
-        #BF953F 50%,
-        #AA771C 100%
+        135deg,
+        #926F34 0%,
+        #D4AF37 30%,
+        #F7EF8A 50%,
+        #D4AF37 70%,
+        #926F34 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    text-shadow: 1px 1px 5px rgba(255, 215, 0, 0.2) !important;
+    background-size: 200% 200% !important;
+    animation: goldShine 3s ease-in-out infinite !important;
     font-size: 18px !important;
     margin-right: 12px !important;
 }
