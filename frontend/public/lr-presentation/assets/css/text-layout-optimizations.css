@@ -28,28 +28,29 @@
 }
 
 /* ========================================
-   GOLD GRADIENT: ECHTES GOLD (WARM & DUNKEL!)
+   GOLD GRADIENT: SCHIMMERND wie echtes Gold!
+   7-Farben-Gradient mit White-Highlight
    ======================================== */
 .headline {
-    /* ECHTES warmes, sattes Gold - NICHT gelb! */
+    /* SCHIMMERNDES Gold wie echtes Metall! */
     background: linear-gradient(
         135deg,
-        #8B6914 0%,      /* Dunkel Bronze-Gold */
-        #B8860B 20%,     /* DarkGoldenrod */
-        #CD7F32 40%,     /* Bronze */
-        #D4AF37 60%,     /* Metallic Gold */
-        #B8860B 80%,     /* DarkGoldenrod */
-        #8B6914 100%     /* Dunkel Bronze-Gold */
+        #462523 0%,      /* Dunkel (Schatten) */
+        #cb9b51 15%,     /* Warmes Medium Gold */
+        #f6e27a 30%,     /* Helles Gold */
+        #f6f2c0 50%,     /* Near-White SHIMMER! */
+        #f6e27a 70%,     /* Helles Gold */
+        #cb9b51 85%,     /* Warmes Medium Gold */
+        #462523 100%     /* Dunkel (Schatten) */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
     background-size: 200% 200% !important;
-    animation: goldShine 3s ease-in-out infinite !important;
-    filter: saturate(1.5) brightness(1.1) !important;
+    animation: goldShimmer 4s ease-in-out infinite !important;
 }
 
-@keyframes goldShine {
+@keyframes goldShimmer {
     0%, 100% {
         background-position: 0% 50%;
     }
@@ -59,34 +60,41 @@
 }
 
 .highlight {
-    /* ECHTES Gold für Highlights */
+    /* SCHIMMERNDES Gold für Highlights */
     background: linear-gradient(
         135deg,
-        #8B6914 0%,
-        #B8860B 25%,
-        #CD7F32 50%,
-        #D4AF37 75%,
-        #8B6914 100%
+        #462523 0%,
+        #cb9b51 20%,
+        #f6e27a 40%,
+        #f6f2c0 50%,
+        #f6e27a 60%,
+        #cb9b51 80%,
+        #462523 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    filter: saturate(1.5) brightness(1.1) !important;
+    background-size: 200% 200% !important;
+    animation: goldShimmer 4s ease-in-out infinite !important;
 }
 
-/* Icons: ECHTES Gold */
+/* Icons: SCHIMMERNDES Gold */
 .text i {
     background: linear-gradient(
         135deg,
-        #8B6914 0%,
-        #B8860B 33%,
-        #CD7F32 66%,
-        #8B6914 100%
+        #462523 0%,
+        #cb9b51 25%,
+        #f6e27a 45%,
+        #f6f2c0 50%,
+        #f6e27a 55%,
+        #cb9b51 75%,
+        #462523 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
     background-clip: text !important;
-    filter: saturate(1.5) brightness(1.1) !important;
+    background-size: 200% 200% !important;
+    animation: goldShimmer 4s ease-in-out infinite !important;
 }
 
 /* ========================================
