@@ -29,17 +29,17 @@
 
 /* ========================================
    GOLD: SCHARF & KLAR (kein Blur!)
+   HELLER - ohne dunkle Enden!
    ======================================== */
 .headline {
+    /* HELLER für bessere Lesbarkeit! */
     background: linear-gradient(
         to right,
-        #462523 0%,
-        #cb9b51 22%,
-        #f6e27a 45%,
-        #f6f2c0 50%,
-        #f6e27a 55%,
-        #cb9b51 78%,
-        #462523 100%
+        #cb9b51 0%,      /* Start HELLER */
+        #f6e27a 30%,
+        #f6f2c0 50%,     /* Glanz-Punkt */
+        #f6e27a 70%,
+        #cb9b51 100%     /* Ende HELLER */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
