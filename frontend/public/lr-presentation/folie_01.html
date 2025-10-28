@@ -36,15 +36,37 @@
             z-index: 10;
         }
         .main-logo {
-            height: 350px;
-            width: auto;
-            margin-bottom: 40px;
+            width: 350px;
+            height: auto;
+            margin-bottom: 30px;
             z-index: 5;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)) 
+                    drop-shadow(0 0 60px rgba(255, 255, 255, 0.6));
             position: relative;
         }
         
-        /* Glow UNTER dem Logo - MAXIMUM POWER! */
+        /* Glow UNTER dem Logo - ULTRA EXTREM! */
+        .main-logo::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 250px;
+            background: white;
+            opacity: 0.9;
+            box-shadow: 
+                0 0 50px rgba(255, 255, 255, 1),
+                0 0 100px rgba(255, 255, 255, 1),
+                0 0 150px rgba(255, 255, 255, 1),
+                0 0 200px rgba(255, 255, 255, 0.9),
+                0 0 250px rgba(255, 255, 255, 0.8);
+            filter: blur(80px);
+            z-index: -2;
+        }
+        
+        /* Glow UNTER dem Logo - 2. LAYER! */
         .main-logo::after {
             content: '';
             position: absolute;
