@@ -44,22 +44,23 @@
             position: relative;
         }
         
-        /* Glow UNTER dem Logo - GENAUSO STARK WIE RAHMEN! */
+        /* Glow UNTER dem Logo - MAXIMUM POWER! */
         .main-logo::after {
             content: '';
             position: absolute;
-            bottom: -60px;
+            bottom: -80px;
             left: 50%;
             transform: translateX(-50%);
-            width: 700px;
-            height: 150px;
-            background: radial-gradient(ellipse, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 20%, rgba(255, 255, 255, 0.7) 40%, rgba(255, 255, 255, 0.4) 60%, transparent 80%);
+            width: 900px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 10%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.5) 70%, transparent 90%);
             box-shadow: 
-                0 0 30px rgba(255, 255, 255, 0.9),
-                0 0 60px rgba(255, 255, 255, 0.8),
-                0 0 90px rgba(255, 255, 255, 0.6),
-                0 0 120px rgba(255, 255, 255, 0.5);
-            filter: blur(50px);
+                0 0 40px rgba(255, 255, 255, 1),
+                0 0 80px rgba(255, 255, 255, 1),
+                0 0 120px rgba(255, 255, 255, 0.9),
+                0 0 160px rgba(255, 255, 255, 0.8),
+                0 0 200px rgba(255, 255, 255, 0.7);
+            filter: blur(60px);
             z-index: -1;
         }
         .gold-line {
