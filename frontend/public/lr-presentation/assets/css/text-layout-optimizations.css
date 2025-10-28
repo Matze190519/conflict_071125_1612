@@ -60,15 +60,14 @@
 }
 
 .highlight {
+    /* HELLER für Stichpunkte - ohne dunkle Enden! */
     background: linear-gradient(
         to right,
-        #462523 0%,
-        #cb9b51 22%,
-        #f6e27a 45%,
+        #cb9b51 0%,      /* Start HELLER (kein Dunkel!) */
+        #f6e27a 30%,
         #f6f2c0 50%,
-        #f6e27a 55%,
-        #cb9b51 78%,
-        #462523 100%
+        #f6e27a 70%,
+        #cb9b51 100%     /* Ende HELLER */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -81,15 +80,15 @@
     -moz-osx-font-smoothing: grayscale !important;
 }
 
-/* Icons - SCHARF! */
+/* Icons - NOCH HELLER für bessere Sichtbarkeit! */
 .text i {
     background: linear-gradient(
         to right,
-        #462523 0%,
-        #cb9b51 25%,
-        #f6e27a 50%,
-        #cb9b51 75%,
-        #462523 100%
+        #d4a64a 0%,      /* Helles Gold */
+        #f6e27a 40%,
+        #f6f2c0 50%,
+        #f6e27a 60%,
+        #d4a64a 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
