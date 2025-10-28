@@ -28,21 +28,22 @@
 }
 
 /* ========================================
-   GOLD: ULTRA GLÄNZEND mit viel White!
+   GOLD: ECHTES GOLD (hell, warm, glänzend!)
+   NICHT Bronze/Braun!
    ======================================== */
 .headline {
-    /* MAXIMALER Glanz mit viel White-Highlight! */
+    /* ECHTES helles, warmes GOLD! */
     background: linear-gradient(
         90deg,
-        #3d2817 0%,      /* Dunkel */
-        #8b6f47 10%,     /* Warmes Gold */
-        #d4a574 20%,     /* Medium Gold */
-        #f4e4c1 35%,     /* Hell Gold */
-        #ffffff 50%,     /* WEISS = Maximaler Glanz! */
-        #f4e4c1 65%,     /* Hell Gold */
-        #d4a574 80%,     /* Medium Gold */
-        #8b6f47 90%,     /* Warmes Gold */
-        #3d2817 100%     /* Dunkel */
+        #B8860B 0%,      /* DarkGoldenrod */
+        #DAA520 12%,     /* Goldenrod */
+        #FFD700 25%,     /* Gold */
+        #FFED4E 37%,     /* Helles Gold */
+        #FFFACD 50%,     /* LemonChiffon (WEISS-Gold Glanz) */
+        #FFED4E 63%,     /* Helles Gold */
+        #FFD700 75%,     /* Gold */
+        #DAA520 88%,     /* Goldenrod */
+        #B8860B 100%     /* DarkGoldenrod */
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -67,15 +68,15 @@
 .highlight {
     background: linear-gradient(
         90deg,
-        #3d2817 0%,
-        #8b6f47 15%,
-        #d4a574 30%,
-        #f4e4c1 40%,
-        #ffffff 50%,
-        #f4e4c1 60%,
-        #d4a574 70%,
-        #8b6f47 85%,
-        #3d2817 100%
+        #B8860B 0%,
+        #DAA520 15%,
+        #FFD700 30%,
+        #FFED4E 42%,
+        #FFFACD 50%,
+        #FFED4E 58%,
+        #FFD700 70%,
+        #DAA520 85%,
+        #B8860B 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
@@ -84,17 +85,17 @@
     animation: ultraShine 2s linear infinite !important;
 }
 
-/* Icons: ULTRA glänzend */
+/* Icons: ECHTES Gold */
 .text i {
     background: linear-gradient(
         90deg,
-        #3d2817 0%,
-        #8b6f47 20%,
-        #d4a574 35%,
-        #ffffff 50%,
-        #d4a574 65%,
-        #8b6f47 80%,
-        #3d2817 100%
+        #B8860B 0%,
+        #DAA520 20%,
+        #FFD700 35%,
+        #FFFACD 50%,
+        #FFD700 65%,
+        #DAA520 80%,
+        #B8860B 100%
     ) !important;
     -webkit-background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
