@@ -109,9 +109,11 @@
 }
 
 /* ========================================
-   Partikel: Noch dezenter
+   Partikel: Sichtbarer (schöner Effekt)
    ======================================== */
 .particle {
-    opacity: 0.12 !important;
-    animation-duration: 7s !important;
+    opacity: 0.3 !important;
+    animation-duration: 6s !important;
+    width: 2px !important;
+    height: 2px !important;
 }
