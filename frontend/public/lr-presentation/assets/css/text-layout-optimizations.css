@@ -49,11 +49,11 @@
     background-size: 200% 200% !important;
     animation: goldShine 3s ease-in-out infinite !important;
     
-    /* GRÖßER! */
-    font-size: 52px !important;
+    /* KLEINER! */
+    font-size: 36px !important;
     font-weight: 900 !important;
     line-height: 1.1 !important;
-    margin-bottom: 30px !important;
+    margin-bottom: 25px !important;
     
     /* Extra Glanz */
     text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.4) !important;
