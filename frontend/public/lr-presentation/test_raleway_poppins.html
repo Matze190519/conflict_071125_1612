@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST: Raleway + Poppins</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@800;900&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px 60px;
+            box-sizing: border-box;
+            border: none;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            align-items: center;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+        .content-left {
+            grid-column: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 5;
+        }
+        .headline {
+            font-family: 'Raleway', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(201, 169, 97, 0.4), 0 0 40px rgba(201, 169, 97, 0.3);
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+        .text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 400;
+            color: #FFFFFF;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .text i {
+            background: linear-gradient(135deg, #8B6E2C 0%, #D9C77E 50%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 12px;
+            font-size: 20px;
+            filter: drop-shadow(0 0 8px rgba(217, 199, 126, 0.5));
+        }
+        .highlight {
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            filter: drop-shadow(0 0 8px rgba(217, 199, 126, 0.5));
+        }
+        .content-right {
+            grid-column: 2;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+        .image-wrapper {
+            width: 100%;
+            max-height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: inherit;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+        }
+        .font-label {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(138, 43, 226, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="font-label">RALEWAY + POPPINS</div>
+        
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <h1 class="headline">40 JAHRE ERFOLG & STABILITÄT</h1>
+            <p class="text"><i class="fas fa-calendar-check"></i>Seit <span class="highlight">1985</span> – 40 Jahre Erfahrung</p>
+            <p class="text"><i class="fas fa-award"></i>Made in Germany – <span class="highlight">Premium-Qualität</span></p>
+            <p class="text"><i class="fas fa-globe"></i><span class="highlight">32 Länder</span> – Weltweite Präsenz</p>
+            <p class="text"><i class="fas fa-euro-sign"></i><span class="highlight">1,8 Mrd. €</span> – Ausgezahlte Boni</p>
+        </div>
+        
+        <div class="content-right">
+            <div class="image-wrapper">
+                <img src="assets/images/lr_building_clean.png" alt="LR Firmengebäude" class="main-image">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
