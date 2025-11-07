@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plan B – ohne Hype. Mit System. Duplizierbares Starter-Kit für dein Network-Marketing Business mit LR Lifestyle Team.">
+    <meta name="keywords" content="LR Lifestyle, Network Marketing, Plan B, Starter Kit, KI Coach">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plan B – ohne Hype. Mit System | LR Lifestyle Team">
+    <meta property="og:description" content="Starter-Kit mit Hook, B-Roll und CTA. 24/7 WhatsApp-Support. Duplizierbar und strukturiert.">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/0a0a0a/c9a646?text=LR+Lifestyle+Team">
+    
+    <title>Plan B – ohne Hype. Mit System | LR Lifestyle Team</title>
+    
+    <!-- Favicon Slot - Ersetze mit deinem Logo -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+    
+    <!-- Meta Pixel Code -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        
+        // WICHTIG: Ersetze mit deiner Pixel ID
+        fbq('init', '117829633713898');
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=117829633713898&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "LR Lifestyle Team",
+        "url": "https://www.example.com",
+        "logo": "https://via.placeholder.com/200x60/0a0a0a/c9a646?text=LR+Logo",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+49-171-5060008",
+            "contactType": "Customer Support",
+            "availableLanguage": ["de"]
+        }
+    }
+    </script>
+
+    <style>
+        /* ===== DESIGN TOKENS ===== */
+        :root {
+            /* Backgrounds - Dark Theme Foundation */
+            --bg-primary: #000000;
+            --bg-secondary: #121212;
+            --bg-panel: #101113;
+            --bg-overlay: rgba(255, 255, 255, 0.1);
+            
+            /* Text - High Contrast */
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: #b8b8b8;
+            
+            /* Brand Colors */
+            --brand-primary: #c9a646;
+            --brand-secondary: #e2c170;
+            --brand-hover: rgba(201, 166, 70, 0.1);
+            
+            /* Borders */
+            --border-subtle: rgba(255, 255, 255, 0.15);
+            --border-gold: rgba(201, 166, 70, 0.3);
+            
+            /* Effects */
+            --white-glow: rgba(255, 255, 255, 0.08);
+            --gold-glow: rgba(201, 166, 70, 0.2);
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background with Ambient Glow */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(201, 166, 70, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 40%);
+            animation: ambientMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes ambientMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(5%, 5%) rotate(120deg); }
+            66% { transform: translate(-5%, 5%) rotate(240deg); }
+        }
+
+        /* Subtle Gold Particles */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 20% 30%, var(--brand-primary), transparent),
+                radial-gradient(1px 1px at 60% 70%, var(--brand-primary), transparent),
+                radial-gradient(1px 1px at 50% 50%, var(--brand-primary), transparent),
+                radial-gradient(1px 1px at 80% 10%, var(--brand-primary), transparent),
+                radial-gradient(1px 1px at 90% 60%, var(--brand-primary), transparent);
+            background-size: 200% 200%;
+            background-position: 0% 0%;
+            opacity: 0.1;
+            animation: particleFloat 30s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 20px 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: rgba(16, 17, 19, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--brand-primary), transparent);
+            opacity: 0.5;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg), 0 0 30px var(--gold-glow);
+            border-color: var(--brand-primary);
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 0px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            min-height: 56px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--brand-primary);
+            color: var(--bg-primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--gold-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-overlay);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            padding: 120px 0 80px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--brand-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .variant-badge {
+            display: inline-block;
+            background: var(--gold-glow);
+            color: var(--brand-primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-gold);
+        }
+
+        /* Phone Frame */
+        .phone-frame {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .phone-mockup {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 9/16;
+            margin: 0 auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: floatPhone 6s ease-in-out infinite;
+        }
+
+        @keyframes floatPhone {
+            0%, 100% { transform: translateY(0) rotateY(-5deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+
+        .phone-content {
+            width: 100%;
+            height: 100%;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            border: 8px solid #1a1a1a;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-gold);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .phone-card {
+            background: rgba(201, 166, 70, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--brand-primary);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px var(--gold-glow);
+            animation: cardGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes cardGlow {
+            0%, 100% { box-shadow: 0 20px 60px var(--gold-glow); }
+            50% { box-shadow: 0 20px 80px rgba(201, 166, 70, 0.4); }
+        }
+
+        .phone-card-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .phone-card h3 {
+            font-size: 24px;
+            color: var(--brand-primary);
+            margin-bottom: 8px;
+        }
+
+        .phone-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* ===== VALUE GRID ===== */
+        .value-section {
+            padding: 80px 0;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .value-card {
+            text-align: center;
+        }
+
+        .value-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .value-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin: -40px auto 60px;
+        }
+
+        /* ===== LINA SECTION ===== */
+        .lina-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .lina-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.8;
+        }
+
+        /* ===== STEPS SECTION ===== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .step-card {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--gold-glow);
+            border: 2px solid var(--brand-primary);
+            border-radius: 50%;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 24px;
+        }
+
+        .step-card h3 {
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        .step-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ===== FORM SECTION ===== */
+        .form-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--brand-primary);
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .checkbox-group a {
+            color: var(--brand-primary);
+            text-decoration: underline;
+        }
+
+        .form-error {
+            background: rgba(255, 50, 50, 0.1);
+            border: 1px solid rgba(255, 50, 50, 0.3);
+            color: #ff6b6b;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .form-success {
+            text-align: center;
+            padding: 60px 40px;
+        }
+
+        .form-success h3 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: var(--brand-primary);
+        }
+
+        .form-success p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-grid {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
+
+        .faq-item {
+            background: rgba(16, 17, 19, 0.4);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .faq-item h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--brand-primary);
+        }
+
+        .faq-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .phone-mockup {
+                max-width: 300px;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .section-title {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-content h1 {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .glass-card {
+                padding: 24px;
+            }
+
+            .value-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .phone-mockup {
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .btn {
+                padding: 14px 24px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <a href="#" class="logo">LR Lifestyle</a>
+            <nav class="nav-links">
+                <a href="#impressum">Impressum</a>
+                <a href="#datenschutz">Datenschutz</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="variant-badge" id="variantBadge" style="display: none;"></span>
+                    <h1 id="heroTitle">Plan B – ohne Hype. Mit System.</h1>
+                    <p class="hero-subtitle" id="heroSubtitle">
+                        Vorlagen-Set (Hook/B-Roll/CTA), WhatsApp-Start mit START, 1:1 duplizierbar.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#form" class="btn btn-primary">Starter-Kit sichern</a>
+                        <a href="https://wa.me/491715060008?text=START" target="_blank" class="btn btn-secondary">WhatsApp START</a>
+                    </div>
+                </div>
+                <div class="phone-frame">
+                    <div class="phone-mockup">
+                        <div class="phone-content">
+                            <div class="phone-screen">
+                                <div class="phone-card">
+                                    <div class="phone-card-icon">✨</div>
+                                    <h3>Starter-Kit</h3>
+                                    <p>Hook, B-Roll & CTA<br>Ready to go</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VALUE SECTION ===== -->
+    <section class="value-section">
+        <div class="container">
+            <div class="value-grid">
+                <div class="value-card glass-card">
+                    <div class="value-icon">⏱️</div>
+                    <h3>5–10 Std./Woche</h3>
+                    <p>Flexibel neben deinem Hauptjob. Strukturiert und planbar.</p>
+                </div>
+                <div class="value-card glass-card">
+                    <div class="value-icon">🎬</div>
+                    <h3>Vorlagen-Set</h3>
+                    <p>Hook, B-Roll & CTA – 1:1 duplizierbar. Keine Kreativ-Blockaden.</p>
+                </div>
+                <div class="value-card glass-card">
+                    <div class="value-icon">💬</div>
+                    <h3>WhatsApp START</h3>
+                    <p>24/7 Support. Schreibe START und starte sofort.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LINA SECTION ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Lina – dein KI-Coach</h2>
+            <div class="lina-content glass-card">
+                <p>
+                    Lina beantwortet deine Fragen rund um den Einstieg, gibt dir Tipps für deine ersten Schritte 
+                    und hilft dir, das System zu verstehen. Verfügbar 24/7.
+                </p>
+                <button class="btn btn-primary" id="openLinaBtn">Lina jetzt testen</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">So funktioniert's</h2>
+            <div class="steps-grid">
+                <div class="step-card glass-card">
+                    <div class="step-number">1</div>
+                    <h3>Starter-Kit sichern</h3>
+                    <p>Trage dich ein und erhalte Zugang zum Vorlagen-Set mit Hook, B-Roll und CTA.</p>
+                </div>
+                <div class="step-card glass-card">
+                    <div class="step-number">2</div>
+                    <h3>WhatsApp START</h3>
+                    <p>Schreibe START an unsere WhatsApp-Nummer und wir führen dich durch die ersten Schritte.</p>
+                </div>
+                <div class="step-card glass-card">
+                    <div class="step-number">3</div>
+                    <h3>Duplizieren & Wachsen</h3>
+                    <p>Nutze unsere bewährten Vorlagen, baue dein Team auf und wachse Schritt für Schritt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEAD FORM ===== -->
+    <section class="section" id="form">
+        <div class="container">
+            <h2 class="section-title">Starter-Kit sichern</h2>
+            <div class="form-wrapper">
+                <div class="glass-card" id="formCard">
+                    <div id="formError" class="form-error"></div>
+                    <form id="leadForm">
+                        <div class="form-group">
+                            <label for="vorname">Vorname *</label>
+                            <input type="text" id="vorname" name="vorname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Nummer *</label>
+                            <input type="text" id="whatsapp" name="whatsapp" placeholder="+49..." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">E-Mail (optional)</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="land">Land *</label>
+                            <select id="land" name="land" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="DE">Deutschland</option>
+                                <option value="AT">Österreich</option>
+                                <option value="CH">Schweiz</option>
+                                <option value="ES">Spanien</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="erfahrung">Erfahrung *</label>
+                            <select id="erfahrung" name="erfahrung" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="Keine">Keine</option>
+                                <option value="Etwas">Etwas</option>
+                                <option value="Fortgeschritten">Fortgeschritten</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="zeit">Zeit pro Woche *</label>
+                            <select id="zeit" name="zeit" required>
+                                <option value="">Bitte wählen</option>
+                                <option value="5-10">5–10 Stunden</option>
+                                <option value="10-15">10–15 Stunden</option>
+                                <option value=">15">Mehr als 15 Stunden</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nachricht">Nachricht (optional)</label>
+                            <textarea id="nachricht" name="nachricht"></textarea>
+                        </div>
+
+                        <!-- Hidden UTM Fields -->
+                        <input type="hidden" id="utm_source" name="utm_source">
+                        <input type="hidden" id="utm_medium" name="utm_medium">
+                        <input type="hidden" id="utm_campaign" name="utm_campaign">
+                        <input type="hidden" id="utm_content" name="utm_content">
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent_whatsapp" name="consent_whatsapp" required>
+                            <label for="consent_whatsapp">
+                                Ich erlaube die Kontaktaufnahme via WhatsApp. *
+                            </label>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="consent_privacy" name="consent_privacy" required>
+                            <label for="consent_privacy">
+                                Ich akzeptiere die <a href="#datenschutz">Datenschutzerklärung</a> und das <a href="#impressum">Impressum</a>. *
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; margin-top: 20px;">
+                            Jetzt Starter-Kit sichern
+                        </button>
+                    </form>
+                </div>
+
+                <div class="glass-card form-success hidden" id="successCard">
+                    <h3>🎉 Geschafft!</h3>
+                    <p>Vielen Dank für deine Anmeldung! Wir melden uns in Kürze bei dir.</p>
+                    <a href="https://wa.me/491715060008?text=START" target="_blank" class="btn btn-primary">
+                        WhatsApp öffnen
+                    </a>
+                    <p style="margin-top: 24px; font-size: 14px;">
+                        Oder schreibe uns direkt: <strong>+49 171 5060008</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Häufige Fragen</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Brauche ich Vorkenntnisse?</h3>
+                    <p>Nein. Unser Starter-Kit und die Unterstützung durch Lina (KI-Coach) helfen dir von Anfang an.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Wie viel Zeit muss ich investieren?</h3>
+                    <p>Bereits 5–10 Stunden pro Woche reichen aus, um erste Ergebnisse zu sehen. Flexibel neben dem Job.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Was beinhaltet das Starter-Kit?</h3>
+                    <p>Hook-Vorlagen, B-Roll-Material und fertige CTAs – alles duplizierbar und sofort einsetzbar.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Ist das legal und seriös?</h3>
+                    <p>Ja. Wir arbeiten transparent, ohne Heilversprechen oder unrealistische Einkommensgarantien.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; <span id="year"></span> LR Lifestyle Team. Alle Rechte vorbehalten.</p>
+                <div class="footer-links">
+                    <a href="#impressum">Impressum</a>
+                    <a href="#datenschutz">Datenschutz</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Sections (Impressum & Datenschutz können hier als separate Seiten verlinkt werden) -->
+    <div id="impressum" style="display:none;">
+        <!-- Impressum Inhalt hier einfügen -->
+    </div>
+    <div id="datenschutz" style="display:none;">
+        <!-- Datenschutz Inhalt hier einfügen -->
+    </div>
+
+    <!-- ===== BOTPRESS INTEGRATION ===== -->
+    <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2025/05/06/15/20250506153427-V2JQXLMN.js" defer></script>
+
+    <!-- ===== MAIN JAVASCRIPT ===== -->
+    <script>
+        // ===== CONFIGURATION =====
+        const CONFIG = {
+            PIXEL_ID: "117829633713898",
+            WA_NUMBER: "+491715060008",
+            EMAIL_PROVIDER: "web3forms", // "web3forms" oder "emailjs"
+            WEB3FORMS_KEY: "YOUR_WEB3FORMS_ACCESS_KEY", // WICHTIG: Hier deinen Web3Forms Key eintragen
+            EMAILJS: {
+                service: "YOUR_SERVICE_ID",
+                template: "YOUR_TEMPLATE_ID",
+                publicKey: "YOUR_PUBLIC_KEY"
+            }
+        };
+
+        // ===== YEAR =====
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ===== A/B TESTING =====
+        const urlParams = new URLSearchParams(window.location.search);
+        const variant = urlParams.get('v');
+
+        if (variant === 'B') {
+            document.getElementById('variantBadge').textContent = 'Variante B';
+            document.getElementById('variantBadge').style.display = 'inline-block';
+            document.getElementById('heroTitle').textContent = 'Firmenwagen beginnt mit Leads.';
+            document.getElementById('heroSubtitle').textContent = 'Erst Leads, dann Team, dann Vorteile – strukturiert, duplizierbar, ohne Hype.';
+        }
+
+        // ===== UTM CAPTURE =====
+        function captureUTM() {
+            const params = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+            params.forEach(param => {
+                const value = urlParams.get(param);
+                if (value) {
+                    const input = document.getElementById(param);
+                    if (input) input.value = value;
+                }
+            });
+        }
+        captureUTM();
+
+        // ===== BOTPRESS LINA =====
+        document.getElementById('openLinaBtn').addEventListener('click', function() {
+            // Botpress Widget öffnen
+            if (window.botpressWebChat && window.botpressWebChat.sendEvent) {
+                window.botpressWebChat.sendEvent({ type: 'show' });
+            } else {
+                // Fallback: Öffne Botpress Shareable Link
+                window.open('https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/05/06/15/20250506153427-MY6191NK.json', '_blank');
+            }
+        });
+
+        // ===== FORM SUBMISSION =====
+        const form = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const formError = document.getElementById('formError');
+        const formCard = document.getElementById('formCard');
+        const successCard = document.getElementById('successCard');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Wird gesendet...';
+            formError.style.display = 'none';
+
+            // Collect form data
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            try {
+                let success = false;
+
+                if (CONFIG.EMAIL_PROVIDER === 'web3forms') {
+                    // WEB3FORMS
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            access_key: CONFIG.WEB3FORMS_KEY,
+                            subject: 'Neue Lead Anmeldung - LR Lifestyle Team',
+                            from_name: data.vorname,
+                            ...data
+                        })
+                    });
+
+                    const result = await response.json();
+                    success = result.success;
+
+                    if (!success) {
+                        throw new Error(result.message || 'Web3Forms Fehler');
+                    }
+
+                } else if (CONFIG.EMAIL_PROVIDER === 'emailjs') {
+                    // EMAILJS
+                    if (!window.emailjs) {
+                        throw new Error('EmailJS nicht geladen. Bitte Skript einbinden.');
+                    }
+
+                    const response = await emailjs.send(
+                        CONFIG.EMAILJS.service,
+                        CONFIG.EMAILJS.template,
+                        data,
+                        CONFIG.EMAILJS.publicKey
+                    );
+
+                    success = response.status === 200;
+                }
+
+                if (success) {
+                    // Meta Pixel: Lead Event
+                    if (typeof fbq !== 'undefined') {
+                        fbq('track', 'Lead');
+                    }
+
+                    // Show success
+                    formCard.classList.add('hidden');
+                    successCard.classList.remove('hidden');
+
+                    // Scroll to success
+                    successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+            } catch (error) {
+                console.error('Form submission error:', error);
+                formError.textContent = 'Es ist ein Fehler aufgetreten. Bitte versuche es erneut oder kontaktiere uns direkt via WhatsApp.';
+                formError.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Jetzt Starter-Kit sichern';
+            }
+        });
+
+        // ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#impressum' || href === '#datenschutz') {
+                    return; // Allow default behavior for these links
+                }
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ===== HEADER SCROLL EFFECT =====
+        const header = document.getElementById('header');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.85)';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+
+    <!-- ===== OPTIONAL: EMAILJS (Wenn du EmailJS nutzen willst) ===== -->
+    <!-- Kommentiere diese Zeile ein, wenn du EmailJS nutzt:
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        (function(){
+            emailjs.init(CONFIG.EMAILJS.publicKey);
+        })();
+    </script>
+    -->
+
+</body>
+</html>
