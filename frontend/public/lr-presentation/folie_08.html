@@ -1,46 +1,265 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>Folie 08 - Aloe Vera 77 Mio. Liter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
-            background: #000000;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             overflow: hidden;
-            height: 100vh;
         }
-        iframe {
+        
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 80px 60px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            align-items: center;
+        }
+        
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .headline {
+            font-size: 48px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 0 0 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .facts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .fact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .fact-icon {
+            font-size: 24px;
+            margin-top: 5px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #8B6E2C 0%, #D9C77E 50%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .fact-text {
+            font-size: 18px;
+            line-height: 1.5;
+            margin: 0;
+            color: #ffffff;
+        }
+        
+        .highlight {
+            color: #D9C77E;
+            font-weight: bold;
+        }
+        
+        .content-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 20px;
+            padding-top: 60px;
+        }
+        
+        .image-wrapper {
+            width: 100%;
+            max-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+        
+        .circles-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .circle-wrapper {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid gold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+        
+        .circle-image {
             width: 100%;
             height: 100%;
-            border: none;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .circle-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.3;
+            color: #D9C77E;
+        }
+        
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: auto;
+            opacity: 0.03;
+        }
+        
+        .nav-arrow {
+            position: fixed;
+            font-size: 48px;
+            color: rgba(217, 199, 126, 0.8);
+            cursor: pointer;
+            z-index: 1000;
+            transition: color 0.3s;
+            user-select: none;
+        }
+        
+        .nav-arrow:hover {
+            color: rgba(217, 199, 126, 1);
+        }
+        
+        .nav-left {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .nav-right {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
         }
     </style>
 </head>
 <body>
-    <iframe id="contentFrame" src="https://app.emergent.sh/loading-preview?host=sleek-lr-showcase.preview.emergentagent.com" allowfullscreen></iframe>
+    <div class="slide-container">
+        <img src="assets/images/0_7Acf2r4JJBLwwJAwI6kV6z_1761436183734_na1fn_L2hvbWUvdWJ1bnR1L0xSLVByb2pla3QvZmluYWwvbHJfNDBfamFocmVfbG9nb19maW5hbA.png" alt="LR 40 Jahre" class="lr-logo">
+        
+        <div class="nav-arrow nav-left" onclick="window.location.href='folie_07.html'">◀</div>
+        <div class="nav-arrow nav-right" onclick="window.location.href='folie_09.html'">▶</div>
+        
+        <div class="content-left">
+            <h1 class="headline">ALOE VERA<br>77 MIO. LITER<br>MARKTFÜHRER</h1>
+            
+            <div class="facts-container">
+                <div class="fact-item">
+                    <i class="fas fa-chart-line fact-icon"></i>
+                    <p class="fact-text"><span class="highlight">77 Millionen Liter</span> Aloe Vera produziert</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-trophy fact-icon"></i>
+                    <p class="fact-text"><span class="highlight">Marktführer</span> in Europa seit Jahren</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-leaf fact-icon"></i>
+                    <p class="fact-text"><span class="highlight">100% natürlich</span> und nachhaltig angebaut</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-star fact-icon"></i>
+                    <p class="fact-text"><span class="highlight">Premium-Qualität</span> in jedem Produkt</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-right">
+            <div class="image-wrapper">
+                <img src="assets/images/3_oeekjPd2xpYMfdvNdozzTu_1761436188278_na1fn_L2hvbWUvdWJ1bnR1L0xSLVByb2pla3QvZmluYWwvQWxvZVZlcmFfRXJudGVfMTUwMHB4X3NtX3NtYWxsX2ZpbmFs.png" alt="Aloe Vera Ernte" class="main-image">
+            </div>
+            
+            <div class="circles-container">
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/2_RvhadYVUqIWHAD0WuEQNQX_1761436197198_na1fn_L2hvbWUvdWJ1bnR1L0xSLVByb2pla3QvZmluYWwvYWxvZV92ZXJhX3RvcHNlbGxlcl9maW5hbA.png" alt="Aloe Vera Topseller" class="circle-image">
+                    </div>
+                    <div class="circle-label">ALOE VERA<br>TOPSELLER</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/4_wgdr18bdaEXYhGjz3I2CWm_1761436194984_na1fn_L2hvbWUvdWJ1bnR1L0xSLVByb2pla3QvZmluYWwva3JlaXNfYWxvZV92ZXJhM18yMDAwMGxpdGVyXzE1MDBweF9zbV9zbWFsbA.png" alt="20000 Liter" class="circle-image">
+                    </div>
+                    <div class="circle-label">20.000 LITER<br>TÄGLICH</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/health_mission_FINAL.png" alt="Health Mission" class="circle-image">
+                    </div>
+                    <div class="circle-label">HEALTH<br>MISSION</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
     <script>
-        // Listen for messages from the iframe
-        window.addEventListener('message', function(event) {
-
-        	console.log(event.origin);
-            // Optional: Add origin check for security
-            // if (!['https://dev.emergentagent.com', 'https://app.emergent.sh'].includes(event.origin)) return;
-
-            if (event.data && event.data.type === 'reload') {
-                const iframe = document.getElementById('contentFrame');
-                window.location.reload();
-            }
-
-            if (event.data && event.data.type === 'url') {
-                const iframe = document.getElementById('contentFrame');
-                window.open(event.data.url, '_blank');
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                window.location.href = 'folie_07.html';
+            } else if (e.key === 'ArrowRight') {
+                window.location.href = 'folie_09.html';
             }
         });
     </script>
