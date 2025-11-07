@@ -38,6 +38,12 @@ const Home = () => {
 };
 
 function App() {
+  // Check if current path is for lr-presentation
+  if (window.location.pathname.startsWith('/lr-presentation')) {
+    // Let the static HTML handle it
+    return null;
+  }
+
   return (
     <div className="App">
       <BrowserRouter>
