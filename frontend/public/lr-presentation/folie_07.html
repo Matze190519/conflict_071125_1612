@@ -23,8 +23,8 @@
             gap: 40px;
             padding: 80px 60px;
             box-sizing: border-box;
-            border: none;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #9B7E3C, #E9D78E, #9B7E3C) 1;
             border-radius: 8px;
             overflow: hidden;
             align-items: center;
@@ -107,7 +107,6 @@
             object-position: center;
             display: block;
             border-radius: inherit;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.3));
         }
         .circles-container {
             display: grid;
@@ -129,7 +128,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            
+            box-shadow: 0 0 20px rgba(233, 215, 142, 0.3);
         }
         .circle-image {
             width: 100%;
@@ -138,7 +137,6 @@
             object-position: 50% 50%;
             display: block;
             border-radius: inherit;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
         }
         .circle-image-zoom {
             width: 100%;

@@ -23,8 +23,8 @@
             gap: 40px;
             padding: 80px 60px;
             box-sizing: border-box;
-            border: none;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border: 3px solid;
+            border-image: linear-gradient(135deg, #9B7E3C, #E9D78E, #9B7E3C) 1;
             border-radius: 8px;
             overflow: hidden;
             align-items: center;
@@ -106,7 +106,6 @@
             height: 400px;
             object-fit: cover;
             border-radius: 8px;
-            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)) drop-shadow(0 0 40px rgba(255, 255, 255, 0.3));
         }
         .price-overlay-right {
             position: absolute;
@@ -179,37 +178,3 @@
         
         <div class="content-left">
             <h1 class="headline">ZEITGARD</h1>
-            <div class="fact-item">
-                <i class="fas fa-heartbeat fact-icon"></i>
-                <p class="fact-text"><span class="highlight">Luxus-Hautpflege</span> mit Oszillation & Ultraschall</p>
-            </div>
-            <div class="fact-item">
-                <i class="fas fa-leaf fact-icon"></i>
-                <p class="fact-text"><span class="highlight">Zeitgard Pro</span> Gerät - Innovation</p>
-            </div>
-            <div class="fact-item">
-                <i class="fas fa-pills fact-icon"></i>
-                <p class="fact-text"><span class="highlight">Anti-Aging</span> Wirkung</p>
-            </div>
-            <div class="fact-item">
-                <i class="fas fa-dumbbell fact-icon"></i>
-                <p class="fact-text"><span class="highlight">Professionelle</span> Ergebnisse zu Hause</p>
-            </div>
-        </div>
-        
-        <div class="content-right">
-            <div class="image-container gold-border">
-                <img src="assets/images/zeitgard_new_clean.png" alt="Product Image" class="main-image">
-                <div class="price-overlay-right">
-                    <div class="price-overlay-right-inner">
-                        <img src="assets/images/zeitgard_preise.PNG" alt="Zeitgard Preise">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-<div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
-  
-  <script async src="/.netlify/scripts/cdp"></script>
-</div></body>
-</html>
