@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOOD INFUSION - 18 Faszinierende Duftwelten</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            padding: 60px 60px;
+            box-sizing: border-box;
+            border: none;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+        .headline {
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-align: center;
+            z-index: 5;
+        }
+        .subline {
+            font-size: 20px;
+            color: #FFFFFF;
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 5;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 1100px;
+            z-index: 5;
+        }
+        .section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        .image-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .model-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+        }
+        .parfums-image {
+            width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+        }
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(255, 255, 255, 0.8), 0 0 6px rgba(255, 255, 255, 0.4);
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 30%; top: 40%; animation-delay: 0.3s; }
+        .particle:nth-child(3) { left: 50%; top: 10%; animation-delay: 0.6s; }
+        .particle:nth-child(4) { left: 70%; top: 60%; animation-delay: 0.9s; }
+        .particle:nth-child(5) { left: 90%; top: 30%; animation-delay: 1.2s; }
+        .particle:nth-child(6) { left: 15%; top: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(7) { left: 45%; top: 80%; animation-delay: 1.8s; }
+        .particle:nth-child(8) { left: 65%; top: 50%; animation-delay: 2.1s; }
+        .particle:nth-child(9) { left: 85%; top: 15%; animation-delay: 2.4s; }
+        .particle:nth-child(10) { left: 25%; top: 90%; animation-delay: 2.7s; }
+        .particle:nth-child(11) { left: 20%; top: 25%; animation-delay: 0.5s; }
+        .particle:nth-child(12) { left: 40%; top: 45%; animation-delay: 1.0s; }
+        .particle:nth-child(13) { left: 60%; top: 15%; animation-delay: 1.4s; }
+        .particle:nth-child(14) { left: 80%; top: 65%; animation-delay: 1.9s; }
+        .particle:nth-child(15) { left: 95%; top: 35%; animation-delay: 2.3s; }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/top5-effects.css">
+    <link rel="stylesheet" href="assets/css/cutting-edge-2025.css">
+    <link rel="stylesheet" href="assets/css/text-layout-optimizations.css">
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <h1 class="headline">MOOD INFUSION</h1>
+        <p class="subline"><span class="highlight">18 faszinierende Duftwelten</span> - Luxus-Parfums für Sie & Ihn</p>
+        
+        <div class="content-grid">
+            <div class="section">
+                <div class="section-title">11 PARFUMS FÜR SIE</div>
+                <div class="image-container">
+                    <img src="assets/images/mood_infusion_women_model.png" alt="Women Model" class="model-image">
+                    <img src="assets/images/mood_infusion_11_parfums_women.png" alt="11 Parfums" class="parfums-image">
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">7 PARFUMS FÜR IHN</div>
+                <div class="image-container">
+                    <img src="assets/images/mood_infusion_men_model.png" alt="Men Model" class="model-image">
+                    <img src="assets/images/mood_infusion_7_parfums_men.png" alt="7 Parfums" class="parfums-image">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
