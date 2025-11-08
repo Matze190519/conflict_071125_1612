@@ -1,48 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>EVENTS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             margin: 0;
             padding: 0;
-            background: #000000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+            font-family: 'Montserrat', sans-serif;
             overflow: hidden;
-            height: 100vh;
         }
-        iframe {
-            width: 100%;
-            height: 100%;
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 60px 60px;
+            box-sizing: border-box;
             border: none;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            overflow: hidden;
+            align-items: center;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+        .content-left {
+            grid-column: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 5;
+        }
+        .headline {
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+        .fact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        .fact-icon {
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 24px;
+            margin-right: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .fact-text {
+            font-size: 20px;
+            font-weight: 400;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .highlight {
+            background: white;
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            font-weight: 700;
+        }
+        .content-right {
+            grid-column: 2;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+            border-radius: inherit;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+        }
+        .placeholder {
+            width: 500px;
+            height: 400px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            padding: 40px;
+            border-radius: 8px;
         }
     </style>
+    <link rel="stylesheet" href="assets/css/wow-effects.css">
+    <link rel="stylesheet" href="assets/css/top5-effects.css">
+    <link rel="stylesheet" href="assets/css/cutting-edge-2025.css">
+    <link rel="stylesheet" href="assets/css/text-layout-optimizations.css">
 </head>
 <body>
-    <iframe id="contentFrame" src="https://app.emergent.sh/loading-preview?host=sleek-lr-showcase.preview.emergentagent.com" allowfullscreen></iframe>
-    <script>
-        // Listen for messages from the iframe
-        window.addEventListener('message', function(event) {
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
 
-        	console.log(event.origin);
-            // Optional: Add origin check for security
-            // if (!['https://dev.emergentagent.com', 'https://app.emergent.sh'].includes(event.origin)) return;
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <h1 class="headline">EVENTS</h1>
+            <div class="fact-item">
+                <i class="fas fa-heartbeat fact-icon"></i>
+                <p class="fact-text">Erlebe <span class='highlight'>LR live</span></p>
+            </div>
+        
+        <div class="content-right">
+            <div class="image-frame gold-border"><div class="image-inner"><img src="assets/images/EventsHalle.PNG" alt="Product Image" class="main-image"></div>
+            <div class="fact-item">
+                <i class="fas fa-leaf fact-icon"></i>
+                <p class="fact-text"><span class='highlight'>Inspirierende</span> Events und Veranstaltungen</p>
+            </div>
+            <div class="fact-item">
+                <i class="fas fa-pills fact-icon"></i>
+                <p class="fact-text"><span class='highlight'>Networking</span> mit Gleichgesinnten</p>
+            </div>
+            <div class="fact-item">
+                <i class="fas fa-dumbbell fact-icon"></i>
+                <p class="fact-text"><span class='highlight'>Motivation</span> und Weiterbildung</p>
+            </div>
 
-            if (event.data && event.data.type === 'reload') {
-                const iframe = document.getElementById('contentFrame');
-                window.location.reload();
-            }
-
-            if (event.data && event.data.type === 'url') {
-                const iframe = document.getElementById('contentFrame');
-                window.open(event.data.url, '_blank');
-            }
-        });
-    </script>
+        </div></div>
+        </div>
+    </div>
+<div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
+  
+  <script async src="/.netlify/scripts/cdp"></script>
+</div><script src="assets/js/top5-effects.js"></script>
+<script src="assets/js/cutting-edge-2025.js"></script>
 </body>
 </html>

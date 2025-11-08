@@ -1,43 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>LR Präsentation - 40 Jahre</title>
     <style>
-        body {
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000;
+            color: white;
             overflow: hidden;
+        }
+        .container {
+            width: 100vw;
             height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
         iframe {
-            width: 100%;
-            height: 100%;
+            width: 1280px;
+            height: 720px;
             border: none;
+            background: black;
+            border-radius: 8px;
+            
+            /* ULTRA STARKER GLOW - DAS IST DER WOW-EFFEKT! */
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.6),
+                0 0 60px rgba(255, 255, 255, 0.5),
+                0 0 90px rgba(255, 255, 255, 0.4),
+                0 0 120px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* GLASSMORPHISM NAVIGATION - 2025 FEATURE! */
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 20px 25px;
+            font-size: 32px;
+            color: #D9C77E;
+            cursor: pointer;
+            z-index: 1000;
+            
+            /* GLASSMORPHISM */
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 199, 126, 0.2);
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(217, 199, 126, 0.3);
+            
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(217, 199, 126, 0.5);
+            box-shadow: 0 0 30px rgba(217, 199, 126, 0.6);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .nav-button.prev {
+            left: 30px;
+        }
+        .nav-button.next {
+            right: 30px;
+        }
+        
+        /* GLASSMORPHISM Counter */
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            z-index: 1000;
+            
+            /* GLASSMORPHISM */
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 199, 126, 0.3);
+            
+            background: linear-gradient(135deg, #8B6E2C, #D9C77E, #8B6E2C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* GLASSMORPHISM Fullscreen Button */
+        .fullscreen-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 1000;
+            color: #000;
+            
+            /* GLASSMORPHISM */
+            background: rgba(217, 199, 126, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 199, 126, 0.3);
+            box-shadow: 0 0 20px rgba(217, 199, 126, 0.4);
+            
+            transition: all 0.3s ease;
+        }
+        .fullscreen-btn:hover {
+            background: rgba(217, 199, 126, 1);
+            box-shadow: 0 0 30px rgba(217, 199, 126, 0.6);
+            transform: scale(1.05);
         }
     </style>
+    <link rel="stylesheet" href="assets/css/top5-effects.css">
+    <link rel="stylesheet" href="assets/css/cutting-edge-2025.css">
+    <link rel="stylesheet" href="assets/css/text-layout-optimizations.css">
 </head>
 <body>
-    <iframe id="contentFrame" src="https://app.emergent.sh/loading-preview?host=sleek-lr-showcase.preview.emergentagent.com" allowfullscreen></iframe>
+    <div class="container">
+        <button class="nav-button prev" onclick="prevSlide()">◀</button>
+        <iframe id="slideFrame" src=""></iframe>
+        <button class="nav-button next" onclick="nextSlide()">▶</button>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">39</span>
+        </div>
+        <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ Vollbild</button>
+    </div>
+
     <script>
-        // Listen for messages from the iframe
-        window.addEventListener('message', function(event) {
+        const slides = [
+            'folie_01', 'folie_02', 'folie_03', 'folie_04', 'folie_06', 'folie_07', 'folie_08', 'folie_09', 'folie_10', 'folie_11', 'folie_12', 'folie_13', 'folie_14', 'folie_16b', 'folie_17', 'folie_19', 'folie_19b', 'folie_20', 'folie_21', 'folie_22', 'folie_23', 'folie_24', 'folie_25', 'folie_26', 'folie_27', 'folie_28', 'folie_28a', 'folie_29', 'folie_30', 'folie_31', 'folie_32', 'folie_33', 'folie_34', 'folie_35', 'folie_36', 'folie_37', 'folie_39', 'folie_41', 'folie_42'
+        ];
 
-        	console.log(event.origin);
-            // Optional: Add origin check for security
-            // if (!['https://dev.emergentagent.com', 'https://app.emergent.sh'].includes(event.origin)) return;
+        let currentIndex = 0;
 
-            if (event.data && event.data.type === 'reload') {
-                const iframe = document.getElementById('contentFrame');
-                window.location.reload();
+        function loadSlide(index) {
+            const slideId = slides[index];
+            document.getElementById('slideFrame').src = `${slideId}.html`;
+            document.getElementById('currentSlide').textContent = index + 1;
+            document.getElementById('totalSlides').textContent = slides.length;
+            window.location.hash = slideId;
+            updateButtons();
+        }
+
+        function updateButtons() {
+            document.querySelector('.prev').disabled = currentIndex === 0;
+            document.querySelector('.next').disabled = currentIndex === slides.length - 1;
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadSlide(currentIndex);
             }
+        }
 
-            if (event.data && event.data.type === 'url') {
-                const iframe = document.getElementById('contentFrame');
-                window.open(event.data.url, '_blank');
+        function nextSlide() {
+            if (currentIndex < slides.length - 1) {
+                currentIndex++;
+                loadSlide(currentIndex);
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'f' || e.key === 'F' || e.key === 'F11') {
+                e.preventDefault();
+                toggleFullscreen();
             }
         });
+
+        // Load first slide on page load
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            const index = slides.indexOf(hash);
+            if (index >= 0) {
+                currentIndex = index;
+            }
+            loadSlide(currentIndex);
+        });
     </script>
+<script src="assets/js/top5-effects.js"></script>
+<script src="assets/js/cutting-edge-2025.js"></script>
 </body>
 </html>
