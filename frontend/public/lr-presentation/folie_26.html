@@ -20,7 +20,7 @@
             position: relative;
             display: flex;
             align-items: center;
-            padding: 60px 60px;
+            padding: 60px 80px;
             box-sizing: border-box;
             border: none;
             box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
@@ -46,11 +46,7 @@
             z-index: 1;
         }
         .content-left {
-            grid-column: 1;
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
             z-index: 5;
             flex: 1;
             display: flex;
@@ -92,24 +88,14 @@
             line-height: 1.6;
         }
         .highlight {
-            background: white;
-            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             font-weight: 700;
-            font-weight: 700;
         }
         .content-right {
-            grid-column: 2;
             position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            padding-top: 60px;
             z-index: 5;
             flex: 1;
         }
@@ -126,9 +112,6 @@
         }
     </style>
     <link rel="stylesheet" href="assets/css/wow-effects.css">
-    <link rel="stylesheet" href="assets/css/top5-effects.css">
-    <link rel="stylesheet" href="assets/css/cutting-edge-2025.css">
-    <link rel="stylesheet" href="assets/css/text-layout-optimizations.css">
 </head>
 <body>
     <div class="slide-container">
@@ -159,11 +142,6 @@
                 <div class="fact-item">
                     <i class="fas fa-rocket fact-icon"></i>
                     <div class="fact-text"><span class="highlight">Junior Manager:</span> Schneller Einstieg in deine Karriere</div>
-        
-        <div class="content-right">
-            <div class="image-container gold-border">
-                <img src="assets/images/fast_track_programm_neu.png" alt="Fast Track Bonus Programm">
-            </div>
                 </div>
                 <div class="fact-item">
                     <i class="fas fa-users fact-icon"></i>
@@ -179,12 +157,15 @@
                 </div>
             </div>
         </div>
+        
+        <div class="content-right">
+            <div class="image-container gold-border">
+                <img src="assets/images/fast_track_programm_neu.png" alt="Fast Track Bonus Programm">
+            </div>
         </div>
     </div>
 <div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
   
   <script async src="/.netlify/scripts/cdp"></script>
-</div><script src="assets/js/top5-effects.js"></script>
-<script src="assets/js/cutting-edge-2025.js"></script>
-</body>
+</div></body>
 </html>
