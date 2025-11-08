@@ -925,8 +925,24 @@
         </div>
     </footer>
 
+    <!-- Botpress Webchat Integration -->
     <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
     <script src="https://files.bpcontent.cloud/2025/05/06/15/20250506153427-V2JQXLMN.js" defer></script>
+    
+    <!-- Fallback: Wenn Widget nicht lädt, biete Direktlink -->
+    <script>
+        // Check if Botpress loaded, otherwise provide fallback
+        setTimeout(() => {
+            if (typeof window.botpressWebChat === 'undefined') {
+                console.warn('Botpress Widget nicht geladen - Fallback auf Link');
+                document.querySelectorAll('[onclick*="botpressWebChat"]').forEach(el => {
+                    el.onclick = () => {
+                        window.open('https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/05/06/15/20250506153427-MY6191NK.json', '_blank', 'width=400,height=600');
+                    };
+                });
+            }
+        }, 3000);
+    </script>
 
     <script>
         // FAQ Toggle
