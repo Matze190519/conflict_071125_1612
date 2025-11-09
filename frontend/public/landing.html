@@ -1042,17 +1042,33 @@
             const accessKey = document.querySelector('[name="access_key"]').value;
             
             // If access_key is TODO/placeholder, prevent submit and show fallback
-            if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+            if (!accessKey || accessKey === 'TODO_WEB3FORMS_KEY' || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
                 e.preventDefault();
-                alert('Formular noch nicht konfiguriert. Bitte nutze WhatsApp oder E-Mail: info@lr-lifestyle.info');
+                alert('Formular noch nicht konfiguriert.\n\nBitte kontaktiere uns direkt:\n📱 WhatsApp: +49 171 5060008\n📧 E-Mail: info@lr-lifestyle.info');
                 return;
             }
             
-            // Track Lead event
-            try { fbq('track', 'Lead'); } catch(err) {}
+            // Track Lead event with Meta Pixel
+            try { 
+                fbq('track', 'Lead', {
+                    content_name: 'LR Lifestyle Contact Form',
+                    status: 'submitted'
+                }); 
+            } catch(err) {
+                console.log('Meta Pixel tracking error:', err);
+            }
             
-            // TODO: Add GA4 event if configured
-            // try { gtag('event', 'generate_lead'); } catch(err) {}
+            // GA4 event if configured
+            try { 
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'generate_lead', {
+                        'event_category': 'engagement',
+                        'event_label': 'contact_form'
+                    });
+                }
+            } catch(err) {
+                console.log('GA4 tracking error:', err);
+            }
             
             // Show thank you (Web3Forms handles redirect, but we can show message first)
             setTimeout(() => {
