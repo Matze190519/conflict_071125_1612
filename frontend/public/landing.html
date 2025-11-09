@@ -932,7 +932,7 @@
                 <button class="btn btn-secondary" onclick="document.getElementById('form-wrapper').scrollIntoView({behavior:'smooth'})" style="min-width: 250px;">Formular</button>
             </div>
             <div class="contact-form glass-card" id="form-wrapper">
-                <!-- Web3Forms Integration - Access Key erforderlich -->
+                <!-- Web3Forms Integration - Schlankes Lead-Formular -->
                 <form id="lead" action="https://api.web3forms.com/submit" method="POST">
                     <input type="hidden" name="access_key" value="TODO_WEB3FORMS_KEY">
                     <input type="hidden" name="from_name" value="LR Lifestyle LP">
@@ -941,21 +941,21 @@
                     
                     <div class="form-group">
                         <label>Vorname *</label>
-                        <input name="first_name" required>
+                        <input name="first_name" required placeholder="Max">
                     </div>
                     <div class="form-group">
                         <label>WhatsApp-Nummer *</label>
-                        <input name="wa_phone" required placeholder="+49..." pattern="^\+?[0-9\s\-\(\)]+$">
+                        <input name="wa_phone" required placeholder="+49 171 1234567" pattern="^\+?[0-9\s\-\(\)]+$">
                     </div>
                     <div class="form-group">
                         <label>E-Mail (optional)</label>
-                        <input type="email" name="email">
+                        <input type="email" name="email" placeholder="max@beispiel.de">
                     </div>
                     <div class="form-group">
                         <label>Land *</label>
                         <select name="country" required>
                             <option value="">Bitte wählen</option>
-                            <option value="DE">Deutschland</option>
+                            <option value="DE" selected>Deutschland</option>
                             <option value="AT">Österreich</option>
                             <option value="CH">Schweiz</option>
                             <option value="ES">Spanien</option>
@@ -963,26 +963,29 @@
                     </div>
                     
                     <label class="checkbox-label">
-                        <input type="checkbox" required>
+                        <input type="checkbox" name="wa_consent" required>
                         <span>Einwilligung zur Kontaktaufnahme via WhatsApp *</span>
                     </label>
                     
                     <label class="checkbox-label">
-                        <input type="checkbox" required>
+                        <input type="checkbox" name="privacy_consent" required>
                         <span>Ich akzeptiere <a href="datenschutz.html" target="_blank">Datenschutz</a> & <a href="impressum.html" target="_blank">Impressum</a> *</span>
                     </label>
                     
-                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;" id="submitBtn">Kontakt aufnehmen</button>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">Kontakt aufnehmen</button>
                 </form>
                 
                 <div class="thank-you hidden" id="thankYou">
                     <h3>Vielen Dank! 🎉</h3>
-                    <p>Wir melden uns schnellstmöglich bei dir.</p>
+                    <p>Wir melden uns schnellstmöglich bei dir via WhatsApp.</p>
                     <a href="https://wa.me/491715060008?text=START" target="_blank" class="btn btn-primary" id="wa-thankyou">WhatsApp öffnen</a>
                 </div>
                 
-                <div style="text-align: center; margin-top: 30px; font-size: 12px; color: rgba(255, 255, 255, 0.5);">
-                    Falls Formular nicht funktioniert: <a href="mailto:info@lr-lifestyle.info" style="color: var(--gold);">info@lr-lifestyle.info</a>
+                <div id="form-fallback" class="hidden" style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(201, 169, 97, 0.1); border-radius: 12px; border: 1px solid rgba(201, 169, 97, 0.3);">
+                    <p style="margin-bottom: 12px; color: rgba(255, 255, 255, 0.9);">⚠️ Formular noch nicht konfiguriert</p>
+                    <p style="font-size: 14px; margin-bottom: 16px;">Bitte kontaktiere uns direkt:</p>
+                    <a href="mailto:info@lr-lifestyle.info" class="btn btn-secondary" style="display: inline-block; margin-right: 10px;">📧 E-Mail</a>
+                    <a href="https://wa.me/491715060008?text=START" target="_blank" class="btn btn-primary" style="display: inline-block;">📱 WhatsApp</a>
                 </div>
             </div>
         </div>
