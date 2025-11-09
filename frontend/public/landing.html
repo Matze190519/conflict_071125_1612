@@ -3,15 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Mache 2025 zu deinem Jahr! Mit KI-Assistentin Lina, 5000+ Teampartnern und 24/7 Support zum LR Erfolg.">
-    <title>Mache 2025 zu deinem Jahr | LR Lifestyle Team Mathias</title>
+    <meta name="description" content="Plan B ohne Hype. Strukturiertes LR Business mit Vorlagen-Set, Lina KI-Coach und persönlicher Begleitung.">
+    <meta name="keywords" content="LR, Network Marketing, Nebeneinkommen, Lina AI, Business Automation">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Plan B – ohne Hype. Mit System | LR Lifestyle Team">
+    <meta property="og:description" content="3 Schritte zum strukturierten LR Business. Vorlagen-Set, KI-Support und persönliche Begleitung.">
+    <meta property="og:image" content="/img/mathias.jpeg">
+    
+    <title>Plan B – ohne Hype. Mit System | LR Lifestyle Team</title>
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦁</text></svg>">
     
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Meta Pixel -->
     <script>
         !function(f,b,e,v,n,t,s)
         {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -24,6 +34,16 @@
         fbq('init', '117829633713898');
         fbq('track', 'PageView');
     </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=117829633713898&ev=PageView&noscript=1"/></noscript>
+    
+    <!-- TODO: Google Analytics GA4 - Insert GA4_ID here -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script> -->
     
     <style>
         * {
@@ -40,7 +60,7 @@
             --gold: #C9A961;
             --gold-dark: #9B7E3C;
             --gold-light: #F4E4A6;
-            --gold-gradient: linear-gradient(135deg, #9B7E3C 0%, #C9A961 20%, #E9D78E 40%, #F4E4A6 50%, #E9D78E 60%, #C9A961 80%, #9B7E3C 100%);
+            --gold-gradient: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
         }
         
         body {
@@ -52,6 +72,7 @@
             position: relative;
         }
         
+        /* White Ambient Glow */
         body::before {
             content: '';
             position: fixed;
@@ -59,6 +80,37 @@
             background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
             pointer-events: none;
             z-index: 0;
+        }
+        
+        /* Watermark */
+        body::after {
+            content: '🦁';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 500px;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Particles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            25% { transform: translateY(-20px) translateX(10px); opacity: 0.5; }
+            50% { transform: translateY(-40px) translateX(-5px); opacity: 0.7; }
+            75% { transform: translateY(-20px) translateX(8px); opacity: 0.5; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
         }
         
         .container {
@@ -87,18 +139,18 @@
         }
         
         .logo {
-            height: 50px;
+            height: 80px;
         }
         
         .logo img {
             height: 100%;
             width: auto;
-            object-fit: contain;
         }
         
         .nav-links {
             display: flex;
             gap: 24px;
+            align-items: center;
         }
         
         .nav-links a {
@@ -111,6 +163,29 @@
         
         .nav-links a:hover { color: var(--gold); }
         
+        /* A/B Pill */
+        .ab-pill {
+            position: fixed;
+            top: 90px;
+            left: 20px;
+            background: rgba(16, 17, 19, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            cursor: pointer;
+            z-index: 90;
+            transition: all 0.3s;
+        }
+        
+        .ab-pill:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px var(--gold);
+        }
+        
         /* Buttons */
         .btn {
             display: inline-flex;
@@ -119,13 +194,13 @@
             gap: 8px;
             padding: 18px 40px;
             border: none;
-            border-radius: 50px;
+            border-radius: 8px;
             font-family: 'Montserrat', sans-serif;
             font-size: 18px;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.4s;
             white-space: nowrap;
         }
         
@@ -136,7 +211,7 @@
         }
         
         .btn-primary:hover {
-            transform: translateY(-4px) scale(1.02);
+            transform: translateY(-4px);
             box-shadow: 0 12px 48px rgba(201, 169, 97, 0.5);
         }
         
@@ -159,7 +234,17 @@
             border: 1px solid rgba(201, 169, 97, 0.3);
             border-radius: 24px;
             padding: 40px;
-            transition: all 0.4s ease;
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0.5;
         }
         
         .glass-card:hover {
@@ -174,6 +259,7 @@
             display: flex;
             align-items: center;
             padding: 140px 0 80px;
+            position: relative;
         }
         
         .hero-grid {
@@ -234,7 +320,6 @@
             font-weight: 900;
             color: var(--gold);
             display: block;
-            line-height: 1;
             margin-bottom: 8px;
         }
         
@@ -262,37 +347,26 @@
             right: -30px;
             width: 140px;
             height: 140px;
-            background: var(--gold-gradient);
             border-radius: 50%;
-            border: 4px solid var(--black);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 12px 40px rgba(201, 169, 97, 0.4);
+            border: 4px solid var(--gold);
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(201, 169, 97, 0.6), 0 0 30px rgba(255,255,255,0.3);
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s;
         }
         
-        .lina-badge:hover {
-            transform: scale(1.1);
-        }
+        .lina-badge:hover { transform: scale(1.1); }
         
-        .lina-badge-text {
-            font-size: 18px;
-            font-weight: 900;
-            color: var(--black);
-        }
-        
-        .lina-badge-sub {
-            font-size: 11px;
-            font-weight: 600;
-            color: rgba(0, 0, 0, 0.7);
+        .lina-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         
         /* Section */
         .section {
             padding: 100px 0;
+            position: relative;
         }
         
         .section-title {
@@ -314,7 +388,47 @@
             margin: 0 auto 60px;
         }
         
-        /* Features */
+        /* Testimonial Single */
+        .testimonial-single {
+            max-width: 800px;
+            margin: -40px auto 60px;
+            padding: 32px;
+            background: rgba(16, 17, 19, 0.6);
+            border: 1px solid rgba(201, 169, 97, 0.4);
+            border-radius: 16px;
+            backdrop-filter: blur(24px);
+            display: flex;
+            gap: 20px;
+            align-items: start;
+        }
+        
+        .testi-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--black);
+        }
+        
+        .testi-content h4 {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        
+        .testi-content p {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+        
+        /* Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -335,6 +449,7 @@
             justify-content: center;
             font-size: 40px;
             margin: 0 auto 24px;
+            box-shadow: 0 8px 24px rgba(201, 169, 97, 0.3);
         }
         
         .feature-card h3 {
@@ -344,6 +459,21 @@
         
         .feature-card p {
             color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Video */
+        .video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
         }
         
         /* FAQ */
@@ -366,7 +496,7 @@
             border-radius: 16px;
             background: rgba(16, 17, 19, 0.4);
             border: 1px solid rgba(201, 169, 97, 0.3);
-            transition: all 0.3s ease;
+            transition: all 0.3s;
         }
         
         .faq-item.active .faq-question,
@@ -377,29 +507,24 @@
         
         .faq-question h3 {
             font-size: 20px;
-            font-weight: 700;
             color: var(--gold);
             margin: 0;
         }
         
         .faq-icon {
             font-size: 24px;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s;
         }
         
-        .faq-item.active .faq-icon {
-            transform: rotate(45deg);
-        }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
         
         .faq-answer {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s ease;
+            transition: max-height 0.5s;
         }
         
-        .faq-item.active .faq-answer {
-            max-height: 1000px;
-        }
+        .faq-item.active .faq-answer { max-height: 1000px; }
         
         .faq-content {
             padding: 24px;
@@ -407,17 +532,7 @@
             line-height: 1.8;
         }
         
-        .faq-content strong {
-            color: var(--gold);
-            display: block;
-            margin: 16px 0 8px;
-        }
-        
-        .faq-content ul {
-            margin: 12px 0 12px 20px;
-        }
-        
-        /* Contact Form */
+        /* Form */
         .contact-form {
             max-width: 700px;
             margin: 0 auto;
@@ -444,19 +559,72 @@
             color: var(--white);
             font-family: 'Montserrat', sans-serif;
             font-size: 16px;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
         }
         
         input:focus, select:focus, textarea:focus {
             outline: none;
             border-color: var(--gold);
             background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
         }
         
-        textarea {
-            min-height: 120px;
-            resize: vertical;
+        .checkbox-label {
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 16px;
+        }
+        
+        .checkbox-label input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--gold);
+        }
+        
+        .checkbox-label a {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+        
+        /* Sticky WhatsApp Bar (Mobile) */
+        @media (max-width: 980px) {
+            .sticky-wa {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 99;
+                animation: pulse 2s infinite;
+            }
+            
+            .sticky-wa a {
+                display: inline-block;
+                background: var(--gold-gradient);
+                color: var(--black);
+                padding: 16px 32px;
+                border-radius: 999px;
+                font-weight: 900;
+                text-decoration: none;
+                box-shadow: 0 8px 32px rgba(201, 169, 97, 0.5);
+            }
+            
+            @keyframes pulse {
+                0%, 100% { transform: translateX(-50%) scale(1); }
+                50% { transform: translateX(-50%) scale(1.05); }
+            }
+        }
+        
+        /* Disclaimer */
+        .disclaimer {
+            opacity: 0.7;
+            font-size: 12px;
+            margin-top: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
         }
         
         /* Footer */
@@ -486,17 +654,15 @@
         
         /* Responsive */
         @media (max-width: 980px) {
-            .hero-grid, .features-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            
+            .hero-grid, .features-grid { grid-template-columns: 1fr; gap: 40px; }
             .hero { padding: 120px 0 60px; }
             .section { padding: 60px 0; }
             .hero-cta, .hero-stats { flex-direction: column; }
             .btn { width: 100%; }
             .glass-card { padding: 24px; }
             .lina-badge { width: 100px; height: 100px; bottom: -20px; right: -20px; }
+            .logo { height: 56px; }
+            .ab-pill { top: 70px; left: 12px; font-size: 11px; }
         }
     </style>
 </head>
@@ -506,29 +672,31 @@
         <div class="container">
             <div class="header-content">
                 <div class="logo">
-                    <img src="/img/loewenstarkes-team-logo.png" alt="Löwenstarkes Team - LR Lifestyle">
+                    <img src="/img/loewenstarkes-team-logo.png" alt="Löwenstarkes Team" width="200" height="80">
                 </div>
                 <nav class="nav-links">
-                    <a href="#lina">Lina Chat</a>
-                    <a href="#faq">FAQ</a>
                     <a href="#kontakt">Kontakt</a>
+                    <a href="impressum.html">Impressum</a>
+                    <a href="datenschutz.html">Datenschutz</a>
                 </nav>
             </div>
         </div>
     </header>
+
+    <div class="ab-pill" id="ab-pill">Variante A</div>
 
     <section class="hero">
         <div class="container">
             <div class="hero-grid">
                 <div>
                     <span class="hero-badge">🚀 Vom Dachdecker zum Platin Orgaleiter</span>
-                    <h1>MACHE 2025 ZU DEINEM JAHR!</h1>
-                    <p class="hero-subtext">
-                        Erfahre wie du nebenberuflich oder hauptberuflich mit LR Health & Beauty erfolgreich durchstarten kannst. Mit KI-Assistentin Lina und 5000+ Teampartnern.
+                    <h1 id="h1">Plan B – ohne Hype. Mit System.</h1>
+                    <p class="hero-subtext" id="sub">
+                        3 Schritte → Leads für dein Team. Vorlagen-Set (Hook/B-Roll/CTA). WhatsApp „START“ genügt.
                     </p>
                     <div class="hero-cta">
-                        <a href="#lina" class="btn btn-primary" onclick="window.botpressWebChat?.sendEvent({type:'show'});">Mit Lina sprechen</a>
-                        <a href="https://wa.me/491715060008?text=Hallo%20Mathias" target="_blank" class="btn btn-secondary">WhatsApp starten</a>
+                        <a href="#kontakt" class="btn btn-primary">Kontakt aufnehmen</a>
+                        <a href="https://wa.me/491715060008?text=START" target="_blank" class="btn btn-secondary">WhatsApp START</a>
                     </div>
                     <div class="hero-stats">
                         <div class="stat-item">
@@ -540,16 +708,28 @@
                             <span class="stat-label">KI-Support</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">95%</span>
-                            <span class="stat-label">Erfolgsquote</span>
+                            <span class="stat-number">✓</span>
+                            <span class="stat-label">Persönliche Begleitung</span>
                         </div>
                     </div>
                 </div>
                 <div class="hero-image">
-                    <img src="/img/mathias.jpeg" alt="Mathias - LR Lifestyle Team" loading="eager" style="width: 100%; height: auto; object-fit: contain;">
-                    <div class="lina-badge" onclick="window.botpressWebChat?.sendEvent({type:'show'});" style="background: none; overflow: hidden; border: 4px solid var(--gold); box-shadow: 0 12px 40px rgba(201, 169, 97, 0.5);">
-                        <img src="/img/lina.webp" alt="Lina KI-Coach" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    <img src="/img/mathias.jpeg" alt="Mathias - LR Lifestyle Team" width="600" height="800" loading="eager">
+                    <div class="lina-badge" onclick="window.open('https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/05/06/15/20250506153427-MY6191NK.json','_blank','width=400,height=600')">
+                        <img src="/img/lina.webp" alt="Lina KI-Coach" width="140" height="140">
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="testimonial-single">
+                <div class="testi-avatar">NK</div>
+                <div class="testi-content">
+                    <h4>Nadine Kraus</h4>
+                    <p>„Heij Mathias, wir wollten uns noch einmal bedanken bei dir, ohne Dich und deiner tatkräftigen Unterstützung, hätten wir es nicht geschafft schon nach 4 Wochen Junior Manager zu werden.“</p>
                 </div>
             </div>
         </div>
@@ -558,95 +738,22 @@
     <section class="section">
         <div class="container">
             <h2 class="section-title">Lerne mich und LR kennen</h2>
-            <p class="section-subtitle">Erfahre mehr über meinen Weg und die LR Vision</p>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px; margin-top: 60px;">
+            <div class="video-wrapper" style="margin-bottom: 40px;">
+                <video controls playsinline preload="metadata" poster="/img/mathias.jpeg" loading="lazy" width="900" height="506">
+                    <source src="/video/hero-video.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 40px;">
                 <div class="glass-card">
                     <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--gold);">Meine Geschichte</h3>
-                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px;">
-                        <iframe 
-                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                            src="https://www.youtube.com/embed/fGd5jwI1EJo" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/fGd5jwI1EJo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                 </div>
                 <div class="glass-card">
                     <h3 style="font-size: 24px; margin-bottom: 20px; color: var(--gold);">LR Health & Beauty</h3>
-                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px;">
-                        <iframe 
-                            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-                            src="https://www.youtube.com/embed/WK_cxSa7xG4" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="lina">
-        <div class="container">
-            <h2 class="section-title">Sprich mit Lina - deiner KI-Assistentin</h2>
-            <p class="section-subtitle">
-                Lina hilft dir beim Onboarding, Shop-Setup, Produktberatung, Teamaufbau, Social Media Content und vielem mehr. 24/7 verfügbar!
-            </p>
-            <div class="features-grid">
-                <div class="feature-card glass-card">
-                    <div class="feature-icon">🎯</div>
-                    <h3>Onboarding & Shop-Setup</h3>
-                    <p>Von der ersten Anmeldung bis zum fertigen Online-Shop - Lina führt dich durch jeden Schritt.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon">👥</div>
-                    <h3>Teamaufbau & Social Media</h3>
-                    <p>Content-Erstellung, Posts formulieren, Videos planen - Lina unterstützt dein Marketing.</p>
-                </div>
-                <div class="feature-card glass-card">
-                    <div class="feature-icon">💬</div>
-                    <h3>Live-Coaching & Support</h3>
-                    <p>WhatsApp-Nachrichten formulieren, Einwandbehandlung, Strategien - Lina coacht dich.</p>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 60px;">
-                <button class="btn btn-primary" onclick="window.botpressWebChat?.sendEvent({type:'show'});">Jetzt mit Lina chatten</button>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" style="background: linear-gradient(180deg, transparent 0%, rgba(201, 169, 97, 0.05) 100%);">
-        <div class="container">
-            <h2 class="section-title">Das sagen Teammitglieder</h2>
-            <p class="section-subtitle">Echte Menschen, echte Erfolgsgeschichten</p>
-            <div style="max-width: 900px; margin: 60px auto 0; display: grid; gap: 32px;">
-                <div class="glass-card" style="display: flex; gap: 20px; align-items: start;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--gold-gradient); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: var(--black);">NK</div>
-                    <div>
-                        <h4 style="font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">Nadine Kraus</h4>
-                        <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.7; font-size: 16px;">
-                            "Heij Mathias, wir wollten uns noch einmal bedanken bei dir, ohne Dich und deiner tatkräftigen Unterstützung, hätten wir es nicht geschafft schon nach 4 Wochen Junior Manager zu werden. Auch das Team unterstützt sich gegenseitig und man hilft sich wo man kann. Danke für alles!"
-                        </p>
-                    </div>
-                </div>
-                <div class="glass-card" style="display: flex; gap: 20px; align-items: start;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--gold-gradient); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: var(--black);">DH</div>
-                    <div>
-                        <h4 style="font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">Daniel Hünermund</h4>
-                        <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.7; font-size: 16px;">
-                            "Das Team von Mathias rockt einfach! 🤠 Beste Entscheidung einzusteigen! 😊"
-                        </p>
-                    </div>
-                </div>
-                <div class="glass-card" style="display: flex; gap: 20px; align-items: start;">
-                    <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--gold-gradient); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: var(--black);">OK</div>
-                    <div>
-                        <h4 style="font-size: 18px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">Oliver Kampus</h4>
-                        <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.7; font-size: 16px;">
-                            "Ich kann nur eins sagen Mathias Vinzing ist eine coole Socke und das was er sagt steht er auch zu er hilft uns sehr viel auch in seiner Freizeit steht er uns zur Verfügung und man merkt bei ihm das er LR Health & Beauty liebt. Bei Mathias Vinzing werden wir alle gleichgestellt und jeder wird respektiert."
-                        </p>
+                    <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                        <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://www.youtube.com/embed/WK_cxSa7xG4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                     </div>
                 </div>
             </div>
@@ -655,25 +762,47 @@
 
     <section class="section">
         <div class="container">
-            <h2 class="section-title">Warum das LR Lifestyle Team?</h2>
-            <p class="section-subtitle">
-                Top Mentoren mit mehr als 25 Jahren Geschäftserfahrung stehen dir zur Seite
-            </p>
+            <h2 class="section-title">Was Lina für dich macht</h2>
+            <p class="section-subtitle">Deine digitale Partnerin unterstützt dich bei jedem Schritt</p>
             <div class="features-grid">
                 <div class="feature-card glass-card">
-                    <div class="feature-icon">🚗</div>
-                    <h3>Auto-Konzept</h3>
-                    <p>Mercedes, BMW, Audi, VW oder Porsche - nutze das unschlagbare LR Auto-Konzept ab Junior Manager.</p>
+                    <div class="feature-icon">🎯</div>
+                    <h3>Onboarding</h3>
+                    <p>Vorlagen-Set (Hook/B-Roll/CTA), Checklisten und strukturierter Start.</p>
                 </div>
                 <div class="feature-card glass-card">
-                    <div class="feature-icon">💰</div>
-                    <h3>Fast Track Bonus</h3>
-                    <p>Garantierte Mindestboni bis 2.000€/Monat für 12 Monate. Zusätzlich Handelsspanne und Autobonus.</p>
+                    <div class="feature-icon">💬</div>
+                    <h3>Teamaufbau</h3>
+                    <p>Duplizierbare Prozesse, Social Media Content-Ideen und Strategien.</p>
                 </div>
                 <div class="feature-card glass-card">
-                    <div class="feature-icon">🤝</div>
-                    <h3>5000+ Partner</h3>
-                    <p>Eines der größten und erfolgreichsten Teams - bewährte Systeme und persönliche Betreuung.</p>
+                    <div class="feature-icon">⏱️</div>
+                    <h3>24/7 Support</h3>
+                    <p>Lina beantwortet Fragen rund um die Uhr – per WhatsApp verfügbar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">So funktioniert's</h2>
+            <p class="section-subtitle">3 klare Schritte zum strukturierten Start</p>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">1</div>
+                    <h3>Kontakt</h3>
+                    <p>WhatsApp „START“ oder Formular ausfüllen. Wir melden uns innerhalb 24h.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">2</div>
+                    <h3>Mini-Einblick</h3>
+                    <p>Vorlagen-Set kennenlernen, Fragen klären, System verstehen.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon">3</div>
+                    <h3>Duplizieren & wachsen</h3>
+                    <p>Mit bewährten Vorlagen starten, Team aufbauen, persönliche Begleitung genießen.</p>
                 </div>
             </div>
         </div>
@@ -682,238 +811,129 @@
     <section class="section" id="faq">
         <div class="container">
             <h2 class="section-title">Häufige Fragen</h2>
-            <p class="section-subtitle">Alles was du wissen musst</p>
             <div class="faq-list">
                 <div class="faq-item">
                     <div class="faq-question">
-                        <h3>Was ist LR Health & Beauty und warum ist es seriös?</h3>
+                        <h3>Brauche ich Vorkenntnisse?</h3>
                         <span class="faq-icon">+</span>
                     </div>
                     <div class="faq-answer">
                         <div class="faq-content">
-                            LR Health & Beauty ist seit 1985 ein etabliertes deutsches Unternehmen im Direktvertrieb, das in über 30 Ländern tätig ist.
-                            <strong>Seriosität und Qualität:</strong>
-                            <ul>
-                                <li>Hauptsitz in Ahlen, Deutschland - "Made in Germany" Qualität</li>
-                                <li>SGS Institut Fresenius Qualitätssiegel für Aloe Vera Produkte</li>
-                                <li>IASC (International Aloe Science Council) Zertifizierung</li>
-                                <li>Eigene Forschung und Entwicklung</li>
-                                <li>Transparenter, öffentlich einsehbarer Karriereplan</li>
-                                <li>Vollständig vererbares Geschäftsmodell</li>
-                            </ul>
+                            Nein. Wir starten einfach, dokumentiert und duplizierbar. Lina (KI-Coach) und unser Team unterstützen dich von Anfang an.
                         </div>
                     </div>
                 </div>
-
                 <div class="faq-item">
                     <div class="faq-question">
-                        <h3>Wie funktioniert das Fast Track Bonus System?</h3>
+                        <h3>Wie viel Zeit muss ich investieren?</h3>
                         <span class="faq-icon">+</span>
                     </div>
                     <div class="faq-answer">
                         <div class="faq-content">
-                            Das Fast Track System bietet neuen Partnern garantierte Mindestboni für maximal 12 Monate:
-                            <strong>Garantierte Bonusstufen:</strong>
-                            <ul>
-                                <li><strong>Junior Manager:</strong> 300€/Monat (4.000 PW + 2 aktive Linien)</li>
-                                <li><strong>Junior Teamleiter:</strong> 1.100€/Monat (12.000 PW + 3 aktive Linien)</li>
-                                <li><strong>Orgaleiter:</strong> 2.000€/Monat (24.000 PW)</li>
-                            </ul>
-                            Nach der Anmeldung hast du 4 Monate Zeit für die Erstqualifikation. LR füllt deinen regulären Bonus bis zum Fast Track Betrag auf.
+                            Realistisch 5–10 Std./Woche. Flexibel neben deinem Hauptjob oder Studium möglich.
                         </div>
                     </div>
                 </div>
-
                 <div class="faq-item">
                     <div class="faq-question">
-                        <h3>LR Autokonzept: Welche Fahrzeuge und wie viel Autobonus?</h3>
+                        <h3>Was ist im Starter-Kit enthalten?</h3>
                         <span class="faq-icon">+</span>
                     </div>
                     <div class="faq-answer">
                         <div class="faq-content">
-                            Premium-Fahrzeuge von Mercedes-Benz, BMW, Audi, VW und Porsche zu besonderen Konditionen.
-                            <strong>Monatlicher Autobonus nach Karrierestufe:</strong>
-                            <ul>
-                                <li>Junior Manager (4.000 PW): 55€</li>
-                                <li>Manager (8.000 PW): 110€</li>
-                                <li>Junior Teamleiter (12.000 PW): 150€</li>
-                                <li>Orgaleiter (24.000 PW): 406€</li>
-                                <li>Platin Orgaleiter: bis zu 1.300€</li>
-                            </ul>
-                            <strong>Besonderheiten:</strong> Keine Anzahlung, keine Schlussrate, 10.000 km/Jahr inklusive, günstige Leasingraten durch Großkundenverträge.
+                            Hook-Vorlagen, B-Roll-Material, CTA-Beispiele, Checklisten, WhatsApp-Support und Zugang zu Lina – alles, was du für den Start brauchst.
                         </div>
                     </div>
                 </div>
-
                 <div class="faq-item">
                     <div class="faq-question">
-                        <h3>Was macht Lina als KI-Assistent so einzigartig?</h3>
+                        <h3>Ist das seriös?</h3>
                         <span class="faq-icon">+</span>
                     </div>
                     <div class="faq-answer">
                         <div class="faq-content">
-                            Lina ist speziell für LR Partner entwickelt und über WhatsApp 24/7 erreichbar:
-                            <strong>Kernfunktionen:</strong>
-                            <ul>
-                                <li><strong>Content-Erstellung:</strong> Instagram/TikTok Posts, KI-Bilder, Verkaufstexte</li>
-                                <li><strong>Kommunikationshilfe:</strong> WhatsApp-Nachrichten, Einwandbehandlung</li>
-                                <li><strong>Produktexpertise:</strong> Alle LR Produkte und Anwendungen</li>
-                                <li><strong>Geschäftsschulung:</strong> Karriereplan, Bonussystem, LR Tools</li>
-                                <li><strong>Live-Coaching:</strong> Telefonische Beratung und Strategien</li>
-                            </ul>
+                            Ja. Keine Heilsversprechen, keine Garantien. Wir arbeiten transparent mit klarem System. LR Health & Beauty ist seit 1985 etabliert.
                         </div>
                     </div>
                 </div>
-
                 <div class="faq-item">
                     <div class="faq-question">
-                        <h3>Welche LR Produkte sind besonders erfolgreich?</h3>
+                        <h3>Wie läuft die Betreuung ab?</h3>
                         <span class="faq-icon">+</span>
                     </div>
                     <div class="faq-answer">
                         <div class="faq-content">
-                            LR bietet über 150 Produkte in Health und Beauty:
-                            <strong>Top-Produktlinien:</strong>
-                            <ul>
-                                <li><strong>Aloe Vera Drinking Gels:</strong> SGS Institut Fresenius Siegel, verschiedene Geschmacksrichtungen</li>
-                                <li><strong>ICONIC ELIXIRS:</strong> Premium-Duftlinie mit emotionaler Wirkung</li>
-                                <li><strong>MOOD INFUSION:</strong> Düfte zur Stimmungsbeeinflussung (Confidence, Energy, Relaxation)</li>
-                                <li><strong>Zeitgard:</strong> Anti-Aging System mit Gesichtsreinigung</li>
-                                <li><strong>Lifetakt:</strong> Nahrungsergänzung und Gesundheitsmanagement</li>
-                            </ul>
+                            Via WhatsApp, Zoom-Calls, Team-Meetings und Lina 24/7. Persönliche Begleitung durch erfahrene Upline.
                         </div>
                     </div>
                 </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Was macht das LR-Lifestyle Team besonders?</h3>
-                        <span class="faq-icon">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-content">
-                            Das Team ist mit 5000+ Partnern eines der größten und erfolgreichsten:
-                            <strong>Einzigartige Vorteile:</strong>
-                            <ul>
-                                <li><strong>Exklusiver Lina-Zugang:</strong> Als einziges Team KI-Unterstützung für alle</li>
-                                <li><strong>Proven Success:</strong> Mathias' Weg vom Dachdecker zum Platin Orgaleiter</li>
-                                <li><strong>Systematisches Onboarding:</strong> Strukturierte Einarbeitung</li>
-                                <li><strong>24/7 Support:</strong> WhatsApp, Zoom-Calls, Team-Meetings</li>
-                                <li><strong>Automatisierte Systeme:</strong> Social Media Templates, Marketing-Materialien</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Kann ich LR nebenberuflich starten?</h3>
-                        <span class="faq-icon">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-content">
-                            Ja! Über 90% der Partner starten nebenberuflich.
-                            <strong>Kostenstruktur:</strong>
-                            <ul>
-                                <li>Lina KI-Zugang: Komplett kostenlos für Teampartner</li>
-                                <li>Schulungen & Support: Alle Meetings und Coachings kostenlos</li>
-                                <li>Marketing-Materialien: Professionelle Vorlagen kostenfrei</li>
-                                <li>Zeitaufwand: Wenige Stunden pro Woche für erste Erfolge</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Wie realistisch sind die Verdienstmöglichkeiten?</h3>
-                        <span class="faq-icon">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-content">
-                            LR bietet ein transparentes Vergütungssystem:
-                            <strong>Einkommensarten (alle zusätzlich):</strong>
-                            <ul>
-                                <li>Handelsspanne: 30-40% auf alle Verkäufe</li>
-                                <li>Eigen- und Differenzbonus: 3%-21% gestaffelt</li>
-                                <li>Fast Track Garantien: 300€-2.000€/Monat</li>
-                                <li>Autobonus: 55€-1.300€/Monat ab Junior Manager</li>
-                                <li>Führungskräfte-Bonus: 3% auf Gruppenumsatz</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="faq-item">
-                    <div class="faq-question">
-                        <h3>Was ist der LR Karriereplan und das Punktwertsystem?</h3>
-                        <span class="faq-icon">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-content">
-                            Der Karriereplan zeigt transparent alle Stufen und Verdienstmöglichkeiten:
-                            <strong>Karrierephasen:</strong>
-                            <ul>
-                                <li>Phase 1 - Partner: 3%-11% Bonusstufe</li>
-                                <li>Phase 2 - Management: Junior Manager, Manager, Junior Teamleiter</li>
-                                <li>Phase 3 - Team Leadership: Teamleiter, Orgaleiter (21%-Ebene)</li>
-                                <li>Phase 4 - Organization: Silber-, Gold-, Platin-Orgaleiter</li>
-                                <li>Phase 5 - Präsidenten-Team: Höchste Stufen</li>
-                            </ul>
-                            <strong>Punktwert (PW):</strong> Ca. 1€ Nettoumsatz ≈ 2 PW
-                        </div>
-                    </div>
-                </div>
+            </div>
+            <div class="disclaimer" style="text-align: center; max-width: 700px; margin: 40px auto 0;">
+                Hinweis: Keine Zusagen zu Einkommen/Erfolg. Ergebnisse variieren je nach Einsatz, Markt & Teamarbeit. Details zum Fast-Track im offiziellen LR-Karriereplan.
             </div>
         </div>
     </section>
 
     <section class="section" id="kontakt">
         <div class="container">
-            <h2 class="section-title">Bereit für deinen Erfolg?</h2>
-            <p class="section-subtitle">Sprich jetzt mit Mathias und starte dein LR Business</p>
+            <h2 class="section-title">Bereit für den ersten Schritt?</h2>
+            <p class="section-subtitle">Kontaktiere uns via WhatsApp oder Formular</p>
             <div class="contact-form glass-card">
-                <form id="contactForm">
+                <!-- TODO: Replace WEB3FORMS_ACCESS_KEY with your actual key -->
+                <form id="lead" action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                    <input type="hidden" name="from_name" value="LR Lifestyle LP">
+                    <input type="hidden" name="subject" value="Neuer Lead von der Landingpage">
+                    <input type="hidden" name="redirect" value="https://wa.me/491715060008?text=START">
+                    
                     <div class="form-group">
-                        <label for="name">Name *</label>
-                        <input type="text" id="name" name="name" required>
+                        <label>Vorname *</label>
+                        <input name="first_name" required>
                     </div>
                     <div class="form-group">
-                        <label for="email">E-Mail *</label>
-                        <input type="email" id="email" name="email" required>
+                        <label>WhatsApp-Nummer *</label>
+                        <input name="wa_phone" required placeholder="+49...">
                     </div>
                     <div class="form-group">
-                        <label for="telefon">Telefon</label>
-                        <input type="text" id="telefon" name="telefon">
+                        <label>E-Mail (optional)</label>
+                        <input type="email" name="email">
                     </div>
                     <div class="form-group">
-                        <label for="interesse">Interesse *</label>
-                        <select id="interesse" name="interesse" required>
-                            <option value="">Bitte wählen...</option>
-                            <option value="LR Partner werden">LR Partner werden</option>
-                            <option value="Lina KI System">Lina KI System</option>
-                            <option value="Business Automation">Business Automation</option>
-                            <option value="1:1 Coaching">1:1 Coaching</option>
-                            <option value="Sonstiges">Sonstiges</option>
+                        <label>Land *</label>
+                        <select name="country" required>
+                            <option value="">Bitte wählen</option>
+                            <option value="DE">Deutschland</option>
+                            <option value="AT">Österreich</option>
+                            <option value="CH">Schweiz</option>
+                            <option value="ES">Spanien</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="nachricht">Nachricht *</label>
-                        <textarea id="nachricht" name="nachricht" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Nachricht senden</button>
-                    <div style="text-align: center; margin-top: 20px;">
-                        <a href="https://wa.me/491715060008?text=Hallo%20Mathias,%20ich%20interessiere%20mich%20für%20das%20LR%20Business" target="_blank" class="btn btn-secondary" style="width: 100%;">Oder direkt WhatsApp</a>
-                    </div>
+                    
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span>Einwilligung zur Kontaktaufnahme via WhatsApp *</span>
+                    </label>
+                    
+                    <label class="checkbox-label">
+                        <input type="checkbox" required>
+                        <span>Ich akzeptiere <a href="datenschutz.html" target="_blank">Datenschutz</a> & <a href="impressum.html" target="_blank">Impressum</a> *</span>
+                    </label>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;" id="submitBtn">Kontakt aufnehmen</button>
                 </form>
-                <div id="successMessage" class="hidden" style="text-align: center; padding: 40px;">
-                    <h3 style="color: var(--gold); margin-bottom: 16px;">Nachricht gesendet! 🎉</h3>
-                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 24px;">Danke! Ich melde mich schnellstmöglich bei dir zurück.</p>
-                    <a href="https://wa.me/491715060008" target="_blank" class="btn btn-primary">Für Eilfälle: WhatsApp</a>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <p style="color: rgba(255, 255, 255, 0.6); font-size: 14px; margin-bottom: 16px;">Oder direkt via WhatsApp:</p>
+                    <a href="https://wa.me/491715060008?text=Hallo%20Mathias,%20ich%20möchte%20mehr%20erfahren" target="_blank" class="btn btn-secondary">WhatsApp öffnen</a>
+                    <p style="color: rgba(255, 255, 255, 0.5); font-size: 12px; margin-top: 16px;">Falls Formular nicht funktioniert: <a href="mailto:info@lr-lifestyle.info" style="color: var(--gold);">info@lr-lifestyle.info</a></p>
                 </div>
             </div>
         </div>
     </section>
+
+    <div class="sticky-wa">
+        <a href="https://wa.me/491715060008?text=START">WhatsApp START</a>
+    </div>
 
     <footer class="footer">
         <div class="container">
@@ -921,30 +941,46 @@
                 <a href="impressum.html">Impressum</a>
                 <a href="datenschutz.html">Datenschutz</a>
             </div>
-            <p style="color: rgba(255, 255, 255, 0.5); font-size: 14px;">&copy; 2025 LR Lifestyle Team Mathias. Alle Rechte vorbehalten.</p>
+            <p style="color: rgba(255, 255, 255, 0.5); font-size: 14px;">&copy; <span id="year"></span> LR Lifestyle Team. Alle Rechte vorbehalten.</p>
         </div>
     </footer>
 
-    <!-- Botpress Webchat Integration -->
-    <script src="https://cdn.botpress.cloud/webchat/v3.3/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2025/05/06/15/20250506153427-V2JQXLMN.js" defer></script>
-    
-    <!-- Fallback: Wenn Widget nicht lädt, biete Direktlink -->
     <script>
-        // Check if Botpress loaded, otherwise provide fallback
-        setTimeout(() => {
-            if (typeof window.botpressWebChat === 'undefined') {
-                console.warn('Botpress Widget nicht geladen - Fallback auf Link');
-                document.querySelectorAll('[onclick*="botpressWebChat"]').forEach(el => {
-                    el.onclick = () => {
-                        window.open('https://cdn.botpress.cloud/webchat/v3.3/shareable.html?configUrl=https://files.bpcontent.cloud/2025/05/06/15/20250506153427-MY6191NK.json', '_blank', 'width=400,height=600');
-                    };
-                });
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Generate 15 particles per section
+        document.querySelectorAll('.hero, .section').forEach(section => {
+            for (let i = 0; i < 15; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.top = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 8 + 's';
+                p.style.animationDuration = (6 + Math.random() * 4) + 's';
+                section.appendChild(p);
             }
-        }, 3000);
-    </script>
-
-    <script>
+        });
+        
+        // A/B Testing
+        (()=>{
+            const p=new URLSearchParams(location.search),k='lp_variant';
+            let v=(p.get('v')||localStorage.getItem(k)||'A').toUpperCase();
+            const pill=document.getElementById('ab-pill'),h1=document.getElementById('h1'),sub=document.getElementById('sub');
+            function apply(x){
+                pill.textContent='Variante '+x;
+                localStorage.setItem(k,x);
+                if(x==='B'){
+                    h1.textContent='Firmenwagen beginnt mit Leads.';
+                    sub.textContent='Erst Leads, dann Team, dann Vorteile – strukturiert & duplizierbar.';
+                } else {
+                    h1.textContent='Plan B – ohne Hype. Mit System.';
+                    sub.textContent='3 Schritte → Leads für dein Team. Vorlagen-Set (Hook/B-Roll/CTA). WhatsApp „START“ genügt.';
+                }
+            }
+            apply(v);
+            pill.onclick=()=>apply(localStorage.getItem(k)==='A'?'B':'A');
+        })();
+        
         // FAQ Toggle
         document.querySelectorAll('.faq-item').forEach(item => {
             item.querySelector('.faq-question').addEventListener('click', () => {
@@ -954,28 +990,29 @@
             });
         });
         
-        // Form
-        document.getElementById('contactForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('submitBtn');
-            btn.disabled = true;
-            btn.textContent = 'Wird gesendet...';
-            
-            // Simulate sending
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
-            fbq('track', 'Lead');
-            
-            document.getElementById('contactForm').style.display = 'none';
-            document.getElementById('successMessage').classList.remove('hidden');
+        // Form Submit
+        document.getElementById('lead').addEventListener('submit', (e) => {
+            // Track Lead event
+            try { fbq('track', 'Lead'); } catch(e) {}
+            // TODO: Add GA4 event if GA4_ID is configured
+            // gtag('event', 'generate_lead');
+        });
+        
+        // UTM Passthrough
+        const urlParams = new URLSearchParams(window.location.search);
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            const url = new URL(link.href);
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(param => {
+                const value = urlParams.get(param);
+                if (value) url.searchParams.set(param, value);
+            });
+            link.href = url.toString();
         });
         
         // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href === '#lina') return; // Let Botpress handle it
-                const target = document.querySelector(href);
+                const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     e.preventDefault();
                     target.scrollIntoView({ behavior: 'smooth' });
