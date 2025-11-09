@@ -307,14 +307,24 @@
             width: 160px;
             height: 160px;
             border-radius: 50%;
-            border: 2px solid var(--gold);
+            border: 3px solid var(--gold);
             overflow: hidden;
-            box-shadow: 0 12px 40px rgba(201, 169, 97, 0.6), 0 0 30px rgba(255, 255, 255, 0.3);
+            box-shadow: 
+                0 12px 40px rgba(201, 169, 97, 0.7), 
+                0 0 40px rgba(255, 255, 255, 0.4),
+                0 0 0 6px rgba(201, 169, 97, 0.15);
             cursor: pointer;
-            transition: transform 0.3s;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
         }
         
-        .lina-overlay:hover { transform: scale(1.1); }
+        .lina-overlay:hover { 
+            transform: scale(1.1);
+            box-shadow: 
+                0 16px 50px rgba(201, 169, 97, 0.8), 
+                0 0 60px rgba(255, 255, 255, 0.6),
+                0 0 0 8px rgba(201, 169, 97, 0.25);
+        }
         
         .lina-overlay img {
             width: 100%;
