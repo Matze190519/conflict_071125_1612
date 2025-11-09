@@ -1022,7 +1022,7 @@
         (()=>{
             const p=new URLSearchParams(location.search),k='lp_variant';
             let v=(p.get('v')||localStorage.getItem(k)||'A').toUpperCase();
-            const pill=document.getElementById('ab-pill'),h1=document.getElementById('h1'),sub=document.getElementById('sub');
+            const pill=document.getElementById('ab-pill'),h1=document.getElementById('hero-h1'),sub=document.getElementById('hero-sub');
             function apply(x){
                 pill.textContent='Variante '+x;
                 localStorage.setItem(k,x);
