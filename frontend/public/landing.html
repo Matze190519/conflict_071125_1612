@@ -1064,25 +1064,29 @@
             });
         });
         
-        // Form Submit
-        document.getElementById('lead').addEventListener('submit', (e) => {
+        // Check if Web3Forms key is configured
+        (function() {
             const accessKey = document.querySelector('[name="access_key"]').value;
-            
-            // If access_key is TODO/placeholder, prevent submit and show fallback
             if (!accessKey || accessKey === 'TODO_WEB3FORMS_KEY' || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-                e.preventDefault();
-                alert('Formular noch nicht konfiguriert.\n\nBitte kontaktiere uns direkt:\n📱 WhatsApp: +49 171 5060008\n📧 E-Mail: info@lr-lifestyle.info');
-                return;
+                // Hide form, show fallback
+                document.getElementById('lead').style.display = 'none';
+                document.getElementById('thankYou').style.display = 'none';
+                document.getElementById('form-fallback').classList.remove('hidden');
             }
-            
+        })();
+        
+        // Form Submit with Lead Tracking
+        document.getElementById('lead').addEventListener('submit', (e) => {
             // Track Lead event with Meta Pixel
             try { 
                 fbq('track', 'Lead', {
                     content_name: 'LR Lifestyle Contact Form',
-                    status: 'submitted'
+                    status: 'submitted',
+                    content_category: 'lead_generation'
                 }); 
+                console.log('✅ Meta Pixel Lead event tracked');
             } catch(err) {
-                console.log('Meta Pixel tracking error:', err);
+                console.log('⚠️ Meta Pixel tracking error:', err);
             }
             
             // GA4 event if configured
@@ -1090,14 +1094,16 @@
                 if (typeof gtag !== 'undefined') {
                     gtag('event', 'generate_lead', {
                         'event_category': 'engagement',
-                        'event_label': 'contact_form'
+                        'event_label': 'contact_form',
+                        'value': 1
                     });
+                    console.log('✅ GA4 Lead event tracked');
                 }
             } catch(err) {
-                console.log('GA4 tracking error:', err);
+                console.log('⚠️ GA4 tracking error:', err);
             }
             
-            // Show thank you (Web3Forms handles redirect, but we can show message first)
+            // Show thank you message briefly before redirect
             setTimeout(() => {
                 document.getElementById('lead').classList.add('hidden');
                 document.getElementById('thankYou').classList.remove('hidden');
