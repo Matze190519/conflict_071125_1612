@@ -1,43 +1,162 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
+    <title>Löwenstarkes Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
             padding: 0;
+            font-family: 'Montserrat', sans-serif;
             overflow: hidden;
-            height: 100vh;
+        
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
-        iframe {
-            width: 100%;
-            height: 100%;
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 60px;
+            box-sizing: border-box;
             border: none;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 80px;
+            width: auto;
+            z-index: 10;
+        }
+        .main-logo {
+            width: 350px;
+            height: auto;
+            margin-bottom: 30px;
+            z-index: 5;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8)) 
+                    drop-shadow(0 0 60px rgba(255, 255, 255, 0.6));
+            position: relative;
+        }
+        
+        /* Glow UNTER dem Logo - ULTRA EXTREM! */
+        .main-logo::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1000px;
+            height: 250px;
+            background: white;
+            opacity: 0.9;
+            box-shadow: 
+                0 0 50px rgba(255, 255, 255, 1),
+                0 0 100px rgba(255, 255, 255, 1),
+                0 0 150px rgba(255, 255, 255, 1),
+                0 0 200px rgba(255, 255, 255, 0.9),
+                0 0 250px rgba(255, 255, 255, 0.8);
+            filter: blur(80px);
+            z-index: -2;
+        }
+        
+        /* Glow UNTER dem Logo - 2. LAYER! */
+        .main-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 200px;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 10%, rgba(255, 255, 255, 0.9) 30%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0.5) 70%, transparent 90%);
+            box-shadow: 
+                0 0 40px rgba(255, 255, 255, 1),
+                0 0 80px rgba(255, 255, 255, 1),
+                0 0 120px rgba(255, 255, 255, 0.9),
+                0 0 160px rgba(255, 255, 255, 0.8),
+                0 0 200px rgba(255, 255, 255, 0.7);
+            filter: blur(60px);
+            z-index: -1;
+        }
+        .gold-line {
+            width: 400px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, #E9D78E 50%, transparent 100%);
+            margin-bottom: 30px;
+            box-shadow: 0 0 10px rgba(233, 215, 142, 0.8), 0 0 20px rgba(233, 215, 142, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+        .title-text {
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(
+                135deg,
+                #9B7E3C 0%,
+                #C9A961 15%,
+                #E9D78E 30%,
+                #F4E4A6 45%,
+                #E9D78E 55%,
+                #D5B455 70%,
+                #C9A961 85%,
+                #9B7E3C 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 5;
+        }
+        .gold-line {
+            position: relative;
+            z-index: 5;
         }
     </style>
 </head>
 <body>
-    <iframe id="contentFrame" src="https://app.emergent.sh/loading-preview?host=lr-beauty-slides.preview.emergentagent.com" allowfullscreen></iframe>
-    <script>
-        // Listen for messages from the iframe
-        window.addEventListener('message', function(event) {
-
-        	console.log(event.origin);
-            // Optional: Add origin check for security
-            // if (!['https://dev.emergentagent.com', 'https://app.emergent.sh'].includes(event.origin)) return;
-
-            if (event.data && event.data.type === 'reload') {
-                const iframe = document.getElementById('contentFrame');
-                window.location.reload();
-            }
-
-            if (event.data && event.data.type === 'url') {
-                const iframe = document.getElementById('contentFrame');
-                window.open(event.data.url, '_blank');
-            }
-        });
-    </script>
-</body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <img src="assets/images/lr_40_jahre_logo_transparent.png" alt="LR 40 Jahre" class="lr-logo">
+        
+        <img src="assets/images/team_logo.png" alt="LR Lifestyle Team" class="main-logo">
+        
+        <div class="gold-line"></div>
+        
+        <div class="title-text">LR LIFESTYLE-TEAM</div>
+    </div>
+<div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
+  
+  <script async src="/.netlify/scripts/cdp"></script>
+</div></body>
 </html>
