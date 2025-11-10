@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HEALTH MISSION</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Poppins', sans-serif;
             overflow: hidden;
             background: #000;
             display: flex;
@@ -26,9 +26,10 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
-            padding: 80px 60px;
+            padding: 60px 60px;
             box-sizing: border-box;
             border: none;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6), 0 0 60px rgba(255, 255, 255, 0.5), 0 0 90px rgba(255, 255, 255, 0.4), 0 0 120px rgba(255, 255, 255, 0.3);
             border-radius: 8px;
             overflow: hidden;
             align-items: center;
@@ -52,66 +53,122 @@
             z-index: 1;
         }
         .content-left {
+            grid-column: 1;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
             z-index: 5;
         }
         .headline {
-            font-size: 36px;
-            font-weight: 900;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            font-weight: 400;
             background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            line-height: 1.2;
+            text-shadow: 0 0 20px rgba(201, 169, 97, 0.4), 0 0 40px rgba(201, 169, 97, 0.3);
+            line-height: 1.1;
             margin-bottom: 40px;
         }
         .text {
+            font-family: 'Poppins', sans-serif;
             font-size: 20px;
             font-weight: 400;
             color: #FFFFFF;
             line-height: 1.5;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         .text i {
-            background: linear-gradient(135deg, #9B7E3C 0%, #E9D78E 50%, #9B7E3C 100%);
+            background: linear-gradient(135deg, #8B6E2C 0%, #D9C77E 50%, #8B6E2C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-right: 12px;
             font-size: 20px;
+            filter: drop-shadow(0 0 8px rgba(217, 199, 126, 0.5));
         }
         .highlight {
-            background: linear-gradient(135deg, #9B7E3C 0%, #C9A961 15%, #E9D78E 30%, #F4E4A6 45%, #E9D78E 55%, #D5B455 70%, #C9A961 85%, #9B7E3C 100%);
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             font-weight: 700;
+            filter: drop-shadow(0 0 8px rgba(217, 199, 126, 0.5));
         }
         .content-right {
+            grid-column: 2;
             position: relative;
-            z-index: 5;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 5;
         }
         .image-wrapper {
             width: 100%;
-            height: 380px;
+            max-height: 450px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
         }
         .main-image {
-            width: auto;
+            width: 100%;
             height: 100%;
             object-fit: contain;
-            object-position: 50% 50%;
             display: block;
             border-radius: inherit;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.7)) drop-shadow(0 0 60px rgba(255, 255, 255, 0.5));
+            transition: all 0.4s ease;
+        }
+        
+        .main-image:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 80px rgba(255, 255, 255, 0.7));
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            box-shadow: 0 0 3px rgba(255, 255, 255, 0.8), 0 0 6px rgba(255, 255, 255, 0.4);
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 30%; top: 40%; animation-delay: 0.3s; }
+        .particle:nth-child(3) { left: 50%; top: 10%; animation-delay: 0.6s; }
+        .particle:nth-child(4) { left: 70%; top: 60%; animation-delay: 0.9s; }
+        .particle:nth-child(5) { left: 90%; top: 30%; animation-delay: 1.2s; }
+        .particle:nth-child(6) { left: 15%; top: 70%; animation-delay: 1.5s; }
+        .particle:nth-child(7) { left: 45%; top: 80%; animation-delay: 1.8s; }
+        .particle:nth-child(8) { left: 65%; top: 50%; animation-delay: 2.1s; }
+        .particle:nth-child(9) { left: 85%; top: 15%; animation-delay: 2.4s; }
+        .particle:nth-child(10) { left: 25%; top: 90%; animation-delay: 2.7s; }
+        .particle:nth-child(11) { left: 20%; top: 25%; animation-delay: 0.5s; }
+        .particle:nth-child(12) { left: 40%; top: 45%; animation-delay: 1.0s; }
+        .particle:nth-child(13) { left: 60%; top: 15%; animation-delay: 1.4s; }
+        .particle:nth-child(14) { left: 80%; top: 65%; animation-delay: 1.9s; }
+        .particle:nth-child(15) { left: 95%; top: 35%; animation-delay: 2.3s; }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
         }
     </style>
-    <link rel="stylesheet" href="assets/css/wow-effects.css">
 </head>
 <body>
     <div class="slide-container">
@@ -144,15 +201,7 @@
             <p class="text"><i class="fas fa-columns"></i>Fokus auf <span class="highlight">3 Essenzielle Säulen:</span> Darm, Leber & Zellstoffwechsel</p>
         </div>
         
-        <div class="content-right">
-            <div class="image-wrapper">
-                <img src="assets/images/health_mission_final.jpg" alt="LR Health Mission" class="main-image">
-            </div>
-        </div>
+        <div class="content-right"></div>
     </div>
-<div data-netlify-deploy-id="68fd3072615a520008cbe1a3" data-netlify-site-id="c3448dcf-f7f1-4a0a-9c8d-c0a631434ff4" data-vcs="github" style="position:fixed">
-  
-  <script async src="/.netlify/scripts/cdp"></script>
-</div></body>
+</body>
 </html>
-
