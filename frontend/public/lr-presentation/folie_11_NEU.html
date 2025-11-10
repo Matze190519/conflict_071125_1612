@@ -36,10 +36,7 @@
             background: #000000;
             padding: 80px 60px;
             border-radius: 8px;
-            box-shadow: 
-                0 0 40px rgba(233, 215, 142, 0.4),
-                0 0 80px rgba(233, 215, 142, 0.2),
-                inset 0 0 30px rgba(233, 215, 142, 0.15);
+            /* kein gold shadow */
             animation: borderPulse 4s ease-in-out infinite;
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -212,22 +209,16 @@
             border-radius: 50%;
             animation: particleFloat 8s ease-in-out infinite;
             opacity: 0;
-            box-shadow: 0 0 10px rgba(233, 215, 142, 0.8);
+            /* kein gold shadow */
             z-index: 2;
         }
 
         @keyframes borderPulse {
             0%, 100% { 
-                box-shadow: 
-                    0 0 40px rgba(233, 215, 142, 0.4),
-                    0 0 80px rgba(233, 215, 142, 0.2),
-                    inset 0 0 30px rgba(233, 215, 142, 0.15);
+                /* kein gold shadow */
             }
             50% { 
-                box-shadow: 
-                    0 0 60px rgba(233, 215, 142, 0.6),
-                    0 0 120px rgba(233, 215, 142, 0.3),
-                    inset 0 0 40px rgba(233, 215, 142, 0.2);
+                /* kein gold shadow */
             }
         }
 
