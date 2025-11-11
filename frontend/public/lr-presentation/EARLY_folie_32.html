@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folie 32 - Business Tools</title>
+    <link rel="stylesheet" href="assets/css/wow-effects.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .slide-container {
+            width: 100%;
+            max-width: 1400px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+            padding: 80px 60px;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 50px;
+            width: auto;
+            z-index: 10;
+        }
+
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.08;
+            z-index: 1;
+        }
+
+        .content-left {
+            position: relative;
+            z-index: 5;
+        }
+
+        .bullet-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .bullet-icon {
+            background: linear-gradient(135deg, #6B9B7F 0%, #7FB094 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 24px;
+            margin-right: 15px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .bullet-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .content-right {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-image {
+            width: 70%;
+            height: auto;
+            max-height: 450px;
+            object-fit: contain;
+            display: block;
+            border-radius: 8px;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .slide-container {
+                padding: 60px 40px;
+                gap: 40px;
+            }
+            
+            .bullet-text {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .content-right {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <img src="assets/images/lr_40_jahre_simple.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <div class="bullet-item">
+                <span class="bullet-icon">●</span>
+                <p class="bullet-text">Digitale Businesstools</p>
+            </div>
+            
+            <div class="bullet-item">
+                <span class="bullet-icon">●</span>
+                <p class="bullet-text">LRWORLD.COM</p>
+            </div>
+            
+            <div class="bullet-item">
+                <span class="bullet-icon">●</span>
+                <p class="bullet-text">Printunterlagen & Downloadbereich</p>
+            </div>
+            
+            <div class="bullet-item">
+                <span class="bullet-icon">●</span>
+                <p class="bullet-text">Verkaufs-Hilfen</p>
+            </div>
+        </div>
+        
+        <div class="content-right">
+            <img src="assets/images/folie32_reference.png" alt="Business Tools" class="main-image">
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aloe Vera - 77 Mio. Liter Marktführer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .slide-container {
+            width: 1280px;
+            min-height: 720px;
+            background: #000000;
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 80px 60px;
+            box-sizing: border-box;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .lr-logo {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            height: 50px;
+            width: auto;
+            z-index: 10;
+        }
+        .watermark-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 500px;
+            width: auto;
+            opacity: 0.03;
+            z-index: 1;
+        }
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 2;
+        }
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 8s infinite ease-in-out;
+        }
+        .particle:nth-child(1) { top: 10%; left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 20%; left: 80%; animation-delay: 1s; }
+        .particle:nth-child(3) { top: 30%; left: 40%; animation-delay: 2s; }
+        .particle:nth-child(4) { top: 40%; left: 60%; animation-delay: 3s; }
+        .particle:nth-child(5) { top: 50%; left: 10%; animation-delay: 4s; }
+        .particle:nth-child(6) { top: 60%; left: 90%; animation-delay: 5s; }
+        .particle:nth-child(7) { top: 70%; left: 30%; animation-delay: 6s; }
+        .particle:nth-child(8) { top: 80%; left: 70%; animation-delay: 7s; }
+        .particle:nth-child(9) { top: 15%; left: 50%; animation-delay: 1.5s; }
+        .particle:nth-child(10) { top: 25%; left: 15%; animation-delay: 2.5s; }
+        .particle:nth-child(11) { top: 35%; left: 85%; animation-delay: 3.5s; }
+        .particle:nth-child(12) { top: 45%; left: 25%; animation-delay: 4.5s; }
+        .particle:nth-child(13) { top: 55%; left: 75%; animation-delay: 5.5s; }
+        .particle:nth-child(14) { top: 65%; left: 45%; animation-delay: 6.5s; }
+        .particle:nth-child(15) { top: 75%; left: 55%; animation-delay: 7.5s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .content-left {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 15px;
+        }
+        .headline {
+            font-size: 42px;
+            font-weight: 900;
+            margin: 0 0 20px 0;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .text {
+            font-size: 16px;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.6;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .text i {
+            color: #D9C77E;
+            font-size: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        .content-right {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+            padding-top: 60px;
+        }
+        .image-wrapper {
+            width: 100%;
+            max-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: inherit;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+        .circles-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+        }
+        .circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .circle-wrapper {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+        .circle-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .circle-label {
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            background: linear-gradient(135deg, #8B6E2C 0%, #B99951 20%, #D9C77E 40%, #D9C77E 60%, #B99951 80%, #8B6E2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+    </style>
+    <link rel="stylesheet" href="assets/css/wow-effects.css">
+</head>
+<body>
+    <div class="slide-container">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <img src="assets/images/lr_40_jahre_simple.png" alt="LR 40 Jahre" class="lr-logo">
+        <img src="assets/images/team_logo.png" alt="Watermark" class="watermark-logo">
+        
+        <div class="content-left">
+            <h1 class="headline">ALOE VERA - 77 MIO. LITER<br>MARKTFÜHRER</h1>
+            <p class="text"><i class="fas fa-heartbeat"></i><span class="highlight">77 Millionen Liter</span> Aloe Vera produziert</p>
+            <p class="text"><i class="fas fa-leaf"></i><span class="highlight">Marktführer</span> in Europa</p>
+            <p class="text"><i class="fas fa-pills"></i>NEU: <span class="highlight">Fermentation</span> für höchste Qualität</p>
+            <p class="text"><i class="fas fa-dumbbell"></i>Mit <span class="highlight">Fresenius-Zertifikat</span></p>
+        </div>
+        
+        <div class="content-right">
+            <div class="image-wrapper">
+                <img src="assets/images/aloe_vera_77mio.png" alt="Aloe Vera Produkte" class="main-image">
+            </div>
+            
+            <div class="circles-container">
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/dermatest_bg.png" alt="Dermatest" class="circle-image">
+                    </div>
+                    <div class="circle-label">DERMATEST<br>ZERTIFIZIERT</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/fermentiert_clean.png" alt="Fermentiert" class="circle-image">
+                    </div>
+                    <div class="circle-label">FERMENTIERT<br>POWER</div>
+                </div>
+                
+                <div class="circle-item">
+                    <div class="circle-wrapper">
+                        <img src="assets/images/iasc_certified_bg.png" alt="IASC Certified" class="circle-image">
+                    </div>
+                    <div class="circle-label">IASC<br>ZERTIFIKAT</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
