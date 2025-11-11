@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LR Präsentation - VERSION 2 (8. November 2025)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: white;
+            overflow: hidden;
+        }
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.2) 0%, rgba(0, 0, 0, 1) 60%);
+        }
+        iframe {
+            width: 1280px;
+            height: 720px;
+            border: none;
+            background: black;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+        }
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 20px 25px;
+            font-size: 32px;
+            color: #D9C77E;
+            cursor: pointer;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(217, 199, 126, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%) scale(1.1);
+        }
+        .nav-button.prev {
+            left: 20px;
+        }
+        .nav-button.next {
+            right: 20px;
+        }
+        .slide-counter {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: #ffd700;
+            z-index: 1000;
+        }
+        .version-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="version-label">✅ VERSION 2 - 8. November - "Beste Version"</div>
+        <button class="nav-button prev" onclick="prevSlide()">◀</button>
+        <iframe id="slideFrame" src=""></iframe>
+        <button class="nav-button next" onclick="nextSlide()">▶</button>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">40</span>
+        </div>
+    </div>
+
+    <script>
+        const slides = [
+            'V2_folie_01',
+            'V2_folie_02',
+            'V2_folie_03',
+            'V2_folie_04',
+            'V2_folie_06',
+            'V2_folie_07',
+            'V2_folie_08',
+            'V2_folie_09',
+            'V2_folie_10',
+            'V2_folie_11',
+            'V2_folie_13',
+            'V2_folie_12',
+            'V2_folie_14_moods',
+            'V2_folie_14',
+            'V2_folie_17',
+            'V2_folie_19b',
+            'V2_folie_19',
+            'V2_folie_16b',
+            'V2_folie_20',
+            'V2_folie_21',
+            'V2_folie_22',
+            'V2_folie_23',
+            'V2_folie_24',
+            'V2_folie_25',
+            'V2_folie_26',
+            'V2_folie_27',
+            'V2_folie_28',
+            'V2_folie_28a',
+            'V2_folie_29',
+            'V2_folie_30',
+            'V2_folie_31',
+            'V2_folie_32',
+            'V2_folie_33',
+            'V2_folie_34',
+            'V2_folie_35',
+            'V2_folie_36',
+            'V2_folie_37',
+            'V2_folie_39',
+            'V2_folie_41',
+            'V2_folie_42'
+        ];
+
+        let currentIndex = 0;
+
+        function loadSlide(index) {
+            const slideId = slides[index];
+            document.getElementById('slideFrame').src = `${slideId}.html`;
+            document.getElementById('currentSlide').textContent = index + 1;
+            updateButtons();
+        }
+
+        function updateButtons() {
+            document.querySelector('.prev').disabled = currentIndex === 0;
+            document.querySelector('.next').disabled = currentIndex === slides.length - 1;
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadSlide(currentIndex);
+            }
+        }
+
+        function nextSlide() {
+            if (currentIndex < slides.length - 1) {
+                currentIndex++;
+                loadSlide(currentIndex);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+        });
+
+        loadSlide(0);
+    </script>
+</body>
+</html>
