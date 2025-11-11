@@ -26,12 +26,15 @@
             background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 1) 60%);
         }
         iframe {
-            width: 1280px;
-            height: 720px;
+            width: 90vw;
+            max-width: 1280px;
+            height: calc(90vw * 0.5625);
+            max-height: 720px;
             border: none;
             background: black;
             box-shadow: 0 0 80px rgba(255, 255, 255, 0.5), 0 0 150px rgba(255, 255, 255, 0.3), 0 0 250px rgba(255, 255, 255, 0.2);
             border-radius: 8px;
+            overflow: hidden;
         }
         .nav-button {
             position: absolute;
